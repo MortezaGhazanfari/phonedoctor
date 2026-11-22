@@ -12,8 +12,9 @@
 - Mobil und WhatsApp: 0176 80733316
 - E-Mail: info@phonedoctorffm.de
 - Google Maps: https://maps.google.com/?cid=3590818545737842092
-- Fehlerdiagnose mit Kostenvoranschlag: 15 €, bei Wasserschaden 30 €
 - Kostenvoranschläge für Handyversicherungen
+- Spezialisiert auf Datenrettung, Wasserschaden-Reparatur und Platinen-Reparatur: Mikrolöten und Arbeiten auf Chip-Ebene, auch bei Geräten, die nicht mehr angehen
+- Für jedes Gerät auch ohne Festpreis: Datenrettung, Wasserschaden, Platine/Mikrolöten, Software-Probleme, Kamera, Lautsprecher, Mikrofon und Tasten – Preis nach dem Anschauen des Geräts, einfach ohne Termin vorbeikommen
 - Garantie: 6 Monate auf jede Reparatur (Ersatzteil und Arbeit), außer bei Wasserschäden; die gesetzliche Gewährleistung bleibt unberührt
 - Daten: Das Gerät wird nicht zurückgesetzt, die Daten bleiben in der Regel erhalten
 
@@ -26,6 +27,9 @@
 - [MacBook-Reparatur](https://phonedoctorffm.de/reparatur/macbook-reparatur-frankfurt/): Wir reparieren MacBook Air, MacBook Pro (auch Retina und Touch Bar) und weitere Mac-Modelle – neuere Modelle auf Anfrage. Preise: Display / Bildschirm ab 149 €, Akku ab 119 €, Tastatur ab 199 €, Ladebuchse ab 99 €, Wasserschaden ab 49 €, Datenrettung ab 99 €.
 - [Laptop- & Notebook-Reparatur](https://phonedoctorffm.de/reparatur/laptop-reparatur-frankfurt/): Wir reparieren Lenovo, HP, Dell, Asus, Acer, MSI, Microsoft Surface, Apple MacBook und weitere Marken. Preise: Display / Bildschirm ab 149 €, Akku ab 119 €, Tastatur ab 199 €, Ladebuchse ab 99 €, Datenrettung ab 99 €.
 - [Smartwatch-Reparatur](https://phonedoctorffm.de/reparatur/smartwatch-reparatur-frankfurt/): Wir reparieren Apple Watch (Series, SE, Ultra); Samsung Galaxy Watch und weitere Smartwatches auf Anfrage. Preise: Frontglas / Touchscreen ab 99 €, Display / Bildschirm ab 139 €, Akku ab 169 €.
+- [Datenrettung](https://phonedoctorffm.de/reparatur/datenrettung-frankfurt/): Wir retten Daten von iPhone, Samsung Galaxy und anderen Android-Handys, iPad und Tablets, MacBook Air und MacBook Pro sowie von Windows-Laptops und Notebooks von Lenovo, HP, Dell, Asus, Acer und weiteren Herstellern.
+- [Wasserschaden](https://phonedoctorffm.de/reparatur/wasserschaden-reparatur-frankfurt/): Wir reparieren Wasserschäden an iPhone, Samsung Galaxy und anderen Android-Handys, iPad und Tablets, MacBook Air und MacBook Pro, Windows-Laptops und Smartwatches.
+- [Platinen-Reparatur & Mikrolöten](https://phonedoctorffm.de/reparatur/platinen-reparatur-frankfurt/): Wir reparieren Platinen von iPhone, Samsung Galaxy und anderen Android-Handys, iPad und Tablets, MacBook Air und MacBook Pro sowie Windows-Laptops und Notebooks.
 
 ## Weitere Seiten
 
@@ -40,8 +44,8 @@
 
 Unverbindliche Richtpreise (Stand November 2026), je nach Ersatzteil-Qualität.
 
-- [Apple Watch SE (1nd Generation) 40mm](https://phonedoctorffm.de/preise/apple-watch-se-1nd-generation-40mm/): Display / Bildschirm ab 149 €, Frontglas / Touchscreen ab 99 €, Akku ab 169 €
-- [Apple Watch SE (1nd Generation) 44mm](https://phonedoctorffm.de/preise/apple-watch-se-1nd-generation-44mm/): Display / Bildschirm ab 169 €, Frontglas / Touchscreen ab 109 €, Akku ab 169 €
+- [Apple Watch SE (1st Generation) 40mm](https://phonedoctorffm.de/preise/apple-watch-se-1st-generation-40mm/): Display / Bildschirm ab 149 €, Frontglas / Touchscreen ab 99 €, Akku ab 169 €
+- [Apple Watch SE (1st Generation) 44mm](https://phonedoctorffm.de/preise/apple-watch-se-1st-generation-44mm/): Display / Bildschirm ab 169 €, Frontglas / Touchscreen ab 109 €, Akku ab 169 €
 - [Apple Watch SE (2nd Generation) 41 mm](https://phonedoctorffm.de/preise/apple-watch-se-2nd-generation-41-mm/): Display / Bildschirm ab 149 €, Frontglas / Touchscreen ab 99 €, Akku ab 169 €
 - [Apple Watch SE (2nd Generation) 45 mm](https://phonedoctorffm.de/preise/apple-watch-se-2nd-generation-45-mm/): Display / Bildschirm ab 169 €, Frontglas / Touchscreen ab 99 €, Akku ab 169 €
 - [Apple Watch SE (3rd Generation) 41 mm](https://phonedoctorffm.de/preise/apple-watch-se-3rd-generation-41-mm/): Akku ab 199 €

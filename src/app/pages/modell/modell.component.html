@@ -43,13 +43,23 @@
           </li>
         </ul>
       </article>
+      <article class="reparatur" *ngFor="let w of weitere">
+        <h3>{{ name }} {{ w.label }}</h3>
+        <p>{{ w.text }}</p>
+        <ul>
+          <li>
+            <span>Preis</span>
+            <strong>auf Anfrage</strong>
+          </li>
+        </ul>
+        <a class="mehr" *ngIf="w.seite" [routerLink]="['/reparatur', w.seite]">Mehr erfahren →</a>
+      </article>
     </div>
 
     <p class="hinweis">
       Unverbindliche Richtpreise, Stand November 2026. Bei mehreren
       Qualitätsstufen beraten wir dich vor der Reparatur, welche Option für
-      dein {{ name }} sinnvoll ist. Fehlerdiagnose mit Kostenvoranschlag:
-      {{ general.kva }} € (bei Wasserschaden {{ general.wasserKva }} €).
+      dein {{ name }} sinnvoll ist.
     </p>
 
     <ng-container *ngIf="qualitaeten.length > 1">

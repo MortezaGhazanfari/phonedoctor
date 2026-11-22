@@ -16,7 +16,7 @@ const { outputFiles } = buildSync({
   write: false,
 });
 const daten = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString('base64')}`);
-const { PRICE_DATA, REPARATUR_SEITEN, KATEGORIEN, CONTACT_CONFIG, SITE_URL, FAQS, ANFAHRT_LAGE, ANFAHRT_WEGE, STADTTEILE, UMLAND, modelleFuer, abPreis, abPreisFuer, anzeigeName, modellSlug } = daten;
+const { PRICE_DATA, REPARATUR_SEITEN, KATEGORIEN, CONTACT_CONFIG, SITE_URL, FAQS, ANFAHRT_LAGE, ANFAHRT_WEGE, STADTTEILE, UMLAND, modelleFuer, abPreis, abPreisFuer, anzeigeName, modellSlug, weitereReparaturenFuer } = daten;
 
 const heute = new Date().toISOString().slice(0, 10);
 const url = (pfad) => `${SITE_URL}${pfad === '/' ? '/' : `${pfad}/`}`;
@@ -86,8 +86,9 @@ const zeilen = [
   `- Mobil und WhatsApp: ${telefon(CONTACT_CONFIG.mobilePhone)}`,
   `- E-Mail: ${CONTACT_CONFIG.email}`,
   '- Google Maps: https://maps.google.com/?cid=3590818545737842092',
-  `- Fehlerdiagnose mit Kostenvoranschlag: 15 €, bei Wasserschaden 30 €`,
   '- Kostenvoranschläge für Handyversicherungen',
+  '- Spezialisiert auf Datenrettung, Wasserschaden-Reparatur und Platinen-Reparatur: Mikrolöten und Arbeiten auf Chip-Ebene, auch bei Geräten, die nicht mehr angehen',
+  '- Für jedes Gerät auch ohne Festpreis: Datenrettung, Wasserschaden, Platine/Mikrolöten, Software-Probleme, Kamera, Lautsprecher, Mikrofon und Tasten – Preis nach dem Anschauen des Geräts, einfach ohne Termin vorbeikommen',
   '- Garantie: 6 Monate auf jede Reparatur (Ersatzteil und Arbeit), außer bei Wasserschäden; die gesetzliche Gewährleistung bleibt unberührt',
   '- Daten: Das Gerät wird nicht zurückgesetzt, die Daten bleiben in der Regel erhalten',
   '',
@@ -159,12 +160,14 @@ for (const s of REPARATUR_SEITEN) {
     ...s.intro.flatMap((a) => [a, '']),
     s.marken,
     '',
-    '## Häufige Schäden und Preise',
+    s.ohnePreise ? '## Dabei helfen wir dir' : '## Häufige Schäden und Preise',
     '',
     ...s.probleme.map((p) => {
+      if (s.ohnePreise) return `- **${p.titel}:** ${p.text}`;
       const ab = abPreisFuer(modelle, p.kategorie);
-      return `- **${p.titel}** (${ab !== null ? `ab ${ab} €` : 'Preis nach Diagnose'}): ${p.text}`;
+      return `- **${p.titel}** (${ab !== null ? `ab ${ab} €` : 'Preis auf Anfrage'}): ${p.text}`;
     }),
+    ...(s.ohnePreise ? ['', 'Den Preis nennen wir nach dem Anschauen des Geräts – einfach ohne Termin vorbeikommen oder per WhatsApp fragen.'] : []),
     '',
     '## Häufige Fragen',
     '',
@@ -189,6 +192,16 @@ for (const m of PRICE_DATA) {
       ...eintraege.map((e) => `- ${qualitaet(e.q)}: ${e.q === 'ab' ? 'ab' : 'ca.'} ${e.p} €`),
       '',
     ]),
+    ...(weitereReparaturenFuer(m).length
+      ? [
+          `## Weitere Reparaturen für das ${name} (Preis auf Anfrage)`,
+          '',
+          ...weitereReparaturenFuer(m).map((w) => `- **${w.label}:** ${w.text}`),
+          '',
+          'Den Preis nennen wir nach dem Anschauen des Geräts – einfach ohne Termin vorbeikommen oder per WhatsApp fragen.',
+          '',
+        ]
+      : []),
     ...kontaktMd,
   ]);
 }

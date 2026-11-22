@@ -11,24 +11,30 @@
     <p>{{ seite.marken }}</p>
 
     <div class="cta-buttons">
-      <a class="btn primary" routerLink="/preise">💶 Preis für dein Modell berechnen</a>
+      <a class="btn primary" routerLink="/preise" *ngIf="!seite.ohnePreise">💶 Preis für dein Modell berechnen</a>
+      <a class="btn primary" [href]="routeGoogle" target="_blank" rel="noopener noreferrer" *ngIf="seite.ohnePreise">📍 Route zur Werkstatt</a>
       <a class="btn whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-      <a class="btn tel" [href]="'tel:' + contact.phone">☎️ {{ contact.phone }}</a>
+      <a class="btn tel" [href]="'tel:' + contact.phone">☎️ {{ telefonAnzeige(contact.phone) }}</a>
     </div>
 
-    <h2>Häufige Schäden und Preise</h2>
+    <h2>{{ seite.ohnePreise ? 'Dabei helfen wir dir' : 'Häufige Schäden und Preise' }}</h2>
     <div class="problem-liste">
       <article class="problem" *ngFor="let p of probleme">
         <h3>{{ p.titel }}</h3>
         <p>{{ p.text }}</p>
         <p class="preis" *ngIf="p.ab !== null">ab {{ p.ab }} €</p>
-        <p class="preis" *ngIf="p.ab === null">Preis nach Diagnose</p>
+        <p class="preis" *ngIf="p.ab === null && !seite.ohnePreise">Preis auf Anfrage</p>
       </article>
     </div>
-    <p class="hinweis">
+    <p class="hinweis" *ngIf="seite.ohnePreise">
+      Den Preis nennen wir dir, nachdem wir uns dein Gerät angeschaut haben –
+      ohne deine Zustimmung machen wir nichts. Komm einfach ohne Termin in die
+      Borsigallee 37 (gegenüber dem Hessen-Center) oder schreib uns per WhatsApp.
+    </p>
+    <p class="hinweis" *ngIf="!seite.ohnePreise">
       Unverbindliche Richtpreise, Stand November 2026 – der genaue Preis hängt vom
-      Modell und der Ersatzteil-Qualität ab. Fehlerdiagnose mit
-      Kostenvoranschlag: {{ general.kva }} € (bei Wasserschaden {{ general.wasserKva }} €).
+      Modell und der Ersatzteil-Qualität ab. Den genauen Preis nennen wir dir
+      vor der Reparatur.
     </p>
 
     <div class="modell-links" *ngIf="markenGruppen.length">

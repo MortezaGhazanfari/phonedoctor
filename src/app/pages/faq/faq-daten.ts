@@ -37,7 +37,7 @@ export const FAQS: FaqEntry[] = [
   {
     frage: 'Was soll ich bei einem Wasserschaden tun?',
     antwort:
-      'Schalte das Gerät sofort aus, lade es nicht auf und versuche nicht, es mit einem Föhn zu trocknen. Bring es so schnell wie möglich zu uns – je früher wir das Gerät öffnen und reinigen können, desto höher sind die Rettungschancen. Bei Wasserschäden können wir allerdings keine Garantie auf die dauerhafte Funktion geben.',
+      'Schalte das Gerät sofort aus, lade es nicht auf und versuche nicht, es mit einem Föhn zu trocknen. Bring es so schnell wie möglich zu uns – je früher wir das Gerät öffnen und reinigen können, desto höher sind die Rettungschancen. Wir reinigen die Platine professionell und reparieren beschädigte Bauteile per Mikrolöten – mehr dazu auf unserer Seite zur Wasserschaden-Reparatur.',
   },
   {
     frage: 'Bleiben meine Daten bei der Reparatur erhalten?',

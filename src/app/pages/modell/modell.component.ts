@@ -10,6 +10,8 @@ import { DeviceModel, GENERAL_SERVICES, PRICE_DATA, PriceEntry } from '../preise
 import { KATEGORIEN } from '../preise/reparatur-kategorien';
 import { abPreis, anzeigeName, findeModell, modellSlug } from '../preise/geraete';
 import { Faq, ReparaturSeite, seiteFuerModell } from '../reparatur/reparatur-seiten';
+import { QUALITAET_INFO } from '../preise/qualitaeten';
+import { WeitereReparatur, weitereReparaturenFuer } from '../preise/weitere-reparaturen';
 
 interface Reparatur {
   id: string;
@@ -43,18 +45,16 @@ const REPARATUR_INFO: Record<string, string> = {
   sim: 'SIM-Karte wird nicht erkannt? Wir tauschen den SIM-Kartenleser.',
   kopfhoererbuchse: 'Kopfhörer werden nicht erkannt oder knacken? Wir tauschen die Kopfhörerbuchse.',
   tastatur: 'Klemmende oder ausgefallene Tasten: Wir tauschen die Tastatur.',
-  datenrettung: 'Gerät defekt, aber die Fotos und Daten sind wichtig? Wir versuchen, sie zu retten.',
-  wasserschaden: 'Wir öffnen, reinigen und trocknen das Gerät und prüfen, was noch zu retten ist. Bei Wasserschäden gibt es keine Garantie auf die dauerhafte Funktion.',
+  datenrettung: 'Datenrettung ist eine unserer Spezialitäten: Mit Mikrolöten und Reparaturen auf Chip-Ebene holen wir Fotos, Chats und Dokumente auch von Geräten, die nicht mehr angehen.',
+  wasserschaden: 'Wir reinigen die Platine professionell von Feuchtigkeit und Korrosion und reparieren beschädigte Bauteile per Mikrolöten.',
   komplett: 'Lohnt sich keine Einzelreparatur, tauschen wir die komplette Einheit.',
 };
 
 /** Erklärung der Qualitätsstufen, wenn ein Modell mehrere anbietet. */
-const QUALITAET_INFO: Record<string, string> = {
-  'Standard-Qualität': 'die günstigste Option mit einem Nachbau-Ersatzteil – gut, wenn das Gerät einfach wieder funktionieren soll.',
-  'Premium-Qualität': 'ein hochwertiges Ersatzteil, das in Farben, Helligkeit und Akkulaufzeit näher am Original liegt.',
-  Refurbished: 'ein aufbereitetes Original-Ersatzteil – Originalqualität zu einem niedrigeren Preis.',
-  Originalteil: 'ein Original-Ersatzteil des Herstellers – die beste Qualität.',
-};
+
+function aufzaehlung(teile: string[]): string {
+  return teile.length > 1 ? `${teile.slice(0, -1).join(', ')} und ${teile[teile.length - 1]}` : teile.join('');
+}
 
 function qualitaetLabel(q: string): string {
   if (!q) return 'Austausch / Reparatur';
@@ -84,6 +84,7 @@ export class ModellComponent {
   verwandte: Verwandt[] = [];
   faqs: Faq[] = [];
   qualitaeten: { name: string; text: string }[] = [];
+  weitere: WeitereReparatur[] = [];
 
   constructor() {
     inject(ActivatedRoute)
@@ -112,6 +113,8 @@ export class ModellComponent {
         info: REPARATUR_INFO[k.id] ?? '',
       }));
 
+    this.weitere = weitereReparaturenFuer(m);
+
     const stufen = new Set(this.reparaturen.flatMap((r) => r.eintraege.map((e) => e.q)));
     this.qualitaeten = Object.keys(QUALITAET_INFO)
       .filter((q) => stufen.has(q))
@@ -126,19 +129,30 @@ export class ModellComponent {
 
     this.faqs = this.erstelleFaqs();
 
+    // Titel und Beschreibung so kurz halten, dass Google sie nicht abschneidet (ca. 65 / 155 Zeichen).
+    const kurz = this.name.replace(/\s*\([^)]*\)/g, '');
+    const eindeutig = PRICE_DATA.filter((x) => anzeigeName(x).replace(/\s*\([^)]*\)/g, '') === kurz).length === 1;
+    const titelName = eindeutig ? kurz : this.name;
     const display = abPreis(m.repairs['display']);
     const akku = abPreis(m.repairs['akku']);
-    const teile = [
-      display !== null ? `Display ab ${display} €` : '',
-      akku !== null ? `Akku ab ${akku} €` : '',
-    ].filter(Boolean);
-    this.seo.setTitle(`${this.name} Reparatur Frankfurt – ${teile.length ? teile.join(', ') : 'Preise'} | Phone Doctor`);
-    this.seo.setDescription(
-      `${this.name} kaputt? Reparatur in Frankfurt (Borsigallee 37): ${this.reparaturen
-        .slice(0, 4)
-        .map((r) => `${r.label} ab ${r.ab} €`)
-        .join(', ')}. 6 Monate Garantie, Daten bleiben erhalten, oft am selben Tag fertig.`,
-    );
+    const teile = [display !== null ? `Display ab ${display} €` : '', akku !== null ? `Akku ab ${akku} €` : ''].filter(Boolean);
+    const passend = [
+      `${titelName} Reparatur Frankfurt – ${teile.join(', ')} | Phone Doctor`,
+      `${titelName} Reparatur Frankfurt – ${teile[0]} | Phone Doctor`,
+      `${titelName} Reparatur Frankfurt | Phone Doctor`,
+    ].filter((x) => teile.length || !x.includes('– '));
+    this.seo.setTitle(passend.find((x) => x.length <= 65) ?? passend[passend.length - 1]);
+    const schluss = ' 6 Monate Garantie, oft am selben Tag.';
+    let beschreibung = `${titelName} kaputt? Reparatur in Frankfurt:`;
+    let n = 0;
+    for (const r of this.reparaturen) {
+      const naechste = `${beschreibung}${n ? ',' : ''} ${r.label} ab ${r.ab} €`;
+      if ((naechste + '.' + schluss).length > 155) break;
+      beschreibung = naechste;
+      n++;
+    }
+    if (!n) beschreibung = `${titelName} kaputt? Reparatur in Frankfurt, gegenüber dem Hessen-Center`;
+    this.seo.setDescription(`${beschreibung}.${schluss}`);
     this.setzeStrukturierteDaten(slug);
   }
 
@@ -190,6 +204,12 @@ export class ModellComponent {
       antwort:
         'Display- und Akku-Tausch sind bei vorrätigen Teilen meist in 30 bis 90 Minuten erledigt – du kannst warten und musst dein Handy nicht einschicken. Frag am besten kurz per WhatsApp nach, ob dein Ersatzteil da ist.',
     });
+    if (this.weitere.length) {
+      faqs.push({
+        frage: `Repariert ihr beim ${this.name} auch ${aufzaehlung(this.weitere.slice(0, 3).map((w) => w.label))}?`,
+        antwort: `Ja. Neben den Reparaturen mit Richtpreis helfen wir dir beim ${this.name} auch bei ${aufzaehlung(this.weitere.map((w) => w.label))}. Den Preis nennen wir dir, nachdem wir uns dein Gerät angeschaut haben – komm einfach ohne Termin in die Borsigallee 37 oder schreib uns per WhatsApp.`,
+      });
+    }
     faqs.push({
       frage: 'Macht ihr auch Kostenvoranschläge für die Handyversicherung?',
       antwort: `Ja. Ist dein ${this.name} versichert, erstellen wir dir einen Kostenvoranschlag für deine Handyversicherung.`,
@@ -215,6 +235,18 @@ export class ModellComponent {
           priceCurrency: 'EUR',
         })),
       ),
+      ...(this.weitere.length
+        ? {
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: `Weitere Reparaturen für das ${this.name} (Preis auf Anfrage)`,
+              itemListElement: this.weitere.map((w) => ({
+                '@type': 'Offer',
+                itemOffered: { '@type': 'Service', name: `${this.name} ${w.label}`, description: w.text },
+              })),
+            },
+          }
+        : {}),
     });
     this.seo.setJsonLd('modell-faq-jsonld', {
       '@context': 'https://schema.org',

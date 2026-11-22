@@ -1,131 +1,320 @@
 <app-nav-bar></app-nav-bar>
 
-<main class="page preise-page">
+<main class="page preise-page" [class.mit-sticky]="modell">
   <section class="section">
-    <h1>Was kostet deine Reparatur?</h1>
-
-    <p class="section-subtitle">
-      Wähle dein Gerät, sag uns, was kaputt ist – und du siehst sofort, was die
-      Reparatur voraussichtlich kostet. Unverbindlich und ohne Anmeldung, für
-      fast 400 Modelle von Apple, Samsung, Xiaomi, Google, Huawei, Sony und Microsoft.
-    </p>
-
-    <!-- Schritt 1: Gerät -->
-    <div class="schritt">
-      <label for="geraet">1. Welches Gerät hast du?</label>
-      <input
-        id="geraet"
-        type="text"
-        autocomplete="off"
-        [ngModel]="suche"
-        (ngModelChange)="sucheGeaendert($event)"
-        placeholder="z. B. iPhone 13, Galaxy S23 Ultra, Pixel 8 …"
-      />
-
-      <ul class="vorschlaege" *ngIf="vorschlaege.length > 0 && !modell">
-        <li *ngFor="let m of vorschlaege">
-          <button type="button" (click)="waehleModell(m)">
-            <span class="marke">{{ m.brand }}</span> {{ m.name }}
-          </button>
-        </li>
+    <!-- Einstieg -->
+    <div class="hero">
+      <h1>Handy kaputt? Wir reparieren es schnell und zuverlässig in Frankfurt.</h1>
+      <p class="hero-text">
+        Finde jetzt den Reparaturpreis für dein Gerät – unverbindlich und ohne
+        Anmeldung, für fast 400 Modelle von Apple, Samsung, Xiaomi, Google,
+        Huawei, Sony und Microsoft. Viele Reparaturen erledigen wir noch am
+        selben Tag, direkt in unserer Werkstatt in Frankfurt-Bergen-Enkheim.
+      </p>
+      <ul class="badges">
+        <li>🛡️ 6 Monate Garantie</li>
+        <li>⚡ Oft am selben Tag fertig</li>
+        <li>🚶 Ohne Termin</li>
+        <li>📍 Gegenüber dem Hessen-Center</li>
       </ul>
-
-      <p class="hinweis" *ngIf="suche.trim().length > 2 && vorschlaege.length === 0 && !modell">
-        Dein Modell ist nicht dabei? Kein Problem – schreib uns einfach unten
-        eine Nachricht, wir nennen dir trotzdem einen Preis.
-      </p>
-
-      <div class="gewaehlt" *ngIf="modell">
-        ✔ {{ modell.brand }} {{ modell.name }}
-        <button type="button" class="link-btn" (click)="resetModell()">ändern</button>
+      <div class="hero-aktionen">
+        <button type="button" class="btn-primary" (click)="zumRechner()">Reparaturpreis jetzt berechnen</button>
+        <a class="sterne-badge" [href]="bewertung.url" target="_blank" rel="noopener noreferrer">
+          <span class="sterne" aria-hidden="true">★★★★★</span>
+          <strong>{{ bewertung.sterne }}</strong> bei {{ bewertung.anzahl }} Google-Bewertungen
+        </a>
       </div>
     </div>
 
-    <!-- Schritt 2: Schaden -->
-    <div class="schritt" *ngIf="modell">
-      <label for="problem">2. Was ist kaputt?</label>
-      <input
-        id="problem"
-        type="text"
-        autocomplete="off"
-        [(ngModel)]="problem"
-        (ngModelChange)="analysiere()"
-        placeholder="Beschreib es einfach: z. B. Display gesprungen, Akku schnell leer, lädt nicht mehr …"
-      />
+    <!-- Preisrechner -->
+    <div class="rechner" id="rechner">
+      <h2>Was kostet deine Reparatur?</h2>
 
-      <div class="chips">
-        <button
-          type="button"
-          *ngFor="let k of verfuegbareKategorien"
-          [class.aktiv]="istAktiv(k.id)"
-          (click)="waehleKategorie(k.id)"
-        >
-          {{ k.label }}
-        </button>
-      </div>
-    </div>
+      <!-- Schritt 1: Gerät -->
+      <div class="schritt">
+        <label for="geraet">1. Welches Gerät hast du?</label>
+        <input
+          id="geraet"
+          type="text"
+          autocomplete="off"
+          [ngModel]="suche"
+          (ngModelChange)="sucheGeaendert($event)"
+          placeholder="z. B. iPhone 13, Galaxy S23 Ultra, Pixel 8 …"
+        />
 
-    <!-- Ergebnis -->
-    <div class="ergebnis" *ngIf="ergebnisse.length > 0">
-      <h2>Voraussichtlicher Preis</h2>
-
-      <p class="preis-satz" *ngIf="guenstigsterPreis !== null">
-        Wahrscheinlich kostet dich die Reparatur
-        <strong>ab {{ guenstigsterPreis }} €</strong>.
-      </p>
-
-      <div class="ergebnis-block" *ngFor="let e of ergebnisse">
-        <h3>{{ e.label }}</h3>
-        <ul>
-          <li *ngFor="let v of e.eintraege">
-            <span>{{ v.q || 'Austausch / Reparatur' }}</span>
-            <strong>{{ v.q === 'ab' ? 'ab ' : 'ca. ' }}{{ v.p }} €</strong>
+        <ul class="vorschlaege" *ngIf="vorschlaege.length > 0 && !modell">
+          <li *ngFor="let m of vorschlaege">
+            <button type="button" (click)="waehleModell(m)">
+              <span class="marke">{{ m.brand }}</span> {{ m.name }}
+            </button>
           </li>
         </ul>
+
+        <p class="hinweis" *ngIf="suche.trim().length > 2 && vorschlaege.length === 0 && !modell">
+          Dein Modell ist nicht dabei? Kein Problem – schreib uns einfach unten
+          eine Nachricht, wir nennen dir trotzdem einen Preis.
+        </p>
+
+        <div class="gewaehlt" *ngIf="modell">
+          ✔ {{ modell.brand }} {{ modell.name }}
+          <button type="button" class="link-btn" (click)="resetModell()">ändern</button>
+        </div>
       </div>
 
-      <p class="disclaimer">
-        Unverbindliche Preisschätzung. Den genauen Preis bestätigen wir dir nach
-        einer kurzen Diagnose vor Ort – erst danach entscheidest du, ob wir
-        reparieren sollen.
-      </p>
-    </div>
+      <!-- Schritt 2: Schaden -->
+      <div class="schritt" *ngIf="modell">
+        <label for="problem">2. Was ist kaputt?</label>
+        <input
+          id="problem"
+          type="text"
+          autocomplete="off"
+          [(ngModel)]="problem"
+          (ngModelChange)="analysiere()"
+          placeholder="Beschreib es einfach: z. B. Display gesprungen, Akku schnell leer, lädt nicht mehr …"
+        />
 
-    <!-- Diagnose-Hinweis -->
-    <div class="ergebnis" *ngIf="modell && diagnoseHinweis && ergebnisse.length === 0">
-      <h2>Das schauen wir uns am besten direkt an</h2>
-      <p>
-        Aus deiner Beschreibung können wir den Preis nicht sicher ableiten.
-        Bring dein Gerät einfach vorbei – die Fehlerdiagnose mit
-        Kostenvoranschlag kostet {{ general.kva }} € (bei Wasserschaden
-        {{ general.wasserKva }} €) und wird bei einer Reparatur verrechnet.
-        Oder schreib uns kurz, was passiert ist:
-      </p>
-    </div>
-
-    <!-- Kontakt-CTA -->
-    <div class="cta">
-      <h2>Lieber direkt fragen?</h2>
-      <p>
-        Schick uns deine Anfrage – wir antworten schnell und nennen dir einen
-        verbindlichen Preis:
-      </p>
-      <div class="cta-buttons">
-        <a class="btn whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
-          💬 Per WhatsApp senden
-        </a>
-        <a class="btn mail" [href]="mailHref">📧 Nachricht schreiben</a>
-        <a class="btn tel" [href]="telHref">☎️ Anrufen: {{ contact.phone }}</a>
+        <div class="chips">
+          <button
+            type="button"
+            *ngFor="let k of chips"
+            [class.aktiv]="istAktiv(k.id)"
+            (click)="waehleKategorie(k.id)"
+          >
+            {{ k.label }}
+          </button>
+        </div>
       </div>
+
+      <!-- Ergebnis -->
+      <div class="ergebnis" *ngIf="ergebnisse.length > 0">
+        <h3 class="ergebnis-titel">{{ modell?.name }} · Voraussichtlicher Preis</h3>
+
+        <p class="preis-satz" *ngIf="guenstigsterPreis !== null">
+          Wahrscheinlich kostet dich die Reparatur
+          <strong>ab {{ guenstigsterPreis }} €</strong>.
+        </p>
+
+        <div class="ergebnis-block" *ngFor="let e of ergebnisse">
+          <h3>{{ e.label }}</h3>
+          <ul>
+            <li *ngFor="let v of e.eintraege">
+              <span>{{ v.q || 'Austausch / Reparatur' }}</span>
+              <strong>{{ v.q === 'ab' ? 'ab ' : 'ca. ' }}{{ v.p }} €</strong>
+            </li>
+          </ul>
+        </div>
+
+        <ul class="haken">
+          <li>✔ Reparatur mit geprüftem Ersatzteil – die Qualität wählst du selbst</li>
+          <li>✔ 6 Monate Garantie auf Ersatzteil und Arbeit (außer bei Wasserschäden)</li>
+          <li>✔ Endpreis bestätigen wir dir vor der Reparatur</li>
+          <li>✔ Ohne Termin vorbeikommen, oft in 30–90 Minuten fertig</li>
+        </ul>
+
+        <div class="abschluss-buttons">
+          <a class="btn whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+            💬 WhatsApp-Anfrage für dein {{ modell?.name }}
+          </a>
+          <a class="btn tel" [href]="telHref">☎️ Anrufen: {{ telefonAnzeige(contact.phone) }}</a>
+          <a class="btn route" [href]="routeGoogle" target="_blank" rel="noopener noreferrer">📍 Route zur Werkstatt</a>
+        </div>
+
+        <p class="disclaimer">
+          Unverbindliche Preisschätzung. Den genauen Preis bestätigen wir dir nach
+          einer kurzen Prüfung vor Ort – erst danach entscheidest du, ob wir
+          reparieren sollen. Gerät, Schaden und Preis stehen schon in der
+          WhatsApp-Nachricht.
+        </p>
+      </div>
+
+      <!-- Datenrettung, Wasserschaden, Platine: Erklärung statt Festpreis -->
+      <div class="ergebnis spezial" *ngIf="modell && spezial">
+        <h3 class="ergebnis-titel">{{ spezial.titel }}</h3>
+        <p *ngFor="let a of spezial.absaetze">{{ a }}</p>
+        <p class="tipp">{{ spezial.tipp }}</p>
+        <p><a class="link-pfeil" [routerLink]="['/reparatur', spezial.seite]">Mehr zu {{ spezial.label }} →</a></p>
+        <ng-container *ngIf="ergebnisse.length === 0">
+          <ul class="haken">
+            <li>✔ Spezialisiert auf Mikrolöten und Reparaturen auf Chip-Ebene</li>
+            <li>✔ Ehrliche Einschätzung, Preis vor der Reparatur</li>
+            <li>✔ Ohne Termin vorbeikommen – Borsigallee 37, gegenüber dem Hessen-Center</li>
+          </ul>
+          <div class="abschluss-buttons">
+            <a class="btn whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+              💬 {{ spezial.label }} per WhatsApp anfragen
+            </a>
+            <a class="btn tel" [href]="telHref">☎️ Anrufen: {{ telefonAnzeige(contact.phone) }}</a>
+            <a class="btn route" [href]="routeGoogle" target="_blank" rel="noopener noreferrer">📍 Route zur Werkstatt</a>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Diagnose-Hinweis -->
+      <div class="ergebnis" *ngIf="modell && diagnoseHinweis && ergebnisse.length === 0">
+        <h3 class="ergebnis-titel">Das schauen wir uns am besten direkt an</h3>
+        <p>
+          Aus deiner Beschreibung können wir den Preis nicht sicher ableiten.
+          Bring dein Gerät einfach ohne Termin vorbei – wir schauen es uns an
+          und sagen dir vor der Reparatur, was es kostet. Oder schreib uns
+          kurz, was passiert ist:
+        </p>
+      </div>
+
+      <!-- Kontakt-CTA (solange noch kein Preis berechnet ist) -->
+      <div class="cta" *ngIf="ergebnisse.length === 0 && !spezial">
+        <h3>Lieber direkt fragen?</h3>
+        <p>
+          Schick uns deine Anfrage – wir antworten schnell und nennen dir einen
+          Preis für dein Gerät:
+        </p>
+        <div class="cta-buttons">
+          <a class="btn whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+            💬 Per WhatsApp senden
+          </a>
+          <a class="btn mail" [href]="mailHref">📧 Nachricht schreiben</a>
+          <a class="btn tel" [href]="telHref">☎️ Anrufen: {{ telefonAnzeige(contact.phone) }}</a>
+        </div>
+        <p class="hinweis">
+          Deine Angaben aus dem Rechner werden automatisch in die Nachricht
+          übernommen.
+        </p>
+      </div>
+    </div>
+
+    <!-- Vertrauen -->
+    <div class="vertrauen">
+      <h2>Warum Kunden Phone Doctor vertrauen</h2>
+      <ul class="vertrauen-grid">
+        <li>
+          <span class="icon" aria-hidden="true">🛡️</span>
+          <strong>6 Monate Garantie</strong>
+          Auf Ersatzteil und Arbeit – bei jeder Reparatur außer Wasserschäden.
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">⚡</span>
+          <strong>Schnelle Reparatur</strong>
+          Viele Reparaturen noch am selben Tag, oft während du wartest.
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">💶</span>
+          <strong>Transparente Preise</strong>
+          Preis vorab im Rechner, den Endpreis bestätigen wir vor der Reparatur.
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🔒</span>
+          <strong>Deine Daten bleiben</strong>
+          Wir setzen dein Gerät nicht zurück – Fotos und Apps bleiben in der Regel erhalten.
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🧰</span>
+          <strong>Jahrelange Erfahrung</strong>
+          Vom Display-Tausch bis zum Mikrolöten auf der Platine – wir reparieren, wo andere aufgeben.
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🔬</span>
+          <strong>Profis für schwere Fälle</strong>
+          Datenrettung, Wasserschaden und Mikrolöten auf der Platine – auch wenn dein Gerät nicht mehr angeht.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Google-Bewertungen -->
+    <div class="bewertungen">
+      <div class="bewertungen-kopf">
+        <h2>Das sagen unsere Kunden</h2>
+        <p class="gesamt">
+          <span class="sterne" aria-hidden="true">★★★★★</span>
+          <strong>{{ bewertung.sterne }} von 5</strong> · {{ bewertung.anzahl }} Bewertungen auf Google
+        </p>
+      </div>
+      <ul class="rezensionen">
+        <li *ngFor="let r of rezensionen">
+          <span class="sterne klein" aria-label="5 von 5 Sternen">★★★★★</span>
+          <blockquote>„{{ r.text }}“</blockquote>
+          <span class="autor">– {{ r.name }}, Google-Rezension</span>
+        </li>
+      </ul>
+      <a class="link-pfeil" [href]="bewertung.url" target="_blank" rel="noopener noreferrer">
+        Alle Google-Bewertungen ansehen →
+      </a>
+    </div>
+
+    <!-- Qualitätsstufen -->
+    <div class="qualitaet">
+      <h2>Warum gibt es verschiedene Preise? Die Ersatzteil-Qualitäten</h2>
+      <p>
+        Bei vielen Modellen kannst du zwischen mehreren Ersatzteil-Qualitäten
+        wählen. Welche es für dein Gerät gibt, siehst du im Preisrechner – vor
+        Ort beraten wir dich ehrlich, welche Option zu dir passt.
+      </p>
+      <dl>
+        <ng-container *ngFor="let q of qualitaeten">
+          <dt>{{ q.name }}</dt>
+          <dd>{{ q.text }}</dd>
+        </ng-container>
+      </dl>
+    </div>
+
+    <!-- Schnell + Standort -->
+    <div class="standort-grid">
+      <div class="karte schnell">
+        <h2>⏱️ Viele Reparaturen am selben Tag</h2>
+        <p>
+          Für die meisten Reparaturen brauchst du keinen Termin. Display- und
+          Akku-Tausch dauern oft nur 30 bis 90 Minuten – du kannst warten oder
+          in der Zwischenzeit im Hessen-Center gegenüber einkaufen. Je nach
+          Ersatzteil und Andrang kann es auch etwas länger dauern.
+        </p>
+        <p class="tipp">
+          Tipp: Frag kurz per WhatsApp, ob das Ersatzteil für dein Modell
+          vorrätig ist – dann klappt es meist noch am selben Tag.
+        </p>
+      </div>
+
+      <div class="karte standort">
+        <h2>Deine Handywerkstatt in Frankfurt</h2>
+        <p>
+          Phone Doctor, Borsigallee 37, 60388 Frankfurt am Main – in
+          Bergen-Enkheim, direkt gegenüber dem Hessen-Center (nicht im
+          Einkaufszentrum). U7 bis Haltestelle Hessen-Center.
+        </p>
+        <ul class="kontakt-liste">
+          <li>📍 Borsigallee 37, 60388 Frankfurt</li>
+          <li>☎️ <a [href]="telHref">{{ telefonAnzeige(contact.phone) }}</a></li>
+          <li>💬 <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer">WhatsApp {{ telefonAnzeige(contact.whatsapp) }}</a></li>
+          <li *ngFor="let oh of contact.openingHours">🕘 {{ oh.label }}: {{ oh.time }}</li>
+        </ul>
+        <div class="cta-buttons">
+          <a class="btn route" [href]="routeGoogle" target="_blank" rel="noopener noreferrer">📍 Route planen</a>
+          <a class="btn hell" routerLink="/anfahrt">Anfahrtsbeschreibung</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Häufige Fragen -->
+    <div class="faq">
+      <h2>Häufige Fragen zu unseren Reparaturpreisen</h2>
+      <details *ngFor="let f of faqs">
+        <summary>{{ f.frage }}</summary>
+        <p>{{ f.antwort }}</p>
+      </details>
       <p class="hinweis">
-        Deine Angaben aus dem Rechner werden automatisch in die Nachricht
-        übernommen. Mehr zu unseren Leistungen findest du in den
-        <a routerLink="/faq">häufigen Fragen</a>.
+        Noch mehr Antworten findest du in unseren <a routerLink="/faq">häufigen Fragen</a>.
       </p>
     </div>
 
+    <!-- Einordnung + interne Links -->
     <div class="geraete-links">
-      <h2>Reparatur nach Gerät</h2>
+      <h2>Handy-Reparatur in Frankfurt: Preise nach Gerät</h2>
+      <p>
+        Ob <a routerLink="/reparatur/iphone-reparatur-frankfurt">iPhone-Display tauschen</a>,
+        <a routerLink="/reparatur/samsung-reparatur-frankfurt">Samsung-Akku wechseln</a> oder
+        <a routerLink="/reparatur/tablet-reparatur-frankfurt">iPad-Glas reparieren</a>: In
+        unserer Werkstatt in Bergen-Enkheim reparieren wir Smartphones, Tablets,
+        MacBooks und Smartwatches. Kunden kommen aus ganz Frankfurt und dem
+        Umland – von Fechenheim und Seckbach bis Maintal und Bad Vilbel. Alle
+        Infos zu deinem Gerät findest du hier:
+      </p>
       <ul>
         <li *ngFor="let s of reparaturSeiten">
           <a [routerLink]="['/reparatur', s.slug]">{{ s.kurzname }}</a>
@@ -134,24 +323,59 @@
     </div>
 
     <!-- Vollständige Preisliste (auch für Suchmaschinen & KI lesbar) -->
-    <div class="preisliste">
+    <div class="preisliste" id="preisliste">
       <h2>Reparatur-Preisliste Frankfurt: Display, Akku & Ladebuchse</h2>
       <p class="hinweis">
-        Auszug aus unserer Preisliste für die häufigsten Reparaturen – alle
-        Preise „ab", je nach Ersatzteil-Qualität. Weitere Reparaturen (Kamera,
-        Backcover, Hörmuschel, Mikrofon u.&nbsp;v.&nbsp;m.) findest du oben im
-        Preisrechner oder auf Anfrage.
+        Alle Preise „ab", je nach Ersatzteil-Qualität. Weitere Reparaturen
+        (Kamera, Backcover, Hörmuschel, Mikrofon u.&nbsp;v.&nbsp;m.) findest du
+        auf der Seite deines Modells oder im Preisrechner oben.
       </p>
 
-      <details *ngFor="let g of preisliste; let i = index" [open]="i === 0">
+      <div class="beliebt" *ngIf="beliebt.length">
+        <span>Häufig gesucht:</span>
+        <a *ngFor="let b of beliebt" [routerLink]="['/preise', b.slug]">{{ b.name }}</a>
+      </div>
+
+      <h3 class="marken-titel">Preise nach Hersteller</h3>
+      <div class="marken-grid">
+        <button
+          type="button"
+          *ngFor="let f of markenFilter"
+          [class.aktiv]="listenMarke === f"
+          (click)="waehleMarke(f)"
+        >
+          <strong>{{ f.label }}</strong>
+          <span>{{ f.beschreibung }}</span>
+        </button>
+      </div>
+
+      <div class="listen-suche">
+        <label for="listen-suche">Modell in der Preisliste suchen</label>
+        <input
+          id="listen-suche"
+          type="search"
+          autocomplete="off"
+          [(ngModel)]="listenSuche"
+          placeholder="z. B. iPhone 14, A54, Pixel …"
+        />
+        <button type="button" class="link-btn" *ngIf="listeGefiltert" (click)="filterZuruecksetzen()">
+          Filter zurücksetzen
+        </button>
+      </div>
+
+      <p class="hinweis" *ngIf="listeGefiltert && sichtbarePreisliste.length === 0">
+        Kein Modell gefunden. Schreib uns per WhatsApp – wir nennen dir trotzdem einen Preis.
+      </p>
+
+      <details *ngFor="let g of sichtbarePreisliste; let i = index" [open]="i === 0 || listeGefiltert">
         <summary>{{ g.brand }} – {{ g.zeilen.length }} Modelle</summary>
         <div class="tabelle-wrap">
           <table>
             <thead>
               <tr>
                 <th>Modell</th>
-                <th>Display-Reparatur</th>
-                <th>Akku-Tausch</th>
+                <th>Display</th>
+                <th>Akku</th>
                 <th>Ladebuchse</th>
               </tr>
             </thead>
@@ -174,6 +398,12 @@
       </p>
     </div>
   </section>
+
+  <!-- Mobile: Kontakt bleibt nach der Gerätewahl erreichbar -->
+  <div class="sticky-cta" *ngIf="modell">
+    <a class="btn whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+    <a class="btn tel" [href]="telHref">☎️ Anrufen</a>
+  </div>
 </main>
 
 <app-footer></app-footer>

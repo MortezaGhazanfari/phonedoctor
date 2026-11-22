@@ -12,8 +12,8 @@ export interface DeviceModel { brand: string; name: string; repairs: Record<stri
 export const GENERAL_SERVICES = { kva: 15, wasserKva: 30, software: 49 };
 
 export const PRICE_DATA: DeviceModel[] = [
-  { brand: "Apple", name: "Apple Watch SE (1nd Generation) 40mm", repairs: { display: [{q: "Originalteil", p: 149}], glas: [{q: "", p: 99}], akku: [{q: "", p: 169}] } },
-  { brand: "Apple", name: "Apple Watch SE (1nd Generation) 44mm", repairs: { display: [{q: "Originalteil", p: 169}], glas: [{q: "", p: 109}], akku: [{q: "", p: 169}] } },
+  { brand: "Apple", name: "Apple Watch SE (1st Generation) 40mm", repairs: { display: [{q: "Originalteil", p: 149}], glas: [{q: "", p: 99}], akku: [{q: "", p: 169}] } },
+  { brand: "Apple", name: "Apple Watch SE (1st Generation) 44mm", repairs: { display: [{q: "Originalteil", p: 169}], glas: [{q: "", p: 109}], akku: [{q: "", p: 169}] } },
   { brand: "Apple", name: "Apple Watch SE (2nd Generation) 41 mm", repairs: { display: [{q: "Originalteil", p: 149}], glas: [{q: "", p: 99}], akku: [{q: "", p: 169}] } },
   { brand: "Apple", name: "Apple Watch SE (2nd Generation) 45 mm", repairs: { display: [{q: "Originalteil", p: 169}], glas: [{q: "", p: 99}], akku: [{q: "", p: 169}] } },
   { brand: "Apple", name: "Apple Watch SE (3rd Generation) 41 mm", repairs: { akku: [{q: "", p: 199}] } },

@@ -5,8 +5,11 @@
 /reparatur/macbook-reparatur-frankfurt
 /reparatur/laptop-reparatur-frankfurt
 /reparatur/smartwatch-reparatur-frankfurt
-/preise/apple-watch-se-1nd-generation-40mm
-/preise/apple-watch-se-1nd-generation-44mm
+/reparatur/datenrettung-frankfurt
+/reparatur/wasserschaden-reparatur-frankfurt
+/reparatur/platinen-reparatur-frankfurt
+/preise/apple-watch-se-1st-generation-40mm
+/preise/apple-watch-se-1st-generation-44mm
 /preise/apple-watch-se-2nd-generation-41-mm
 /preise/apple-watch-se-2nd-generation-45-mm
 /preise/apple-watch-se-3rd-generation-41-mm

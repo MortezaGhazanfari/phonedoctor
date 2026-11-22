@@ -4,7 +4,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavBarComponent } from '../../core/nav-bar/nav-bar.component';
 import { FooterComponent } from '../../core/footer/footer.component';
-import { CONTACT_CONFIG } from '../../core/contact/contact.config.config';
+import { CONTACT_CONFIG, telefonAnzeige } from '../../core/contact/contact.config.config';
+import { ROUTE_GOOGLE } from '../anfahrt/anfahrt-daten';
 import { SITE_URL, SeoService } from '../../core/seo/seo.service';
 import { GENERAL_SERVICES } from '../preise/price-data';
 import { abPreisFuer, anzeigeName, modellSlug } from '../preise/geraete';
@@ -39,6 +40,8 @@ export class ReparaturComponent {
   private seo = inject(SeoService);
 
   contact = CONTACT_CONFIG;
+  telefonAnzeige = telefonAnzeige;
+  routeGoogle = ROUTE_GOOGLE;
   general = GENERAL_SERVICES;
   andereSeiten: ReparaturSeite[] = [];
 
@@ -126,7 +129,9 @@ export class ReparaturComponent {
 
   get whatsappHref(): string {
     const digits = this.contact.whatsapp.replace(/\D/g, '');
-    const text = `Hallo Phone Doctor, ich möchte mein ${this.seite?.geraet ?? 'Gerät'} reparieren lassen. Modell: … Problem: …`;
+    const text = this.seite?.ohnePreise
+      ? `Hallo Phone Doctor, es geht um: ${this.seite.kurzname}. Mein Gerät: … Was ist passiert: …`
+      : `Hallo Phone Doctor, ich möchte mein ${this.seite?.geraet ?? 'Gerät'} reparieren lassen. Modell: … Problem: …`;
     return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
   }
 }
