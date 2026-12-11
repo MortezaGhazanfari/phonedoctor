@@ -1,0 +1,8 @@
+Seiten: 2538
+Doppelte Titles: 0
+Doppelte Descriptions: 0
+Kaputte interne Links: 0
+fehlt twitter:card 2538 ['/', '/ueber-uns/', '/anfahrt/']
+title >65 Zeichen 45 [('/preise/microsoft-surface-book-3-13-zoll/', 68), ('/preise/microsoft-surface-book-3-13-zoll/wasserschaden-reparatur/', 67), ('/preise/microsoft-surface-book-3-13-zoll/windows-neuinstallation/', 67)]
+description >160 3 [('/reparatur/smartwatch-reparatur-frankfurt/', 165), ('/reparatur/platinen-reparatur-frankfurt/', 163), ('/reparatur/laptop-reparatur-frankfurt/', 166)]
+Schema-Typen: [('Question', 28695), ('Answer', 28695), ('ListItem', 9640), ('Offer', 7466), ('Service', 5814), ('OpeningHoursSpecification', 5076), ('City', 5067), ('LocalBusiness', 2538), ('GeoCoordinates', 2538), ('PostalAddress', 2538), ('WebSite', 2538), ('FAQPage', 2532), ('BreadcrumbList', 2529), ('OfferCatalog', 451), ('PriceSpecification', 48), ('AboutPage', 1), ('WebPage', 1)]

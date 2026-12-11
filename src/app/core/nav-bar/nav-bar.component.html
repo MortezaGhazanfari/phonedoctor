@@ -1,9 +1,11 @@
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Hauptmenü">
   <div class="nav-content">
     <!-- Logo + Name -->
     <button class="nav-logo" (click)="scrollTo('top')">
       <img
-        src="assets/logo.png"
+        src="assets/logo-256.png"
+        width="256"
+        height="256"
         alt="Phone Doctor Logo"
         class="site-logo-img"
       />
@@ -12,10 +14,18 @@
 
     <!-- Desktop-Links -->
     <ul class="nav-links">
-      <li><button (click)="scrollTo('geraete')">Geräte</button></li>
-      <li><button (click)="scrollTo('vorteile')">Vorteile</button></li>
-      <li><button (click)="scrollTo('reparaturen')">Reparaturen</button></li>
-      <li><button (click)="scrollTo('standorte')">Standorte</button></li>
+      <li *ngFor="let m of markenLabels">
+        <button
+          class="marke-btn"
+          [class.aktiv]="offeneMarke === m.id && !isMobileOpen"
+          (click)="markeUmschalten(m.id)"
+          (mouseenter)="vorladen()"
+          aria-haspopup="true"
+          [attr.aria-expanded]="offeneMarke === m.id && !isMobileOpen"
+        >
+          {{ m.label }} <span class="pfeil" aria-hidden="true">▾</span>
+        </button>
+      </li>
       <li><button routerLink="/preise">Preise</button></li>
       <li><button routerLink="/faq">FAQ</button></li>
       <li><button (click)="scrollTo('kontakt')">Kontakt</button></li>
@@ -27,24 +37,147 @@
     </ul>
 
     <!-- Mobile-Button -->
-    <button class="mobile-menu-btn" (click)="toggleMobileMenu()">
-      ☰
+    <button
+      class="mobile-menu-btn"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="isMobileOpen"
+      aria-label="Menü öffnen"
+    >
+      {{ isMobileOpen ? '✕' : '☰' }}
     </button>
   </div>
 
-  <!-- Mobile-Menü -->
-  <ul class="mobile-menu" *ngIf="isMobileOpen">
-    <li><button (click)="scrollTo('geraete')">Geräte</button></li>
-    <li><button (click)="scrollTo('vorteile')">Vorteile</button></li>
-    <li><button (click)="scrollTo('reparaturen')">Reparaturen</button></li>
-    <li><button (click)="scrollTo('standorte')">Standorte</button></li>
-    <li><button routerLink="/preise" (click)="isMobileOpen = false">Preise</button></li>
-    <li><button routerLink="/faq" (click)="isMobileOpen = false">FAQ</button></li>
-    <li><button (click)="scrollTo('kontakt')">Kontakt</button></li>
-    <li>
-      <a [href]="whatsappHref" target="_blank">
-        💬 WhatsApp
-      </a>
-    </li>
-  </ul>
+  <!-- Desktop: Mega-Menü Marke → Gerät → Modell → Reparaturen -->
+  <div class="mega" *ngIf="!isMobileOpen && aktiveMarke as marke">
+    <div class="mega-inner">
+      <div class="spalte kategorien">
+        <p class="spalte-titel">{{ marke.label }}</p>
+        <button
+          *ngFor="let k of marke.kategorien"
+          class="zeile"
+          [class.aktiv]="kategorie === k"
+          (mouseenter)="kategorieWaehlen(k)"
+          (click)="kategorieWaehlen(k)"
+        >
+          <span>{{ k.label }}</span><span class="pfeil" aria-hidden="true">›</span>
+        </button>
+        <a class="alle-link" routerLink="/preise">Alle Marken &amp; Preise →</a>
+      </div>
+
+      <div class="spalte modelle" *ngIf="kategorie">
+        <input
+          type="search"
+          class="suche"
+          [value]="suche"
+          (input)="suche = $any($event.target).value"
+          [placeholder]="kategorie.label + ' suchen …'"
+          aria-label="Modell suchen"
+        />
+        <div class="liste">
+          <ng-container *ngFor="let g of gefilterteGruppen">
+            <p class="gruppe" *ngIf="g.titel">{{ g.titel }}</p>
+            <button
+              *ngFor="let m of g.modelle"
+              class="zeile"
+              [class.aktiv]="modell === m"
+              (click)="modellWaehlen(m)"
+              (mouseenter)="modellHover(m)"
+              (mouseleave)="abbrechenHover()"
+            >
+              <span>{{ m.kurz }}</span><span class="pfeil" aria-hidden="true">›</span>
+            </button>
+          </ng-container>
+          <p class="leer" *ngIf="!gefilterteGruppen.length">
+            Kein Modell gefunden. <a routerLink="/preise">Zur Preisliste</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="spalte reparaturen">
+        <ng-container *ngIf="modell; else hinweis">
+          <p class="spalte-titel">{{ modell.name }}</p>
+          <ul class="rep-liste">
+            <li *ngFor="let r of reparaturen">
+              <a [routerLink]="r.link">
+                <span>{{ r.label }}</span>
+                <span class="preis" *ngIf="r.ab !== null">ab {{ r.ab }} €</span>
+              </a>
+            </li>
+          </ul>
+          <a class="alle-link" [routerLink]="['/preise', modell.slug]">Alle Preise für {{ modell.name }} →</a>
+        </ng-container>
+        <ng-template #hinweis>
+          <p class="hinweis">Wähle dein Modell – dann siehst du hier alle Reparaturen mit Preis.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <!-- Handy: Menü Schritt für Schritt -->
+  <div class="mobile-menu" *ngIf="isMobileOpen">
+    <ng-container *ngIf="!aktiveMarke">
+      <p class="mm-titel">Reparatur nach Marke</p>
+      <button class="mm-zeile" *ngFor="let m of markenLabels" (click)="markeUmschalten(m.id)">
+        <span class="mm-text"><strong>{{ m.label }}</strong><small>{{ m.unter }}</small></span>
+        <span class="pfeil" aria-hidden="true">›</span>
+      </button>
+
+      <ul class="mm-links">
+        <li><button routerLink="/preise">Preise</button></li>
+        <li><button routerLink="/faq">FAQ</button></li>
+        <li><button (click)="scrollTo('vorteile')">Vorteile</button></li>
+        <li><button (click)="scrollTo('standorte')">Standorte</button></li>
+        <li><button (click)="scrollTo('kontakt')">Kontakt</button></li>
+        <li>
+          <a [href]="whatsappHref" target="_blank">💬 WhatsApp</a>
+        </li>
+      </ul>
+    </ng-container>
+
+    <ng-container *ngIf="aktiveMarke as marke">
+      <button class="mm-zurueck" (click)="zurueck()">‹ Zurück</button>
+
+      <!-- Ebene 1: Gerätetyp -->
+      <ng-container *ngIf="!kategorie">
+        <p class="mm-titel">{{ marke.label }}</p>
+        <button class="mm-zeile" *ngFor="let k of marke.kategorien" (click)="kategorieWaehlen(k)">
+          <span class="mm-text"><strong>{{ k.label }}</strong></span>
+          <span class="pfeil" aria-hidden="true">›</span>
+        </button>
+      </ng-container>
+
+      <!-- Ebene 2: Modell -->
+      <ng-container *ngIf="kategorie && !modell">
+        <p class="mm-titel">{{ kategorie.label }}</p>
+        <input
+          type="search"
+          class="suche"
+          [value]="suche"
+          (input)="suche = $any($event.target).value"
+          [placeholder]="'Modell suchen, z. B. ' + (kategorie.gruppen[0].modelle[0].kurz)"
+          aria-label="Modell suchen"
+        />
+        <ng-container *ngFor="let g of gefilterteGruppen">
+          <p class="gruppe" *ngIf="g.titel">{{ g.titel }}</p>
+          <button class="mm-zeile klein" *ngFor="let m of g.modelle" (click)="modellWaehlen(m)">
+            <span class="mm-text">{{ m.kurz }}</span>
+            <span class="pfeil" aria-hidden="true">›</span>
+          </button>
+        </ng-container>
+        <p class="leer" *ngIf="!gefilterteGruppen.length">
+          Kein Modell gefunden. <a routerLink="/preise">Zur Preisliste</a>
+        </p>
+      </ng-container>
+
+      <!-- Ebene 3: Reparaturen -->
+      <ng-container *ngIf="modell">
+        <p class="mm-titel">{{ modell.name }}</p>
+        <a class="mm-zeile klein" *ngFor="let r of reparaturen" [routerLink]="r.link">
+          <span class="mm-text">{{ r.label }}</span>
+          <span class="preis" *ngIf="r.ab !== null">ab {{ r.ab }} €</span>
+        </a>
+        <a class="alle-link" [routerLink]="['/preise', modell.slug]">Alle Preise für {{ modell.name }} →</a>
+      </ng-container>
+    </ng-container>
+  </div>
 </nav>

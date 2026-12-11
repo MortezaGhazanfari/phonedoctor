@@ -16,6 +16,7 @@ export class AppComponent {
     router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         seo.clearPageJsonLd();
+        seo.setRobots(null);
       }
       if (event instanceof NavigationEnd) {
         seo.setCanonical(event.urlAfterRedirects);

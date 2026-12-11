@@ -22,7 +22,7 @@ export class UeberUnsComponent {
     seo.setJsonLd('ueber-uns-jsonld', {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
-      name: 'Über Phone Doctor Frankfurt',
+      name: 'Über Phone Doctor in Frankfurt',
       url: `${SITE_URL}/ueber-uns/`,
       mainEntity: { '@id': `${SITE_URL}/#business` },
     });

@@ -41,6 +41,8 @@ const MARKEN_FILTER: MarkenFilter[] = [
   { label: 'Xiaomi', beschreibung: 'Redmi, POCO, Xiaomi', marken: ['Xiaomi'] },
   { label: 'Google', beschreibung: 'Pixel', marken: ['Google'] },
   { label: 'Huawei', beschreibung: 'Mate, P, Nova', marken: ['Huawei'] },
+  { label: 'Konsolen & Controller', beschreibung: 'PlayStation, Switch, Xbox, Steam Deck', marken: ['PlayStation', 'Nintendo', 'Xbox', 'Valve'] },
+  { label: 'Laptops & PC', beschreibung: 'Lenovo, HP, Dell, Asus, Acer, PC', marken: ['Lenovo', 'HP', 'Dell', 'Asus', 'Acer', 'MSI', 'Medion', 'Fujitsu', 'PC'] },
   { label: 'Weitere Marken', beschreibung: 'Sony, Microsoft Surface', marken: ['Sony', 'Microsoft'] },
 ];
 
@@ -133,7 +135,7 @@ export class PreiseComponent {
   spezial: SpezialReparatur | null = null;
 
   constructor(seo: SeoService) {
-    const marken = ['Apple', 'Samsung', 'Xiaomi', 'Google', 'Huawei', 'Sony', 'Microsoft'];
+    const marken = ['Apple', 'Samsung', 'Xiaomi', 'Google', 'Huawei', 'Sony', 'Microsoft', 'PlayStation', 'Nintendo', 'Xbox', 'Valve', 'Lenovo', 'HP', 'Dell', 'Asus', 'Acer', 'MSI', 'Medion', 'Fujitsu', 'PC'];
     this.preisliste = marken
       .map((b) => ({
         brand: b,
@@ -173,7 +175,7 @@ export class PreiseComponent {
     seo.setJsonLd('preise-jsonld', {
       '@context': 'https://schema.org',
       '@type': 'OfferCatalog',
-      name: 'Reparatur-Preise Phone Doctor Frankfurt',
+      name: 'Reparatur-Preise von Phone Doctor in Frankfurt',
       url: `${SITE_URL}/preise/`,
       itemListElement: angebote,
     });

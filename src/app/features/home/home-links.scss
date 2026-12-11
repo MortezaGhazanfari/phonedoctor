@@ -1,0 +1,36 @@
+// Crawlbare Textlinks unter den Gerätekacheln (eigene Datei wegen des 10-kB-Budgets je Stylesheet)
+.startseite {
+  // Gerätekacheln sind <button> (öffnen das Anfrage-Fenster): Browser-Standards zurücksetzen
+  .device-card {
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .device-card:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  .device-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1rem;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+
+    span {
+      color: #4b5563;
+      font-weight: 600;
+    }
+
+    a {
+      color: #1d4ed8;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      padding: 0.35rem 0;
+    }
+  }
+}

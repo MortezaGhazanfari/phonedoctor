@@ -8,8 +8,9 @@ import { CONTACT_CONFIG, telefonAnzeige } from '../../core/contact/contact.confi
 import { ROUTE_GOOGLE } from '../anfahrt/anfahrt-daten';
 import { SITE_URL, SeoService } from '../../core/seo/seo.service';
 import { GENERAL_SERVICES } from '../preise/price-data';
-import { abPreisFuer, anzeigeName, modellSlug } from '../preise/geraete';
-import { Faq, Problem, REPARATUR_SEITEN, ReparaturSeite, findeSeite, modelleFuer } from './reparatur-seiten';
+import { abPreis, abPreisFuer, anzeigeName, modellSlug } from '../preise/geraete';
+import { detailPfad, detailReparaturenFuer } from '../reparatur-detail/detail-seiten';
+import { Faq, Problem, REPARATUR_SEITEN, ReparaturSeite, abPreisProblem, findeSeite, modelleFuer, tabellenModelle } from './reparatur-seiten';
 
 interface ProblemMitPreis extends Problem {
   ab: number | null;
@@ -22,6 +23,31 @@ const LEISTUNG: Record<string, string> = {
   ladebuchse: 'eine neue Ladebuchse',
   backcover: 'ein neues Rückglas',
   tastatur: 'eine neue Tastatur',
+  hdmi: 'eine neue HDMI-Buchse',
+  luefter: 'eine Lüfter-Reinigung',
+  laufwerk: 'eine Laufwerk-Reparatur',
+  netzteil: 'eine Netzteil-Reparatur',
+  stickdrift: 'die Stick-Drift-Reparatur',
+};
+
+interface TabellenZelle {
+  ab: number | null;
+  link: string;
+}
+
+interface TabellenZeile {
+  name: string;
+  link: string;
+  zellen: TabellenZelle[];
+}
+
+const KOPF: Record<string, string> = {
+  display: 'Display',
+  glas: 'Glas',
+  akku: 'Akku',
+  backcover: 'Rückseite',
+  kameraglas: 'Kameraglas',
+  ladebuchse: 'Ladebuchse',
 };
 
 interface MarkenGruppe {
@@ -34,7 +60,7 @@ interface MarkenGruppe {
   standalone: true,
   imports: [CommonModule, RouterLink, NavBarComponent, FooterComponent],
   templateUrl: './reparatur.component.html',
-  styleUrls: ['../modell/modell.component.scss'],
+  styleUrls: ['../modell/modell.component.scss', './reparatur.component.scss'],
 })
 export class ReparaturComponent {
   private seo = inject(SeoService);
@@ -49,6 +75,8 @@ export class ReparaturComponent {
   probleme: ProblemMitPreis[] = [];
   markenGruppen: MarkenGruppe[] = [];
   faqs: Faq[] = [];
+  tabellenZeilen: TabellenZeile[] = [];
+  tabellenKoepfe: string[] = [];
 
   constructor() {
     inject(ActivatedRoute)
@@ -60,33 +88,56 @@ export class ReparaturComponent {
     const seite = findeSeite(slug) ?? null;
     this.seite = seite;
     if (!seite) {
-      this.seo.setTitle('Seite nicht gefunden – Phone Doctor Frankfurt');
+      this.seo.setTitle('Seite nicht gefunden – Phone Doctor');
       return;
     }
 
     const modelle = modelleFuer(seite);
     this.andereSeiten = REPARATUR_SEITEN.filter((s) => s !== seite);
-    this.probleme = seite.probleme.map((p) => ({ ...p, ab: abPreisFuer(modelle, p.kategorie) }));
+    this.probleme = seite.probleme.map((p) => ({ ...p, ab: abPreisProblem(modelle, p) }));
+    this.baueTabelle(seite);
 
     const gruppen = new Map<string, MarkenGruppe>();
     for (const m of modelle) {
       if (!gruppen.has(m.brand)) gruppen.set(m.brand, { marke: m.brand, modelle: [] });
       gruppen.get(m.brand)!.modelle.push({ name: anzeigeName(m), slug: modellSlug(m) });
     }
-    this.markenGruppen = [...gruppen.values()];
+    this.markenGruppen = seite.ohneModellliste ? [] : [...gruppen.values()];
 
-    const preisFaqs: Faq[] = this.probleme
-      .filter((p) => p.ab !== null && LEISTUNG[p.kategorie])
+    // Eine Preisfrage je Reparaturart; der Preis gilt über alle Modelle der Seite.
+    const wo = seite.ohneModellliste ? 'in der Preistabelle auf dieser Seite' : 'in der Modellliste auf dieser Seite';
+    const preisFaqs: Faq[] = [...new Set(seite.probleme.map((p) => p.kategorie))]
+      .map((k) => ({ k, ab: abPreisFuer(modelle, k) }))
+      .filter(({ k, ab }) => ab !== null && LEISTUNG[k])
       .slice(0, 3)
-      .map((p) => ({
-        frage: `Was kostet ${LEISTUNG[p.kategorie]} ${seite.beimGeraet}?`,
-        antwort: `Bei Phone Doctor in Frankfurt ab ${p.ab} € – je nach Modell und Ersatzteil-Qualität. Den genauen Preis für dein Modell findest du in der Modellliste auf dieser Seite oder im Preisrechner.`,
+      .map(({ k, ab }) => ({
+        frage: `Was kostet ${LEISTUNG[k]} ${seite.beimGeraet}?`,
+        antwort: `Bei Phone Doctor in Frankfurt ab ${ab} € – je nach Modell und Ersatzteil-Qualität. Den genauen Preis für dein Modell findest du ${wo} oder im Preisrechner.`,
       }));
     this.faqs = [...seite.faqs.slice(0, 1), ...preisFaqs, ...seite.faqs.slice(1)];
 
     this.seo.setTitle(seite.titel);
     this.seo.setDescription(seite.beschreibung);
     this.setzeStrukturierteDaten(seite);
+  }
+
+  private baueTabelle(seite: ReparaturSeite): void {
+    const t = seite.preisTabelle;
+    this.tabellenKoepfe = t ? t.kategorien.map((k) => KOPF[k] ?? k) : [];
+    this.tabellenZeilen = t
+      ? tabellenModelle(t).map((m) => {
+          const modellLink = `/preise/${modellSlug(m)}`;
+          const details = detailReparaturenFuer(m);
+          return {
+            name: anzeigeName(m),
+            link: modellLink,
+            zellen: t.kategorien.map((k) => {
+              const d = details.find((r) => r.id === k);
+              return { ab: abPreis(m.repairs[k]), link: d ? detailPfad(m, d) : modellLink };
+            }),
+          };
+        })
+      : [];
   }
 
   private setzeStrukturierteDaten(seite: ReparaturSeite): void {

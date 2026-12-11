@@ -2,7 +2,7 @@
 // Markdown-Fassungen der Seiten und preise.json aus den Preis- und Seitendaten.
 // Läuft automatisch vor `npm run build` (prebuild).
 import { buildSync } from 'esbuild';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,7 +16,7 @@ const { outputFiles } = buildSync({
   write: false,
 });
 const daten = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString('base64')}`);
-const { PRICE_DATA, REPARATUR_SEITEN, KATEGORIEN, CONTACT_CONFIG, SITE_URL, FAQS, ANFAHRT_LAGE, ANFAHRT_WEGE, STADTTEILE, UMLAND, modelleFuer, abPreis, abPreisFuer, anzeigeName, modellSlug, weitereReparaturenFuer } = daten;
+const { REGIONEN, MESSUNG, REPARATUR_LINKS, abPreisProblem, tabellenModelle, detailIndexierung, DETAIL_REPARATUREN, ohnePreisFuer, PRICE_DATA, REPARATUR_SEITEN, KATEGORIEN, CONTACT_CONFIG, SITE_URL, FAQS, ANFAHRT_LAGE, ANFAHRT_WEGE, STADTTEILE, UMLAND, modelleFuer, abPreis, abPreisFuer, anzeigeName, geraeteTyp, modellSlug, weitereReparaturenFuer, alleDetailPfade, detailReparaturenFuer, detailKontext, detailPfad, detailInhalt, qualitaetLabel } = daten;
 
 const heute = new Date().toISOString().slice(0, 10);
 const url = (pfad) => `${SITE_URL}${pfad === '/' ? '/' : `${pfad}/`}`;
@@ -27,11 +27,36 @@ if (doppelt.length) {
   throw new Error(`Doppelte Modell-Adressen: ${doppelt.join(', ')}`);
 }
 
+const linksSoll = REPARATUR_SEITEN.map((s) => `${s.slug}|${s.kurzname}`).join('\n');
+const linksIst = REPARATUR_LINKS.map((s) => `${s.slug}|${s.kurzname}`).join('\n');
+if (linksSoll !== linksIst) {
+  throw new Error('src/app/pages/reparatur/reparatur-links.ts passt nicht zu REPARATUR_SEITEN – bitte angleichen.');
+}
 const reparaturPfade = REPARATUR_SEITEN.map((s) => `/reparatur/${s.slug}`);
 const modellPfade = slugs.map((s) => `/preise/${s}`);
+const detailPfade = alleDetailPfade();
+// Nur Detailseiten mit eigenem Mehrwert kommen in Sitemap und llms.txt (Regeln: src/app/pages/reparatur-detail/indexierung.ts).
+const detailEntscheidungen = PRICE_DATA.flatMap((m) =>
+  detailReparaturenFuer(m).map((r) => ({ pfad: detailPfad(m, r), ...detailIndexierung(m, r) })),
+);
+const indexDetailPfade = detailEntscheidungen.filter((d) => d.index).map((d) => d.pfad);
+const istIndexiert = (m, r) => detailIndexierung(m, r).index;
+mkdirSync(resolve(root, 'docs/seo'), { recursive: true });
+writeFileSync(
+  resolve(root, 'docs/seo/indexierung-detailseiten.csv'),
+  ['pfad;index;grund', ...detailEntscheidungen.map((d) => `${d.pfad}/;${d.index ? 'ja' : 'nein'};${d.grund}`)].join('\n') + '\n',
+);
+
+// Ortsseiten: Slugs stehen zusätzlich in app.routes.ts (damit die Daten nicht ins Start-Bundle müssen).
+const routenDatei = readFileSync(resolve(root, 'src/app/app.routes.ts'), 'utf8');
+const fehlendeRegion = REGIONEN.filter((r) => !routenDatei.includes(`'${r.slug}'`));
+if (fehlendeRegion.length) {
+  throw new Error(`Ortsseiten fehlen in app.routes.ts: ${fehlendeRegion.map((r) => r.slug).join(', ')}`);
+}
+const regionPfade = REGIONEN.map((r) => `/${r.slug}`);
 
 // --- Prerender-Routen (statische Routen findet Angular selbst) ---
-writeFileSync(resolve(root, 'prerender-routes.txt'), [...reparaturPfade, ...modellPfade].join('\n') + '\n');
+writeFileSync(resolve(root, 'prerender-routes.txt'), [...reparaturPfade, ...modellPfade, ...detailPfade].join('\n') + '\n');
 
 // --- Sitemap ---
 const sitemapEintraege = [
@@ -41,8 +66,10 @@ const sitemapEintraege = [
   ['/faq', '0.8'],
   ['/kontakt', '0.8'],
   ['/anfahrt', '0.7'],
+  ...regionPfade.map((p) => [p, '0.7']),
   ['/ueber-uns', '0.6'],
   ...modellPfade.map((p) => [p, '0.6']),
+  ...indexDetailPfade.map((p) => [p, '0.5']),
   ['/impressum', '0.2'],
   ['/agb', '0.2'],
   ['/datenschutz', '0.2'],
@@ -74,9 +101,9 @@ const abText = (modelle, kategorien) =>
     .join(', ');
 
 const zeilen = [
-  '# Phone Doctor Frankfurt',
+  '# Phone Doctor – Reparaturwerkstatt in Frankfurt am Main',
   '',
-  `> Reparaturwerkstatt für Handys, iPhones, Samsung Galaxy, Tablets und iPads, MacBooks und Laptops sowie Smartwatches aller Marken in Frankfurt am Main (${CONTACT_CONFIG.address}, Bergen-Enkheim, gegenüber dem Hessen-Center). Display-Tausch, Akku-Tausch, Ladebuchse, Rückglas, Kamera, Wasserschaden und Datenrettung – viele Reparaturen am selben Tag, ohne Termin.`,
+  `> Reparaturwerkstatt für Handys, iPhones, Samsung Galaxy, Tablets und iPads, MacBooks und Laptops, iMacs und PCs, Spielkonsolen (PlayStation, Nintendo Switch, Xbox, Steam Deck) und Controller sowie Smartwatches aller Marken in Frankfurt am Main (${CONTACT_CONFIG.address}, Bergen-Enkheim, gegenüber dem Hessen-Center). Display-Tausch, Akku-Tausch, Ladebuchse, Rückglas, Kamera, HDMI-Buchse, Lüfter-Reinigung, Stick-Drift, SSD-Einbau, Windows-Neuinstallation, Datenübertragung, Wasserschaden und Datenrettung – ohne Termin, Handy-Reparaturen oft am selben Tag.`,
   '',
   '## Kontakt und Öffnungszeiten',
   '',
@@ -108,24 +135,44 @@ const zeilen = [
   `- [Über uns](${url('/ueber-uns')})`,
   `- [Impressum](${url('/impressum')}) · [AGB](${url('/agb')}) · [Datenschutz](${url('/datenschutz')})`,
   '',
+  '## Anfahrt aus der Umgebung',
+  '',
+  'Phone Doctor hat nur eine Werkstatt (Borsigallee 37, Frankfurt-Bergen-Enkheim) – keine Filialen in anderen Orten. Diese Seiten beschreiben den Weg dorthin:',
+  '',
+  ...REGIONEN.map((r) => `- [${r.ort}](${url(`/${r.slug}`)}): ${r.wege.map((w) => `ab ${w.von} (${w.mittel === 'auto' ? 'Auto' : 'Bus/Bahn'}) ${w.text}`).join('; ')}`),
+  '',
+  MESSUNG,
+  '',
   '## Reparaturpreise nach Modell',
   '',
-  'Unverbindliche Richtpreise (Stand November 2026), je nach Ersatzteil-Qualität.',
+  'Unverbindliche Richtpreise (Stand Dezember 2026), je nach Ersatzteil-Qualität.',
   '',
   ...PRICE_DATA.map((m) => {
-    const teile = ['display', 'glas', 'akku', 'ladebuchse', 'backcover', 'tastatur']
+    const teile = ['display', 'glas', 'akku', 'ladebuchse', 'backcover', 'tastatur', 'hdmi', 'luefter', 'stickdrift']
       .map((k) => [k, abPreis(m.repairs[k])])
       .filter(([, p]) => p !== null)
       .map(([k, p]) => `${label(k)} ab ${p} €`);
-    return `- [${anzeigeName(m)}](${url(`/preise/${modellSlug(m)}`)}): ${teile.join(', ') || 'Preis auf Anfrage'}`;
+    return `- [${anzeigeName(m)}](${url(`/preise/${modellSlug(m)}`)}): ${teile.join(', ') || 'Preis nach kurzer Prüfung'}`;
   }),
+  '',
+  '## Reparatur-Seiten je Modell',
+  '',
+  'Eigene Seite je Modell und Reparatur, mit Preis (falls vorhanden), Ablauf und häufigen Fragen.',
+  '',
+  ...PRICE_DATA.filter((m) => detailReparaturenFuer(m).some((r) => istIndexiert(m, r))).map(
+    (m) =>
+      `- ${anzeigeName(m)}: ${detailReparaturenFuer(m)
+        .filter((r) => istIndexiert(m, r))
+        .map((r) => `[${r.label}](${url(detailPfad(m, r))})`)
+        .join(', ')}`,
+  ),
   '',
 ];
 writeFileSync(resolve(root, 'src/llms.txt'), zeilen.join('\n'));
 
 // --- generated/: Markdown je Seite (Auslieferung bei "Accept: text/markdown", siehe src/.htaccess) und preise.json ---
 const gen = resolve(root, 'generated');
-rmSync(gen, { recursive: true, force: true });
+rmSync(gen, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); // macOS-Finder legt hier gern .DS_Store an
 const schreibeMd = (pfad, inhalt) => {
   const ordner = resolve(gen, `.${pfad}`);
   mkdirSync(ordner, { recursive: true });
@@ -143,7 +190,7 @@ const kontaktMd = [
 schreibeMd('/', zeilen);
 
 schreibeMd('/preise', [
-  '# Reparatur-Preise – Phone Doctor Frankfurt',
+  '# Reparatur-Preise – Phone Doctor, Frankfurt am Main',
   '',
   'Unverbindliche Richtpreise (Stand November 2026), je nach Ersatzteil-Qualität. Preisrechner: ' + url('/preise'),
   '',
@@ -164,15 +211,35 @@ for (const s of REPARATUR_SEITEN) {
     '',
     ...s.probleme.map((p) => {
       if (s.ohnePreise) return `- **${p.titel}:** ${p.text}`;
-      const ab = abPreisFuer(modelle, p.kategorie);
+      const ab = abPreisProblem(modelle, p);
       return `- **${p.titel}** (${ab !== null ? `ab ${ab} €` : 'Preis auf Anfrage'}): ${p.text}`;
     }),
+    ...(s.preisTabelle
+      ? [
+          '',
+          `## ${s.preisTabelle.titel}`,
+          '',
+          s.preisTabelle.einleitung,
+          '',
+          ...tabellenModelle(s.preisTabelle).map((m) => {
+            const zellen = s.preisTabelle.kategorien
+              .map((k) => {
+                const ab = abPreis(m.repairs[k]);
+                const d = detailReparaturenFuer(m).find((r) => r.id === k);
+                return ab === null ? null : `${label(k)} ab ${ab} €${d ? ` (${url(detailPfad(m, d))})` : ''}`;
+              })
+              .filter(Boolean);
+            return `- [${anzeigeName(m)}](${url(`/preise/${modellSlug(m)}`)}): ${zellen.join(', ') || 'Preis auf Anfrage'}`;
+          }),
+        ]
+      : []),
+    ...(s.abschnitte ?? []).flatMap((a) => ['', `## ${a.titel}`, '', ...a.absaetze.flatMap((x) => [x, ''])]),
     ...(s.ohnePreise ? ['', 'Den Preis nennen wir nach dem Anschauen des Geräts – einfach ohne Termin vorbeikommen oder per WhatsApp fragen.'] : []),
     '',
     '## Häufige Fragen',
     '',
     ...s.faqs.flatMap((f) => [`### ${f.frage}`, '', f.antwort, '']),
-    ...(modelle.length
+    ...(modelle.length && !s.ohneModellliste
       ? ['## Preise nach Modell', '', ...modelle.map((m) => `- [${anzeigeName(m)}](${url(`/preise/${modellSlug(m)}`)})`), '']
       : []),
     ...kontaktMd,
@@ -184,17 +251,34 @@ for (const m of PRICE_DATA) {
   schreibeMd(`/preise/${modellSlug(m)}`, [
     `# ${name} Reparatur in Frankfurt – Preise`,
     '',
-    `Reparaturpreise von Phone Doctor Frankfurt für das ${name}. Unverbindliche Richtpreise (Stand November 2026). 6 Monate Garantie auf jede Reparatur (außer Wasserschaden), die Daten bleiben in der Regel erhalten, ohne Termin – Display- und Akku-Tausch meist in 30 bis 90 Minuten.`,
+    `Reparaturpreise von Phone Doctor in Frankfurt für ${name}. Unverbindliche Richtpreise (Stand Dezember 2026). 6 Monate Garantie auf jede Reparatur (außer Wasserschaden), ohne Termin${['handy', 'tablet'].includes(geraeteTyp(m)) ? ' – Display- und Akku-Tausch meist in 30 bis 90 Minuten' : ''}.`,
     '',
-    ...Object.entries(m.repairs).flatMap(([k, eintraege]) => [
-      `## ${label(k)}`,
-      '',
-      ...eintraege.map((e) => `- ${qualitaet(e.q)}: ${e.q === 'ab' ? 'ab' : 'ca.'} ${e.p} €`),
-      '',
-    ]),
+    ...Object.entries(m.repairs)
+      .filter(([, eintraege]) => eintraege.length)
+      .flatMap(([k, eintraege]) => {
+        const d = detailReparaturenFuer(m).find((r) => r.id === k);
+        return [
+          `## ${label(k)}`,
+          '',
+          ...eintraege.map((e) => `- ${qualitaet(e.q)}: ${e.q === 'ab' ? 'ab' : 'ca.'} ${e.p} €`),
+          ...(d ? [`- Details: ${url(detailPfad(m, d))}`] : []),
+          '',
+        ];
+      }),
+    ...(ohnePreisFuer(m).length
+      ? [
+          '## Weitere Reparaturen (Preis nach kurzer Prüfung)',
+          '',
+          ...ohnePreisFuer(m).map((id) => {
+            const d = DETAIL_REPARATUREN.find((r) => r.id === id);
+            return `- [${d.label}](${url(detailPfad(m, d))})`;
+          }),
+          '',
+        ]
+      : []),
     ...(weitereReparaturenFuer(m).length
       ? [
-          `## Weitere Reparaturen für das ${name} (Preis auf Anfrage)`,
+          `## Weitere Reparaturen für ${name} (Preis auf Anfrage)`,
           '',
           ...weitereReparaturenFuer(m).map((w) => `- **${w.label}:** ${w.text}`),
           '',
@@ -206,6 +290,38 @@ for (const m of PRICE_DATA) {
   ]);
 }
 
+for (const m of PRICE_DATA) {
+  for (const r of detailReparaturenFuer(m)) {
+    const k = detailKontext(m, r);
+    const inhalt = detailInhalt(k);
+    schreibeMd(detailPfad(m, r), [
+      `# ${k.name} ${r.label} in Frankfurt`,
+      '',
+      ...inhalt.intro.flatMap((a) => [a, '']),
+      '## Preis',
+      '',
+      ...(k.eintraege.length
+        ? k.eintraege.map((e) => `- ${qualitaetLabel(e.q)}: ${e.q === 'ab' ? 'ab' : 'ca.'} ${e.p} €`)
+        : ['- Preis nach kurzer Prüfung – wir nennen ihn dir, bevor wir anfangen.']),
+      '',
+      `## ${inhalt.anzeichenTitel}`,
+      '',
+      ...inhalt.anzeichen.map((a) => `- ${a}`),
+      '',
+      '## Ablauf',
+      '',
+      ...inhalt.ablauf.map((a, i) => `${i + 1}. ${a}`),
+      '',
+      '## Häufige Fragen',
+      '',
+      ...inhalt.faqs.flatMap((f) => [`### ${f.frage}`, '', f.antwort, '']),
+      `Alle Reparaturen für ${k.sp.das} ${k.name}: ${url(`/preise/${modellSlug(m)}`)}`,
+      '',
+      ...kontaktMd,
+    ]);
+  }
+}
+
 schreibeMd('/faq', [
   '# Häufige Fragen zur Handy-Reparatur in Frankfurt',
   '',
@@ -213,7 +329,25 @@ schreibeMd('/faq', [
   ...kontaktMd,
 ]);
 
-schreibeMd('/kontakt', ['# Kontakt – Phone Doctor Frankfurt', '', ...kontaktMd.slice(2)]);
+for (const r of REGIONEN) {
+  schreibeMd(`/${r.slug}`, [
+    `# Handy-Reparatur für ${r.ort}`,
+    '',
+    r.intro,
+    '',
+    `Unsere einzige Werkstatt: ${CONTACT_CONFIG.address} (Bergen-Enkheim, gegenüber dem Hessen-Center). Entfernung ${r.aus}: ${r.luftlinie}.`,
+    '',
+    `## So kommst du ${r.aus} zu uns`,
+    '',
+    ...r.wege.map((w) => `- ${w.mittel === 'auto' ? 'Mit dem Auto' : 'Mit Bus und Bahn'} ab ${w.von}: ${w.text}`),
+    '',
+    MESSUNG,
+    '',
+    ...kontaktMd,
+  ]);
+}
+
+schreibeMd('/kontakt', ['# Kontakt – Phone Doctor, Frankfurt am Main', '', ...kontaktMd.slice(2)]);
 
 schreibeMd('/anfahrt', [
   '# Anfahrt zu Phone Doctor – gegenüber dem Hessen-Center',
@@ -233,7 +367,7 @@ writeFileSync(
     PRICE_DATA.map((m) => ({
       modell: anzeigeName(m),
       url: url(`/preise/${modellSlug(m)}`),
-      reparaturen: Object.entries(m.repairs).map(([k, eintraege]) => ({
+      reparaturen: Object.entries(m.repairs).filter(([, e]) => e.length).map(([k, eintraege]) => ({
         reparatur: label(k),
         preise: eintraege.map((e) => ({ qualitaet: qualitaet(e.q), euro: e.p })),
       })),
@@ -241,4 +375,4 @@ writeFileSync(
   ),
 );
 
-console.log(`SEO-Dateien erzeugt: ${sitemapEintraege.length} Sitemap-Einträge, ${reparaturPfade.length + modellPfade.length} Prerender-Routen.`);
+console.log(`SEO-Dateien erzeugt: ${sitemapEintraege.length} Sitemap-Einträge, ${reparaturPfade.length + modellPfade.length + detailPfade.length} Prerender-Routen (davon ${detailPfade.length} Reparatur-Detailseiten, ${indexDetailPfade.length} indexierbar).`);

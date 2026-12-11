@@ -23,6 +23,13 @@
       {{ stadtteile.join(', ') }}. Auch aus {{ umland.join(', ') }} bist du schnell bei uns.
       Ein Termin ist nicht nötig – komm einfach während der Öffnungszeiten vorbei.
     </p>
+    <h3>Anfahrt aus der Umgebung – mit gemessenen Fahrzeiten</h3>
+    <ul>
+      <li *ngFor="let r of regionen">
+        <a [routerLink]="['/', r.slug]">Handy-Reparatur für {{ r.ort }}</a>
+      </li>
+    </ul>
+    <h3>Reparaturen</h3>
     <ul>
       <li *ngFor="let s of reparaturSeiten">
         <a [routerLink]="['/reparatur', s.slug]">{{ s.kurzname }}</a>

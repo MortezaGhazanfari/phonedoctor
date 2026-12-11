@@ -47,7 +47,7 @@ export const FAQS: FaqEntry[] = [
   {
     frage: 'Bekomme ich Garantie auf die Reparatur?',
     antwort:
-      'Ja, auf jede Reparatur bekommst du 6 Monate Garantie – auf das verbaute Ersatzteil und unsere Arbeit. Ausgenommen sind Wasserschäden und daraus entstehende Folgeschäden, weil sich dort eine dauerhafte Funktion technisch nicht garantieren lässt. Deine gesetzlichen Gewährleistungsrechte bleiben davon unberührt.',
+      'Ja, auf jede Reparatur bekommst du 6 Monate Garantie – auf das verbaute Ersatzteil und unsere Arbeit. Ausgenommen sind Wasserschäden und daraus entstehende Folgeschäden. Deine gesetzlichen Gewährleistungsrechte bleiben davon unberührt.',
   },
   {
     frage: 'Macht ihr Kostenvoranschläge für die Handyversicherung?',

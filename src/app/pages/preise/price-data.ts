@@ -5,9 +5,18 @@
 // übernommen (Stand November 2026, auf volle Euro abgerundet). Ausnahme: Display und Akku von
 // iPhone 17, 17 Pro und 17 Pro Max entsprechen den eigenen Preisen der iPhone-16-Serie.
 // Galaxy A33 hat dieselben Preise wie das A34.
+// Konsolen, Controller und die MacBooks ab 2020 (M1/M2/M3): Preise von handyreparatur123.de (Stand Dezember 2026,
+// auf volle Euro abgerundet). Notebooks anderer Marken, iMac und PC sowie Konsolen ohne Quelle (PS5 Slim/Pro,
+// Switch 2, Xbox One …): keine Festpreise – diese Reparaturen stehen in „ohnePreis“ (Preis nach Prüfung).
 
 export interface PriceEntry { q: string; p: number; }
-export interface DeviceModel { brand: string; name: string; repairs: Record<string, PriceEntry[]>; }
+export interface DeviceModel {
+  brand: string;
+  name: string;
+  repairs: Record<string, PriceEntry[]>;
+  /** Reparaturen, die wir anbieten, für die es aber keinen Festpreis gibt (Preis nach Prüfung). */
+  ohnePreis?: string[];
+}
 
 export const GENERAL_SERVICES = { kva: 15, wasserKva: 30, software: 49 };
 
@@ -409,4 +418,64 @@ export const PRICE_DATA: DeviceModel[] = [
   { brand: "Xiaomi", name: "Xiaomi Redmi Note 14", repairs: { display: [{q: "", p: 169}], ladebuchse: [{q: "", p: 69}], backcover: [{q: "", p: 79}], kamera: [{q: "", p: 79}] } },
   { brand: "Xiaomi", name: "Xiaomi Redmi Note 15", repairs: { display: [{q: "", p: 169}], ladebuchse: [{q: "", p: 69}], backcover: [{q: "", p: 79}], kamera: [{q: "", p: 79}] } },
   { brand: "Xiaomi", name: "Xiaomi Redmi Note 9 Pro", repairs: { display: [{q: "", p: 119}], akku: [{q: "", p: 79}], ladebuchse: [{q: "", p: 79}], backcover: [{q: "", p: 79}], kameraglas: [{q: "", p: 59}], hoermuschel: [{q: "", p: 69}], lautsprecher: [{q: "", p: 49}], mikrofon: [{q: "", p: 79}] } },
+  // --- Konsolen ---
+  { brand: "PlayStation", name: "PlayStation 5 (PS5)", repairs: { hdmi: [{q: "", p: 119}], laufwerk: [{q: "Reinigung", p: 59}, {q: "Reparatur", p: 159}], luefter: [{q: "", p: 59}], waermeleitpaste: [{q: "", p: 139}] }, ohnePreis: ["netzteil"] },
+  { brand: "PlayStation", name: "PlayStation 5 Slim", repairs: {}, ohnePreis: ["hdmi", "laufwerk", "luefter", "waermeleitpaste", "netzteil"] },
+  { brand: "PlayStation", name: "PlayStation 5 Pro", repairs: {}, ohnePreis: ["hdmi", "luefter", "waermeleitpaste", "netzteil"] },
+  { brand: "PlayStation", name: "PlayStation 4 (PS4)", repairs: { hdmi: [{q: "", p: 89}], netzteil: [{q: "", p: 199}], laufwerk: [{q: "Reinigung", p: 59}], luefter: [{q: "", p: 59}], waermeleitpaste: [{q: "", p: 139}] } },
+  { brand: "PlayStation", name: "PlayStation 4 Slim", repairs: { hdmi: [{q: "", p: 79}], netzteil: [{q: "", p: 199}], waermeleitpaste: [{q: "", p: 139}] }, ohnePreis: ["luefter", "laufwerk"] },
+  { brand: "PlayStation", name: "PlayStation 4 Pro", repairs: { hdmi: [{q: "", p: 89}], netzteil: [{q: "", p: 199}], waermeleitpaste: [{q: "", p: 139}] }, ohnePreis: ["luefter", "laufwerk"] },
+  { brand: "Xbox", name: "Xbox Series X", repairs: { hdmi: [{q: "", p: 119}], waermeleitpaste: [{q: "", p: 139}] }, ohnePreis: ["luefter", "laufwerk", "netzteil"] },
+  { brand: "Xbox", name: "Xbox Series S", repairs: { hdmi: [{q: "", p: 119}], waermeleitpaste: [{q: "", p: 139}] }, ohnePreis: ["luefter", "netzteil"] },
+  { brand: "Xbox", name: "Xbox One", repairs: {}, ohnePreis: ["hdmi", "laufwerk", "luefter", "waermeleitpaste", "netzteil"] },
+  { brand: "Xbox", name: "Xbox One S", repairs: {}, ohnePreis: ["hdmi", "laufwerk", "luefter", "waermeleitpaste", "netzteil"] },
+  { brand: "Xbox", name: "Xbox One X", repairs: {}, ohnePreis: ["hdmi", "laufwerk", "luefter", "waermeleitpaste", "netzteil"] },
+  { brand: "Nintendo", name: "Nintendo Switch", repairs: { display: [{q: "", p: 119}], akku: [{q: "", p: 89}], ladebuchse: [{q: "", p: 99}], waermeleitpaste: [{q: "", p: 139}] }, ohnePreis: ["luefter"] },
+  { brand: "Nintendo", name: "Nintendo Switch OLED", repairs: { display: [{q: "", p: 179}], akku: [{q: "", p: 99}], ladebuchse: [{q: "", p: 89}], waermeleitpaste: [{q: "", p: 139}] }, ohnePreis: ["luefter"] },
+  { brand: "Nintendo", name: "Nintendo Switch Lite", repairs: { display: [{q: "", p: 119}], akku: [{q: "", p: 89}], ladebuchse: [{q: "", p: 99}], kopfhoererbuchse: [{q: "", p: 89}], waermeleitpaste: [{q: "", p: 139}], stickdrift: [{q: "ein Stick", p: 49}, {q: "beide Sticks", p: 79}] } },
+  { brand: "Nintendo", name: "Nintendo Switch 2", repairs: {}, ohnePreis: ["display", "akku", "ladebuchse", "luefter", "waermeleitpaste"] },
+  { brand: "Valve", name: "Valve Steam Deck", repairs: { display: [{q: "64 GB / 256 GB", p: 179}, {q: "512 GB", p: 199}], akku: [{q: "", p: 179}], backcover: [{q: "", p: 119}], waermeleitpaste: [{q: "", p: 139}], stickdrift: [{q: "Sticks & Tasten", p: 119}] }, ohnePreis: ["ladebuchse"] },
+  // --- Controller ---
+  { brand: "PlayStation", name: "PlayStation 5 Controller (DualSense)", repairs: { stickdrift: [{q: "", p: 79}], akku: [{q: "", p: 39}], ladebuchse: [{q: "", p: 49}] }, ohnePreis: ["tasten"] },
+  { brand: "PlayStation", name: "PlayStation 5 Controller DualSense Edge", repairs: {}, ohnePreis: ["stickdrift", "akku", "ladebuchse", "tasten"] },
+  { brand: "PlayStation", name: "PlayStation 4 Controller (DualShock 4)", repairs: { akku: [{q: "", p: 39}] }, ohnePreis: ["stickdrift", "ladebuchse", "tasten"] },
+  { brand: "Xbox", name: "Xbox Wireless Controller", repairs: {}, ohnePreis: ["stickdrift", "ladebuchse", "tasten"] },
+  { brand: "Nintendo", name: "Nintendo Switch Joy-Con", repairs: { stickdrift: [{q: "ein Stick", p: 49}, {q: "beide Sticks", p: 79}] }, ohnePreis: ["akku", "tasten"] },
+  { brand: "Nintendo", name: "Nintendo Switch 2 Joy-Con 2", repairs: {}, ohnePreis: ["stickdrift", "akku", "tasten"] },
+  { brand: "Nintendo", name: "Nintendo Switch Pro Controller", repairs: {}, ohnePreis: ["stickdrift", "akku", "tasten"] },
+  // --- MacBooks ab 2020 ---
+  { brand: "Apple", name: "MacBook Air 13\" (M1, 2020)", repairs: { display: [{q: "", p: 518}], akku: [{q: "", p: 399}], ladebuchse: [{q: "", p: 198}], waermeleitpaste: [{q: "", p: 89}] } },
+  { brand: "Apple", name: "MacBook Air 13\" (M2, 2022)", repairs: { display: [{q: "", p: 608}], akku: [{q: "", p: 399}], ladebuchse: [{q: "", p: 198}], waermeleitpaste: [{q: "", p: 89}] } },
+  { brand: "Apple", name: "MacBook Air 13\" (M3, 2024)", repairs: {} },
+  { brand: "Apple", name: "MacBook Air 13\" (M4, 2025)", repairs: {} },
+  { brand: "Apple", name: "MacBook Air 15\" (M2, 2023)", repairs: {} },
+  { brand: "Apple", name: "MacBook Air 15\" (M3, 2024)", repairs: {} },
+  { brand: "Apple", name: "MacBook Air 15\" (M4, 2025)", repairs: {} },
+  { brand: "Apple", name: "MacBook Pro 13\" (M1, 2020)", repairs: {} },
+  { brand: "Apple", name: "MacBook Pro 13\" (M2, 2022)", repairs: {} },
+  { brand: "Apple", name: "MacBook Pro 14\" (M1 Pro/Max, 2021)", repairs: { display: [{q: "", p: 809}], akku: [{q: "", p: 399}], ladebuchse: [{q: "", p: 198}], waermeleitpaste: [{q: "", p: 89}] } },
+  { brand: "Apple", name: "MacBook Pro 14\" (M3, 2023)", repairs: { display: [{q: "", p: 809}], akku: [{q: "", p: 399}], ladebuchse: [{q: "", p: 198}], waermeleitpaste: [{q: "", p: 89}] } },
+  { brand: "Apple", name: "MacBook Pro 14\" (M4, 2024)", repairs: {} },
+  { brand: "Apple", name: "MacBook Pro 16\" (M1 Pro/Max, 2021)", repairs: {} },
+  { brand: "Apple", name: "MacBook Pro 16\" (M4 Pro/Max, 2024)", repairs: {} },
+  // --- Notebooks anderer Marken (ohne Festpreise, Reparaturen siehe STANDARD_OHNE_PREIS) ---
+  { brand: "Lenovo", name: "Lenovo Laptop", repairs: {} },
+  { brand: "HP", name: "HP Laptop", repairs: {} },
+  { brand: "Dell", name: "Dell Laptop", repairs: {} },
+  { brand: "Asus", name: "Asus Laptop", repairs: {} },
+  { brand: "Acer", name: "Acer Laptop", repairs: {} },
+  { brand: "MSI", name: "MSI Laptop", repairs: {} },
+  { brand: "Medion", name: "Medion Laptop", repairs: {} },
+  { brand: "Fujitsu", name: "Fujitsu Laptop", repairs: {} },
+  { brand: "Samsung", name: "Galaxy Book", repairs: {} },
+  { brand: "Huawei", name: "MateBook", repairs: {} },
+  // --- iMac und PC (ohne Festpreise) ---
+  { brand: "Apple", name: "iMac 21,5\" (2012–2019)", repairs: {}, ohnePreis: ["display", "ssd", "ram", "netzteil", "luefter", "macos", "datenuebertragung", "datenrettung"] },
+  { brand: "Apple", name: "iMac 27\" (2012–2020)", repairs: {}, ohnePreis: ["display", "ssd", "ram", "netzteil", "luefter", "macos", "datenuebertragung", "datenrettung"] },
+  { brand: "Apple", name: "iMac 24\" (M1, 2021)", repairs: {}, ohnePreis: ["display", "macos", "datenuebertragung", "datenrettung"] },
+  { brand: "Apple", name: "iMac 24\" (M3, 2023)", repairs: {}, ohnePreis: ["display", "macos", "datenuebertragung", "datenrettung"] },
+  { brand: "Apple", name: "iMac 24\" (M4, 2024)", repairs: {}, ohnePreis: ["display", "macos", "datenuebertragung", "datenrettung"] },
+  { brand: "PC", name: "Desktop-PC", repairs: {}, ohnePreis: ["netzteil", "ssd", "ram", "grafikkarte", "luefter", "windows", "datenuebertragung", "datenrettung"] },
+  { brand: "PC", name: "Gaming-PC", repairs: {}, ohnePreis: ["netzteil", "grafikkarte", "ssd", "ram", "luefter", "waermeleitpaste", "windows", "datenuebertragung", "datenrettung"] },
+  { brand: "PC", name: "All-in-One-PC", repairs: {}, ohnePreis: ["display", "netzteil", "ssd", "ram", "luefter", "windows", "datenuebertragung", "datenrettung"] },
 ];

@@ -1,0 +1,87 @@
+<app-nav-bar></app-nav-bar>
+
+<main class="page reparatur-page">
+  <section class="section" *ngIf="region; else nichtGefunden">
+    <nav class="breadcrumb" aria-label="Brotkrümel">
+      <a routerLink="/">Startseite</a> › <a routerLink="/anfahrt">Anfahrt</a> › <span>{{ region.ort }}</span>
+    </nav>
+
+    <h1>Handy-Reparatur für {{ region.ort }}</h1>
+    <p class="section-subtitle">{{ region.intro }}</p>
+    <p *ngIf="region.ortsteile">Ortsteile: {{ region.ortsteile }}.</p>
+
+    <div class="kontakt-box">
+      <h2>Unsere einzige Werkstatt</h2>
+      <p>
+        <strong>Phone Doctor</strong><br />
+        {{ contact.address }}<br />
+        Bergen-Enkheim, direkt gegenüber dem Hessen-Center (nicht im Einkaufszentrum)<br />
+        <span *ngFor="let oh of contact.openingHours">{{ oh.label }}: {{ oh.time }}<br /></span>
+        Entfernung {{ region.aus }}: {{ region.luftlinie }}
+      </p>
+    </div>
+
+    <div class="cta-buttons">
+      <a class="btn primary" [href]="route" target="_blank" rel="noopener noreferrer">📍 Route {{ region.aus }}</a>
+      <a class="btn whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">💬 Teil per WhatsApp prüfen</a>
+      <a class="btn tel" [href]="'tel:' + contact.phone">☎️ {{ telefonAnzeige(contact.phone) }}</a>
+    </div>
+
+    <h2>So kommst du {{ region.aus }} zu uns</h2>
+    <div class="problem-liste">
+      <article class="problem" *ngFor="let w of region.wege">
+        <h3>{{ w.mittel === 'auto' ? '🚗 Mit dem Auto' : '🚌 Mit Bus und Bahn' }} ab {{ w.von }}</h3>
+        <p>{{ w.text }}</p>
+      </article>
+    </div>
+    <p class="hinweis">{{ messung }}</p>
+
+    <h2>Häufige Reparaturen und Preise</h2>
+    <div class="problem-liste">
+      <article class="problem" *ngFor="let l of leistungen">
+        <h3><a [routerLink]="['/reparatur', l.slug]">{{ l.name }}</a></h3>
+        <p class="preis" *ngIf="l.ab !== null">ab {{ l.ab }} €</p>
+      </article>
+    </div>
+    <p class="hinweis">
+      Unverbindliche Richtpreise, je nach Modell und Ersatzteil-Qualität. Den Preis für dein Modell
+      findest du im <a routerLink="/preise">Preisrechner</a>. 6 Monate Garantie auf jede Reparatur (außer bei Wasserschäden).
+    </p>
+
+    <div class="modell-links">
+      <h2>Alle Reparaturen</h2>
+      <ul>
+        <li *ngFor="let s of seiten">
+          <a [routerLink]="['/reparatur', s.slug]">{{ s.kurzname }}</a>
+        </li>
+      </ul>
+    </div>
+
+    <h2>Häufige Fragen</h2>
+    <div class="faq-liste">
+      <article *ngFor="let f of faqs">
+        <h3>{{ f.frage }}</h3>
+        <p>{{ f.antwort }}</p>
+      </article>
+    </div>
+
+    <div class="verwandt">
+      <h2>Weitere Orte in der Umgebung</h2>
+      <ul>
+        <li *ngFor="let r of andereRegionen">
+          <a [routerLink]="['/', r.slug]">Handy-Reparatur für {{ r.ort }}</a>
+        </li>
+        <li><a routerLink="/anfahrt">Anfahrt zur Werkstatt</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <ng-template #nichtGefunden>
+    <section class="section">
+      <h1>Seite nicht gefunden</h1>
+      <p>Hier geht's zur <a routerLink="/anfahrt">Anfahrt</a> und zur <a routerLink="/">Startseite</a>.</p>
+    </section>
+  </ng-template>
+</main>
+
+<app-footer></app-footer>

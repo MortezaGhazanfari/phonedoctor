@@ -37,6 +37,36 @@
       vor der Reparatur.
     </p>
 
+    <div class="preis-tabelle" *ngIf="seite.preisTabelle && tabellenZeilen.length">
+      <h2>{{ seite.preisTabelle.titel }}</h2>
+      <p class="hinweis">{{ seite.preisTabelle.einleitung }}</p>
+      <div class="tabelle-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Modell</th>
+              <th scope="col" *ngFor="let k of tabellenKoepfe">{{ k }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let z of tabellenZeilen">
+              <th scope="row"><a [routerLink]="z.link">{{ z.name }}</a></th>
+              <td *ngFor="let c of z.zellen">
+                <a *ngIf="c.ab !== null" [routerLink]="c.link">ab {{ c.ab }} €</a>
+                <span *ngIf="c.ab === null">–</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hinweis">Dein Modell fehlt? <a routerLink="/preise">Zum Preisrechner mit allen Modellen</a></p>
+    </div>
+
+    <section class="abschnitt" *ngFor="let a of seite.abschnitte">
+      <h2>{{ a.titel }}</h2>
+      <p *ngFor="let absatz of a.absaetze">{{ absatz }}</p>
+    </section>
+
     <div class="modell-links" *ngIf="markenGruppen.length">
       <h2>Preise für dein Modell</h2>
       <div *ngFor="let g of markenGruppen">

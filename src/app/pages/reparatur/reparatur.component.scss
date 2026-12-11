@@ -1,0 +1,47 @@
+// Ergänzungen für die Sammelseiten: Preistabelle und zusätzliche Textabschnitte.
+.preis-tabelle {
+  margin: 2rem 0;
+
+  .tabelle-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background: #fff;
+  }
+
+  th,
+  td {
+    padding: 0.55rem 0.7rem;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  thead th {
+    background: #f3f4f6;
+    font-weight: 700;
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+
+  a {
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.abschnitt {
+  margin: 2rem 0;
+
+  p {
+    line-height: 1.6;
+  }
+}

@@ -1,11 +1,28 @@
 import { DeviceModel, PRICE_DATA } from '../preise/price-data';
-import { geraeteTyp } from '../preise/geraete';
+import { abPreisFuer, geraeteTyp, modellSlug } from '../preise/geraete';
+import { QUALITAET_INFO } from '../preise/qualitaeten';
 
 export interface Problem {
   /** Kategorie-ID aus der Preisdatenbank; ohne Preise dort zeigt die Seite „Preis nach Diagnose". */
   kategorie: string;
   titel: string;
   text: string;
+  /** Nur diese Modelle für den „ab“-Preis berücksichtigen (z. B. nur iPhones auf der Display-Seite). */
+  nur?: (m: DeviceModel) => boolean;
+}
+
+export interface Abschnitt {
+  titel: string;
+  absaetze: string[];
+}
+
+/** Preistabelle mit echten Preisen aus price-data.ts; jede Zelle verlinkt die passende Reparatur-Detailseite. */
+export interface PreisTabelle {
+  titel: string;
+  einleitung: string;
+  kategorien: string[];
+  /** Modell-Slugs in Anzeige-Reihenfolge; unbekannte Slugs werden beim Build als Fehler gemeldet. */
+  modelle: string[];
 }
 
 export interface Faq {
@@ -30,9 +47,50 @@ export interface ReparaturSeite {
   modelle: (m: DeviceModel) => boolean;
   /** Spezialseiten (Datenrettung, Wasserschaden, Platine): keine Preise, Leistungen statt Preisliste. */
   ohnePreise?: boolean;
+  /** Zusätzliche Textabschnitte nach den Preisen. */
+  abschnitte?: Abschnitt[];
+  preisTabelle?: PreisTabelle;
+  /** Lange Modellliste ausblenden (Seiten, die modellübergreifend nach Reparatur statt nach Gerät sortiert sind). */
+  ohneModellliste?: boolean;
 }
 
-const ALLGEMEINE_FAQS: Faq[] = [
+export function abPreisProblem(modelle: DeviceModel[], p: Problem): number | null {
+  return abPreisFuer(p.nur ? modelle.filter(p.nur) : modelle, p.kategorie);
+}
+
+export function tabellenModelle(t: PreisTabelle): DeviceModel[] {
+  return t.modelle.map((slug) => {
+    const m = PRICE_DATA.find((x) => modellSlug(x) === slug);
+    if (!m) throw new Error(`Preistabelle: Modell „${slug}“ nicht in price-data.ts`);
+    return m;
+  });
+}
+
+const istIphone = (m: DeviceModel) => m.brand === 'Apple' && geraeteTyp(m) === 'handy';
+const istSamsungHandy = (m: DeviceModel) => m.brand === 'Samsung' && geraeteTyp(m) === 'handy';
+const istAndereHandy = (m: DeviceModel) => m.brand !== 'Apple' && m.brand !== 'Samsung' && geraeteTyp(m) === 'handy';
+const istTablet = (m: DeviceModel) => geraeteTyp(m) === 'tablet';
+const istWatch = (m: DeviceModel) => geraeteTyp(m) === 'smartwatch';
+
+const ABLAUF_ABSCHNITT: Abschnitt = {
+  titel: 'So läuft die Reparatur ab',
+  absaetze: [
+    '1. Komm ohne Termin in die Borsigallee 37 (gegenüber dem Hessen-Center) – oder schick uns vorher per WhatsApp Modell und Schaden, dann prüfen wir, ob das Ersatzteil vorrätig ist.',
+    '2. Wir schauen uns dein Gerät an und nennen dir den Preis. Erst mit deiner Zustimmung legen wir los.',
+    '3. Display- und Akku-Tausch bei Handys und Tablets dauern mit vorrätigem Teil meist 30 bis 90 Minuten. Muss ein Teil bestellt werden, melden wir uns, sobald dein Gerät fertig ist.',
+    '4. Nach der Reparatur testen wir das Gerät. Du bekommst 6 Monate Garantie auf Ersatzteil und Arbeit (außer bei Wasserschäden).',
+  ],
+};
+
+const QUALITAETEN_ABSCHNITT: Abschnitt = {
+  titel: 'Welche Ersatzteil-Qualität passt zu dir?',
+  absaetze: [
+    'Bei vielen Modellen hast du die Wahl zwischen mehreren Qualitätsstufen. Welche es für dein Gerät gibt, siehst du auf der jeweiligen Modellseite.',
+    ...Object.entries(QUALITAET_INFO).map(([stufe, text]) => `${stufe}: ${text}`),
+  ],
+};
+
+export const ALLGEMEINE_FAQS: Faq[] = [
   {
     frage: 'Brauche ich einen Termin?',
     antwort:
@@ -41,7 +99,7 @@ const ALLGEMEINE_FAQS: Faq[] = [
   {
     frage: 'Bekomme ich Garantie auf die Reparatur?',
     antwort:
-      'Ja, auf jede Reparatur bekommst du 6 Monate Garantie – auf das verbaute Ersatzteil und unsere Arbeit. Ausgenommen sind Wasserschäden und daraus entstehende Folgeschäden, weil sich dort eine dauerhafte Funktion technisch nicht garantieren lässt. Deine gesetzlichen Gewährleistungsrechte bleiben davon unberührt.',
+      'Ja, auf jede Reparatur bekommst du 6 Monate Garantie – auf das verbaute Ersatzteil und unsere Arbeit. Ausgenommen sind Wasserschäden und daraus entstehende Folgeschäden. Deine gesetzlichen Gewährleistungsrechte bleiben davon unberührt.',
   },
 ];
 
@@ -51,7 +109,7 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
     kurzname: 'Handy-Reparatur',
     geraet: 'Handy',
     beimGeraet: 'beim Handy',
-    titel: 'Handy Reparatur Frankfurt – Display, Akku, Ladebuchse | Phone Doctor',
+    titel: 'Handy Reparatur Frankfurt – alle Marken & Modelle | Phone Doctor',
     h1: 'Handy-Reparatur in Frankfurt',
     beschreibung:
       'Handy kaputt? Display, Akku oder Ladebuchse – Phone Doctor in Frankfurt repariert Smartphones aller Marken, ohne Termin und oft am selben Tag. Preise online.',
@@ -89,6 +147,16 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
       ...ALLGEMEINE_FAQS,
     ],
     modelle: (m) => geraeteTyp(m) === 'handy',
+    abschnitte: [
+      {
+        titel: 'Aus der Frankfurter Innenstadt zu uns',
+        absaetze: [
+          'Ab Konstablerwache mit der U4 oder U7 ohne Umsteigen in ca. 15 Minuten, ab Hauptbahnhof mit der U4 ohne Umsteigen in ca. 22 Minuten (laut Google Maps, gemessen am 11.12.2026). Von der Haltestelle sind es nur ein paar Schritte bis zur Borsigallee 37, gegenüber dem Hessen-Center.',
+          'Wie du aus Maintal, Bad Vilbel, Offenbach oder Hanau zu uns kommst, steht mit gemessenen Fahrzeiten auf unserer Anfahrtsseite.',
+        ],
+      },
+      ABLAUF_ABSCHNITT,
+    ],
   },
   {
     slug: 'iphone-reparatur-frankfurt',
@@ -100,8 +168,8 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
     beschreibung:
       'iPhone Display gebrochen oder Akku schwach? iPhone-Reparatur in Frankfurt bis iPhone 17 – Original- oder Qualitätsteile, oft am selben Tag. Preise online.',
     intro: [
-      'Ob iPhone 16, iPhone 13 oder ein älteres Modell: Wir reparieren iPhones jeder Generation – Display, Akku, Ladebuchse, Kamera, Rückglas und mehr. Bei Display und Akku hast du meist die Wahl zwischen Apple-Originalteil und günstigeren Qualitätsstufen; wir beraten dich ehrlich, was sich für dein Gerät lohnt.',
-      'Die meisten iPhone-Reparaturen erledigen wir noch am selben Tag in unserem Laden in der Borsigallee 37 in Frankfurt.',
+      'Ob iPhone 17, iPhone Air, iPhone 13 oder ein älteres Modell: Wir reparieren iPhones jeder Generation – Display, Akku, Ladebuchse, Kamera, Rückglas und mehr. Bei Display und Akku hast du meist die Wahl zwischen Apple-Originalteil und günstigeren Qualitätsstufen; wir beraten dich ehrlich, was sich für dein Gerät lohnt.',
+      'Die meisten iPhone-Reparaturen erledigen wir noch am selben Tag in unserem Laden in der Borsigallee 37 in Frankfurt-Bergen-Enkheim, direkt gegenüber dem Hessen-Center. Die Preise für die beliebtesten Modelle findest du in der Tabelle unten – jeder Preis führt zur passenden Reparaturseite mit allen Details.',
     ],
     marken: 'Wir reparieren alle iPhone-Modelle, auch iPhone SE, mini, Plus, Pro und Pro Max.',
     probleme: [
@@ -127,16 +195,47 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
         frage: 'Funktioniert Face ID nach dem Display-Tausch noch?',
         antwort: 'Ja, beim Display-Tausch bleibt Face ID erhalten, weil die Sensoren im Gerät bleiben.',
       },
+      {
+        frage: 'Wann lohnt sich ein neuer iPhone-Akku?',
+        antwort:
+          'Den Zustand siehst du unter Einstellungen › Batterie › Batteriezustand. Liegt die maximale Kapazität unter etwa 80 %, geht das iPhone plötzlich aus oder wird es spürbar langsamer, lohnt sich ein Akku-Tausch meist.',
+      },
+      {
+        frage: 'Zeigt mein iPhone nach der Reparatur einen Hinweis an?',
+        antwort:
+          'Bei neueren iPhones kann iOS nach einem Teiletausch in den Einstellungen einen Hinweis zur Teile- und Reparaturhistorie anzeigen. Wir erklären dir vor der Reparatur, was das bei deinem Modell und der gewählten Qualität bedeutet.',
+      },
+      {
+        frage: 'Bleiben meine Daten auf dem iPhone erhalten?',
+        antwort:
+          'Ja. Bei Display-, Akku-, Rückglas- oder Ladebuchsen-Reparaturen setzen wir dein iPhone nicht zurück – deine Daten bleiben auf dem Gerät. Ein aktuelles iCloud-Backup schadet trotzdem nie.',
+      },
       ...ALLGEMEINE_FAQS,
     ],
     modelle: (m) => m.brand === 'Apple' && geraeteTyp(m) === 'handy',
+    preisTabelle: {
+      titel: 'iPhone-Reparatur: Preise der beliebtesten Modelle',
+      einleitung: 'Ab-Preise in Euro (günstigste Qualitätsstufe). Ein Klick auf einen Preis öffnet die Reparaturseite mit allen Qualitätsstufen.',
+      kategorien: ['display', 'akku', 'backcover', 'kameraglas'],
+      modelle: [
+        'iphone-17-pro-max', 'iphone-17-pro', 'iphone-17', 'iphone-air', 'iphone-17e',
+        'iphone-16-pro-max', 'iphone-16-pro', 'iphone-16-plus', 'iphone-16', 'iphone-16e',
+        'iphone-15-pro-max', 'iphone-15-pro', 'iphone-15-plus', 'iphone-15',
+        'iphone-14-pro-max', 'iphone-14-pro', 'iphone-14-plus', 'iphone-14',
+        'iphone-13-pro-max', 'iphone-13-pro', 'iphone-13', 'iphone-13-mini',
+        'iphone-12-pro-max', 'iphone-12-pro', 'iphone-12', 'iphone-12-mini',
+        'iphone-11-pro-max', 'iphone-11-pro', 'iphone-11',
+        'iphone-se-3-gen', 'iphone-se-2020', 'iphone-xr', 'iphone-xs', 'iphone-x',
+      ],
+    },
+    abschnitte: [QUALITAETEN_ABSCHNITT, ABLAUF_ABSCHNITT],
   },
   {
     slug: 'samsung-reparatur-frankfurt',
     kurzname: 'Samsung-Reparatur',
     geraet: 'Samsung Galaxy',
     beimGeraet: 'beim Samsung Galaxy',
-    titel: 'Samsung Galaxy Reparatur Frankfurt – Display & Akku | Phone Doctor',
+    titel: 'Samsung Galaxy Reparatur Frankfurt: Display & Akku | Phone Doctor',
     h1: 'Samsung-Galaxy-Reparatur in Frankfurt',
     beschreibung:
       'Samsung Display kaputt oder Akku schlecht? Reparatur für Galaxy S, A, Note, Z Flip und Z Fold in Frankfurt – oft am selben Tag. Preise online.',
@@ -166,6 +265,143 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
       ...ALLGEMEINE_FAQS,
     ],
     modelle: (m) => m.brand === 'Samsung' && geraeteTyp(m) === 'handy',
+  },
+  {
+    slug: 'display-reparatur-frankfurt',
+    kurzname: 'Display-Reparatur',
+    geraet: 'Display',
+    beimGeraet: 'beim Handy, Tablet oder Laptop',
+    titel: 'Display Reparatur Frankfurt – Handy, iPad & Laptop | Phone Doctor',
+    h1: 'Display-Reparatur in Frankfurt',
+    beschreibung:
+      'Display gebrochen? Display-Reparatur in Frankfurt für iPhone, Samsung, iPad, MacBook & Laptop – ohne Termin, Handy oft in 30–90 Min. Echte Preise online.',
+    intro: [
+      'Gesprungenes Glas, Streifen, schwarzes Bild oder ein Touchscreen, der nicht mehr reagiert: Wir tauschen Displays von Smartphones, iPads und Tablets, Smartwatches, MacBooks und Laptops. Bei Handys und Tablets ist der Display-Tausch mit vorrätigem Teil meist in 30 bis 90 Minuten erledigt.',
+      'Du findest uns in der Borsigallee 37 in Frankfurt-Bergen-Enkheim, direkt gegenüber dem Hessen-Center. Vor jeder Reparatur nennen wir dir den Preis – die Richtpreise für die gefragtesten Modelle stehen unten in der Tabelle.',
+    ],
+    marken:
+      'Wir tauschen Displays bei iPhone, Samsung Galaxy, Google Pixel, Xiaomi, Huawei und weiteren Marken, bei iPad und Galaxy Tab, der Apple Watch sowie bei MacBooks und Laptops.',
+    probleme: [
+      { kategorie: 'display', nur: istIphone, titel: 'iPhone-Display gebrochen', text: 'Je nach Modell als Apple-Originalteil, Refurbished-, Premium- oder Standard-Display. Face ID bleibt erhalten.' },
+      { kategorie: 'display', nur: istSamsungHandy, titel: 'Samsung-Galaxy-Display defekt', text: 'Galaxy S, A, Note und Foldables wie Z Flip und Z Fold – bei AMOLED-Displays meist als Samsung-Originalteil.' },
+      { kategorie: 'display', nur: istAndereHandy, titel: 'Display von Pixel, Xiaomi, Huawei & Co.', text: 'Auch für Google Pixel, Xiaomi, Huawei, OnePlus, Oppo, Sony und Motorola tauschen wir die Displayeinheit.' },
+      { kategorie: 'glas', nur: (m) => geraeteTyp(m) === 'handy', titel: 'Frontglas oder Touchscreen (Handy)', text: 'Bei vielen Handy-Modellen bieten wir den Tausch von Frontglas bzw. Touchscreen separat an – Preis und Verfügbarkeit stehen auf der Modellseite.' },
+      { kategorie: 'glas', nur: istTablet, titel: 'iPad- oder Tablet-Glas gesprungen', text: 'Bei vielen iPads und Tablets tauschen wir nur das Touch-Glas – das ist günstiger als ein komplettes Display.' },
+      { kategorie: 'display', nur: istTablet, titel: 'iPad- oder Tablet-Display defekt', text: 'Kein Bild, Streifen oder Flecken – dann tauschen wir die Displayeinheit.' },
+      { kategorie: 'display', nur: istWatch, titel: 'Smartwatch-Display gebrochen', text: 'Display-Tausch für die Apple Watch – weitere Smartwatch-Marken auf Anfrage.' },
+      { kategorie: 'display', nur: (m) => geraeteTyp(m) === 'mac', titel: 'MacBook-Display defekt', text: 'Gebrochenes Panel, Streifen oder kein Bild beim MacBook Air und MacBook Pro.' },
+      { kategorie: 'display', nur: (m) => geraeteTyp(m) === 'notebook', titel: 'Laptop-Display defekt', text: 'Display-Tausch für Notebooks, Surface Laptop und Galaxy Book.' },
+    ],
+    faqs: [
+      {
+        frage: 'Wo kann ich mein Display in Frankfurt reparieren lassen?',
+        antwort:
+          'Bei Phone Doctor in der Borsigallee 37, 60388 Frankfurt am Main (Bergen-Enkheim, gegenüber dem Hessen-Center). Komm einfach ohne Termin vorbei oder schick uns vorher per WhatsApp dein Modell.',
+      },
+      {
+        frage: 'Wie lange dauert ein Display-Tausch?',
+        antwort:
+          'Bei Handys und Tablets mit vorrätigem Ersatzteil meist 30 bis 90 Minuten. Muss das Display bestellt werden – etwa bei seltenen Modellen, MacBooks oder Laptops –, melden wir uns, sobald dein Gerät fertig ist.',
+      },
+      {
+        frage: 'Muss das ganze Display getauscht werden oder nur das Glas?',
+        antwort:
+          'Das hängt vom Schaden und vom Modell ab. Sind Bild oder Touch defekt – Streifen, Flecken, schwarzes Bild –, tauschen wir die komplette Displayeinheit. Bei vielen Modellen, vor allem bei iPads und Tablets, bieten wir außerdem den günstigeren Tausch von Frontglas bzw. Touchscreen an. Welche Möglichkeiten es für dein Gerät gibt, siehst du auf der jeweiligen Modellseite.',
+      },
+      {
+        frage: 'Bleiben meine Daten beim Display-Tausch erhalten?',
+        antwort: 'Ja. Wir setzen dein Gerät nicht zurück, deine Daten bleiben erhalten. Ein Backup vorher schadet trotzdem nie.',
+      },
+      {
+        frage: 'Kann ich mein Handy mit gesprungenem Display weiter benutzen?',
+        antwort:
+          'Solange Bild und Touch funktionieren, meistens schon. Risse werden aber oft größer, Glassplitter können sich lösen und durch Spalten gelangen Staub und Feuchtigkeit ins Gerät. Lass das Display deshalb am besten bald tauschen.',
+      },
+      ...ALLGEMEINE_FAQS,
+    ],
+    modelle: (m) => ['handy', 'tablet', 'smartwatch', 'mac', 'notebook'].includes(geraeteTyp(m)),
+    ohneModellliste: true,
+    preisTabelle: {
+      titel: 'Display-Tausch: Preise der gefragtesten Modelle',
+      einleitung: 'Ab-Preise in Euro (günstigste Qualitätsstufe). Ein Klick auf den Preis öffnet die Reparaturseite des Modells. Alle weiteren Modelle findest du im Preisrechner.',
+      kategorien: ['display'],
+      modelle: [
+        'iphone-17-pro-max', 'iphone-17', 'iphone-16-pro-max', 'iphone-16', 'iphone-16e', 'iphone-15-pro-max', 'iphone-15-pro', 'iphone-15',
+        'iphone-14-pro-max', 'iphone-14', 'iphone-13', 'iphone-12', 'iphone-11', 'iphone-x',
+        'samsung-galaxy-s25-ultra', 'samsung-galaxy-s24-ultra', 'samsung-galaxy-s24', 'samsung-galaxy-s23', 'samsung-galaxy-s22',
+        'samsung-galaxy-s20-fe', 'samsung-galaxy-z-flip-5', 'samsung-galaxy-z-flip-4', 'samsung-galaxy-a55-sm-a556', 'samsung-galaxy-a14-5g-sm-a146',
+        'ipad-10-generation', 'ipad-air-13-6th-gen-m2', 'macbook-air-13-m1-2020',
+      ],
+    },
+    abschnitte: [QUALITAETEN_ABSCHNITT, ABLAUF_ABSCHNITT],
+  },
+  {
+    slug: 'akku-tausch-frankfurt',
+    kurzname: 'Akku-Tausch',
+    geraet: 'Akku',
+    beimGeraet: 'beim Handy, Tablet oder Laptop',
+    titel: 'Akku Tausch Frankfurt – Handy, iPhone & Laptop | Phone Doctor',
+    h1: 'Akku-Tausch in Frankfurt',
+    beschreibung:
+      'Akku schwach oder aufgebläht? Akkuwechsel in Frankfurt für iPhone, Samsung, iPad, Smartwatch, MacBook & Laptop – ohne Termin. Echte Preise online.',
+    intro: [
+      'Dein Handy hält keinen Tag mehr durch, geht bei 20 % plötzlich aus oder der Akku wölbt sich schon? Wir wechseln Akkus von Smartphones, iPads und Tablets, Smartwatches, MacBooks, Laptops und der Nintendo Switch. Bei Handys und Tablets ist der Akku-Tausch mit vorrätigem Teil meist in 30 bis 90 Minuten erledigt.',
+      'Du findest uns in der Borsigallee 37 in Frankfurt-Bergen-Enkheim, direkt gegenüber dem Hessen-Center. Die Richtpreise für die gefragtesten Modelle stehen unten in der Tabelle.',
+    ],
+    marken:
+      'Wir tauschen Akkus bei iPhone, Samsung Galaxy, Google Pixel, Xiaomi, Huawei und weiteren Marken, bei iPad und Galaxy Tab, der Apple Watch, bei MacBooks, Laptops und der Nintendo Switch.',
+    probleme: [
+      { kategorie: 'akku', nur: istIphone, titel: 'iPhone-Akku schwach', text: 'Je nach Modell als Apple-Originalteil oder Premium-Akku.' },
+      { kategorie: 'akku', nur: istSamsungHandy, titel: 'Samsung-Galaxy-Akku schwach', text: 'Akku-Tausch für Galaxy S, A, Note sowie Z Flip und Z Fold.' },
+      { kategorie: 'akku', nur: istAndereHandy, titel: 'Akku von Pixel, Xiaomi, Huawei & Co.', text: 'Auch für Google Pixel, Xiaomi, Huawei, OnePlus, Sony und Motorola.' },
+      { kategorie: 'akku', nur: istTablet, titel: 'iPad- oder Tablet-Akku', text: 'Das Tablet hält nicht mehr durch oder lädt nur noch langsam? Ein neuer Akku hilft.' },
+      { kategorie: 'akku', nur: istWatch, titel: 'Smartwatch-Akku', text: 'Akku-Tausch für die Apple Watch – weitere Smartwatch-Marken auf Anfrage.' },
+      { kategorie: 'akku', nur: (m) => geraeteTyp(m) === 'mac', titel: 'MacBook-Akku', text: 'macOS meldet „Service empfohlen“ oder das MacBook hält nur noch kurz durch.' },
+      { kategorie: 'akku', nur: (m) => geraeteTyp(m) === 'notebook', titel: 'Laptop-Akku', text: 'Akku-Tausch für Notebooks, Surface Laptop und Galaxy Book.' },
+      { kategorie: 'akku', nur: (m) => geraeteTyp(m) === 'konsole' || geraeteTyp(m) === 'controller', titel: 'Konsolen- und Controller-Akku', text: 'Zum Beispiel für die Nintendo Switch.' },
+    ],
+    faqs: [
+      {
+        frage: 'Wo kann ich in Frankfurt den Akku wechseln lassen?',
+        antwort:
+          'Bei Phone Doctor in der Borsigallee 37, 60388 Frankfurt am Main (Bergen-Enkheim, gegenüber dem Hessen-Center). Komm einfach ohne Termin vorbei oder frag per WhatsApp vorher, ob der Akku für dein Modell vorrätig ist.',
+      },
+      {
+        frage: 'Woran erkenne ich, dass der Akku getauscht werden muss?',
+        antwort:
+          'Typische Zeichen: Das Gerät hält deutlich kürzer durch, geht bei mittlerem Ladestand plötzlich aus, wird beim Laden sehr warm oder das Gehäuse wölbt sich. Beim iPhone siehst du den Zustand unter Einstellungen › Batterie › Batteriezustand – unter etwa 80 % lohnt sich ein Tausch meist.',
+      },
+      {
+        frage: 'Mein Akku ist aufgebläht – was soll ich tun?',
+        antwort:
+          'Lade das Gerät nicht mehr, drück nicht auf das Gehäuse und bring es möglichst bald vorbei. Ein aufgeblähter Akku kann das Display oder die Rückseite aus dem Gehäuse drücken.',
+      },
+      {
+        frage: 'Wie lange dauert ein Akku-Tausch?',
+        antwort:
+          'Bei Handys und Tablets mit vorrätigem Akku meist 30 bis 90 Minuten. Muss der Akku bestellt werden – etwa bei seltenen Modellen, MacBooks oder Laptops –, melden wir uns, sobald dein Gerät fertig ist.',
+      },
+      {
+        frage: 'Bleiben meine Daten beim Akku-Tausch erhalten?',
+        antwort: 'Ja. Wir setzen dein Gerät nicht zurück, deine Daten bleiben erhalten. Ein Backup vorher schadet trotzdem nie.',
+      },
+      ...ALLGEMEINE_FAQS,
+    ],
+    modelle: (m) => ['handy', 'tablet', 'smartwatch', 'mac', 'notebook', 'konsole', 'controller'].includes(geraeteTyp(m)),
+    ohneModellliste: true,
+    preisTabelle: {
+      titel: 'Akku-Tausch: Preise der gefragtesten Modelle',
+      einleitung: 'Ab-Preise in Euro (günstigste Qualitätsstufe). Ein Klick auf den Preis öffnet die Reparaturseite des Modells. Alle weiteren Modelle findest du im Preisrechner.',
+      kategorien: ['akku'],
+      modelle: [
+        'iphone-17-pro-max', 'iphone-17', 'iphone-16-pro-max', 'iphone-16', 'iphone-15-pro-max', 'iphone-15-pro', 'iphone-15',
+        'iphone-14-pro-max', 'iphone-14-pro', 'iphone-14', 'iphone-13', 'iphone-12', 'iphone-11', 'iphone-se-2020', 'iphone-x',
+        'samsung-galaxy-s24-ultra', 'samsung-galaxy-s24', 'samsung-galaxy-s23', 'samsung-galaxy-s22', 'samsung-galaxy-s20-fe',
+        'samsung-galaxy-z-flip-5', 'samsung-galaxy-a55-sm-a556', 'samsung-galaxy-a14-5g-sm-a146',
+        'ipad-10-generation', 'ipad-9-generation', 'macbook-air-13-m1-2020', 'nintendo-switch',
+      ],
+    },
+    abschnitte: [ABLAUF_ABSCHNITT],
   },
   {
     slug: 'tablet-reparatur-frankfurt',
@@ -207,7 +443,7 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
     kurzname: 'MacBook-Reparatur',
     geraet: 'MacBook',
     beimGeraet: 'beim MacBook',
-    titel: 'MacBook Reparatur Frankfurt – Display, Akku, Tastatur | Phone Doctor',
+    titel: 'MacBook Reparatur Frankfurt – Display, Akku & mehr | Phone Doctor',
     h1: 'MacBook- und Mac-Reparatur in Frankfurt',
     beschreibung:
       'MacBook defekt? Display, Akku, Tastatur oder Wasserschaden – MacBook-Air- und MacBook-Pro-Reparatur in Frankfurt inkl. Datenrettung. Preise online.',
@@ -249,12 +485,12 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
     kurzname: 'Laptop- & Notebook-Reparatur',
     geraet: 'Laptop',
     beimGeraet: 'beim Laptop',
-    titel: 'Laptop & Notebook Reparatur Frankfurt – alle Marken | Phone Doctor',
+    titel: 'Laptop & Notebook Reparatur Frankfurt | Phone Doctor',
     h1: 'Laptop- und Notebook-Reparatur in Frankfurt',
     beschreibung:
-      'Laptop kaputt? Display gebrochen, Akku schwach, Tastatur defekt oder Notebook wird heiß? Reparatur für Lenovo, HP, Dell, Asus, Acer, MacBook und Surface in Frankfurt.',
+      'Laptop kaputt? Display gebrochen, Akku schwach, Tastatur defekt oder zu heiß? Reparatur für Lenovo, HP, Dell, Asus, Acer, MacBook und Surface in Frankfurt.',
     intro: [
-      'Ob Lenovo, HP, Dell, Asus, Acer, MSI, Microsoft Surface oder MacBook: Wir reparieren Notebooks aller gängigen Marken. Typische Reparaturen sind Display-Tausch, neuer Akku, Tastatur, defekter Ladeanschluss, Reinigung bei Überhitzung und Datenrettung.',
+      'Ob Lenovo, HP, Dell, Asus, Acer, MSI, Medion, Fujitsu, Samsung Galaxy Book, Huawei MateBook, Microsoft Surface oder MacBook: Wir reparieren Notebooks aller gängigen Marken. Typische Reparaturen sind Display-Tausch, neuer Akku, Tastatur, defekter Ladeanschluss, Reinigung bei Überhitzung und Datenrettung.',
       'Bring deinen Laptop in die Borsigallee 37 in Frankfurt – nach der Diagnose bekommst du einen verbindlichen Preis.',
     ],
     marken: 'Wir reparieren Lenovo, HP, Dell, Asus, Acer, MSI, Microsoft Surface, Apple MacBook und weitere Marken.',
@@ -263,8 +499,11 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
       { kategorie: 'akku', titel: 'Akku hält nicht mehr', text: 'Der Laptop läuft nur noch am Netzteil? Ein neuer Akku bringt dir die Mobilität zurück.' },
       { kategorie: 'tastatur', titel: 'Tastatur defekt', text: 'Ausgefallene oder klemmende Tasten – wir tauschen die Tastatur.' },
       { kategorie: 'ladebuchse', titel: 'Laptop lädt nicht', text: 'Wackelkontakt am Ladeanschluss oder DC-Buchse defekt – wir reparieren das.' },
-      { kategorie: 'reinigung', titel: 'Laptop wird heiß oder laut', text: 'Lüfter-Reinigung und neue Wärmeleitpaste helfen gegen Überhitzung und Abstürze.' },
+      { kategorie: 'luefter', titel: 'Laptop wird heiß oder laut', text: 'Lüfter-Reinigung und neue Wärmeleitpaste helfen gegen Überhitzung und Abstürze.' },
       { kategorie: 'datenrettung', titel: 'Datenrettung', text: 'Festplatte oder SSD defekt, Laptop startet nicht? Wir versuchen, deine Daten zu retten.' },
+      { kategorie: 'windows', titel: 'Windows langsam oder voller Fehler', text: 'Wir installieren Windows neu – deine Daten sichern wir vorher und spielen sie danach zurück.' },
+      { kategorie: 'datenuebertragung', titel: 'Neuer Laptop – alles soll mit', text: 'Wir übertragen Dateien, Fotos und Einstellungen vom alten auf den neuen Laptop.' },
+      { kategorie: 'scharnier', titel: 'Scharnier gebrochen', text: 'Deckel wackelt oder knackt? Wir tauschen Scharniere und Halterungen.' },
     ],
     faqs: [
       {
@@ -289,7 +528,7 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
     titel: 'Apple Watch & Smartwatch Reparatur Frankfurt | Phone Doctor',
     h1: 'Apple-Watch- und Smartwatch-Reparatur in Frankfurt',
     beschreibung:
-      'Apple Watch Display gesprungen oder Akku schwach? Smartwatch-Reparatur in Frankfurt für Apple Watch Series, SE und Ultra – weitere Marken auf Anfrage. Preise online.',
+      'Apple Watch Display gesprungen oder Akku schwach? Reparatur in Frankfurt für Apple Watch Series, SE und Ultra – weitere Smartwatches auf Anfrage. Preise online.',
     intro: [
       'Das Glas deiner Apple Watch ist gesprungen, das Display bleibt schwarz oder der Akku hält keinen Tag mehr durch? Wir reparieren Apple Watch Series, SE und Ultra in Frankfurt.',
       'Für Smartwatches anderer Hersteller wie Samsung Galaxy Watch prüfen wir gerne, ob eine Reparatur möglich ist – schreib uns einfach das Modell.',
@@ -309,6 +548,93 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
       ...ALLGEMEINE_FAQS,
     ],
     modelle: (m) => geraeteTyp(m) === 'smartwatch',
+  },
+  {
+    slug: 'konsolen-reparatur-frankfurt',
+    kurzname: 'Konsolen- & Controller-Reparatur',
+    geraet: 'Konsole',
+    beimGeraet: 'bei der Konsole',
+    titel: 'Konsolen Reparatur Frankfurt – PS5, Switch, Xbox | Phone Doctor',
+    h1: 'PlayStation-, Switch- und Xbox-Reparatur in Frankfurt',
+    beschreibung:
+      'PS5, PS4, Switch oder Xbox kaputt? HDMI-Buchse, Überhitzung, Laufwerk oder Stick-Drift am Controller – Reparatur vor Ort in Frankfurt, ohne Einschicken.',
+    intro: [
+      'Kein Bild am Fernseher, die Konsole wird laut und heiß, das Laufwerk liest keine Discs mehr oder dein Controller driftet? Wir reparieren PlayStation 5 und 4, Nintendo Switch, Xbox Series X|S und Xbox One sowie Controller wie DualSense, DualShock 4, Joy-Con und Xbox Controller.',
+      'Du musst deine Konsole nicht einschicken und wochenlang warten: Bring sie ohne Termin in die Borsigallee 37 in Frankfurt-Bergen-Enkheim, direkt gegenüber dem Hessen-Center. Du bekommst den Preis, bevor wir anfangen – deine Spiele und Spielstände bleiben in der Regel erhalten.',
+    ],
+    marken: 'Wir reparieren Sony PlayStation 5, PS5 Slim, PS5 Pro, PlayStation 4 (Slim, Pro), Nintendo Switch, Switch OLED, Switch Lite, Switch 2, Xbox Series X und S, Xbox One, Steam Deck sowie DualSense, DualShock 4, Joy-Con, Pro Controller und Xbox Controller.',
+    probleme: [
+      { kategorie: 'hdmi', titel: 'Kein Bild – HDMI-Buchse defekt', text: 'Die Konsole läuft, der Fernseher bleibt schwarz? Wir löten eine neue HDMI-Buchse ein.' },
+      { kategorie: 'luefter', titel: 'Konsole laut, heiß oder geht aus', text: 'Wir reinigen Lüfter und Kühlsystem und erneuern bei Bedarf die Wärmeleitpaste.' },
+      { kategorie: 'laufwerk', titel: 'Laufwerk liest keine Discs', text: 'Discs werden nicht erkannt oder ausgeworfen? Wir reinigen oder reparieren das Laufwerk.' },
+      { kategorie: 'netzteil', titel: 'Konsole geht nicht an', text: 'Keine Reaktion oder sie geht sofort wieder aus? Häufig ist das Netzteil schuld.' },
+      { kategorie: 'stickdrift', titel: 'Controller driftet', text: 'Figur oder Kamera bewegen sich von allein? Wir tauschen den Analogstick.' },
+      { kategorie: 'display', titel: 'Switch-Display gesprungen', text: 'Wir tauschen das Display der Nintendo Switch, Switch OLED und Switch Lite.' },
+      { kategorie: 'akku', titel: 'Akku hält nicht mehr', text: 'Switch, Steam Deck oder Controller schnell leer? Wir setzen einen neuen Akku ein.' },
+    ],
+    faqs: [
+      {
+        frage: 'Wo kann ich meine PS5, Switch oder Xbox in Frankfurt reparieren lassen?',
+        antwort:
+          'Bei Phone Doctor in der Borsigallee 37, 60388 Frankfurt am Main – direkt gegenüber dem Hessen-Center. Du kannst ohne Termin vorbeikommen und musst deine Konsole nicht einschicken.',
+      },
+      {
+        frage: 'Bleiben meine Spiele und Spielstände erhalten?',
+        antwort:
+          'In der Regel ja: Wir setzen deine Konsole nicht zurück. Wichtige Spielstände solltest du trotzdem in der Cloud sichern, zum Beispiel mit PlayStation Plus oder Nintendo Switch Online.',
+      },
+      {
+        frage: 'Repariert ihr auch Controller?',
+        antwort:
+          'Ja – DualSense, DualSense Edge, DualShock 4, Joy-Con, Pro Controller und Xbox Controller. Am häufigsten tauschen wir Analogsticks bei Stick-Drift, Akkus und Ladebuchsen.',
+      },
+      ...ALLGEMEINE_FAQS,
+    ],
+    modelle: (m) => geraeteTyp(m) === 'konsole' || geraeteTyp(m) === 'controller',
+  },
+  {
+    slug: 'pc-reparatur-frankfurt',
+    kurzname: 'PC- & iMac-Reparatur',
+    geraet: 'PC',
+    beimGeraet: 'beim PC',
+    titel: 'PC & iMac Reparatur Frankfurt – SSD & Windows | Phone Doctor',
+    h1: 'PC- und iMac-Reparatur in Frankfurt',
+    beschreibung:
+      'PC startet nicht, iMac zu langsam oder Windows voller Fehler? SSD-Einbau, Aufrüsten, Netzteil, Grafikkarte, Datenrettung und Datenübertragung in Frankfurt.',
+    intro: [
+      'Dein Desktop-PC, Gaming-PC oder iMac startet nicht mehr, ist quälend langsam oder soll mehr Leistung bekommen? Wir tauschen Netzteile, bauen SSDs, Arbeitsspeicher und Grafikkarten ein, installieren Windows oder macOS neu und übertragen deine Daten auf ein neues Gerät.',
+      'Bring deinen Rechner ohne Termin in die Borsigallee 37 in Frankfurt-Bergen-Enkheim, direkt gegenüber dem Hessen-Center. Wir schauen ihn uns an und nennen dir den Preis, bevor wir anfangen.',
+    ],
+    marken: 'Wir reparieren Desktop-PCs, Gaming-PCs und All-in-One-PCs aller Marken sowie Apple iMac 21,5", 24" und 27".',
+    probleme: [
+      { kategorie: 'netzteil', titel: 'PC geht nicht an', text: 'Keine Reaktion, Neustarts oder Abschalten unter Last – häufig ist das Netzteil defekt.' },
+      { kategorie: 'ssd', titel: 'Rechner zu langsam', text: 'Eine SSD statt alter Festplatte macht PC und iMac spürbar schneller.' },
+      { kategorie: 'ram', titel: 'Zu wenig Arbeitsspeicher', text: 'Mehr RAM für flüssiges Arbeiten mit vielen Programmen.' },
+      { kategorie: 'grafikkarte', titel: 'Grafikkarte defekt oder zu schwach', text: 'Wir tauschen defekte Karten oder bauen deine neue Grafikkarte ein.' },
+      { kategorie: 'windows', titel: 'Windows voller Fehler', text: 'Wir installieren Windows neu und sichern vorher deine Daten.' },
+      { kategorie: 'display', titel: 'iMac-Display defekt', text: 'Risse, Streifen oder dunkles Bild – wir tauschen das Display deines iMac.' },
+      { kategorie: 'datenuebertragung', titel: 'Neuer Rechner – alles soll mit', text: 'Wir übertragen Dateien, Fotos und Einstellungen auf deinen neuen PC oder Mac.' },
+      { kategorie: 'datenrettung', titel: 'Festplatte defekt', text: 'PC startet nicht oder die Festplatte macht Geräusche? Wir retten deine Daten.' },
+    ],
+    faqs: [
+      {
+        frage: 'Wo kann ich meinen PC oder iMac in Frankfurt reparieren lassen?',
+        antwort:
+          'Bei Phone Doctor in der Borsigallee 37, 60388 Frankfurt am Main – direkt gegenüber dem Hessen-Center. Du kannst ohne Termin vorbeikommen.',
+      },
+      {
+        frage: 'Was kostet eine PC-Reparatur?',
+        antwort:
+          'Das hängt stark vom Schaden und von den Ersatzteilen ab. Wir schauen uns deinen Rechner an und nennen dir den Preis, bevor wir anfangen – ohne deine Zustimmung reparieren wir nichts.',
+      },
+      {
+        frage: 'Kann man einen alten iMac aufrüsten?',
+        antwort:
+          'Bei iMacs mit Intel-Prozessor oft ja: Eine SSD statt Festplatte oder Fusion Drive und mehr Arbeitsspeicher machen ihn deutlich schneller. Bei iMacs mit Apple-Chip sind Speicher und Arbeitsspeicher fest verbaut.',
+      },
+      ...ALLGEMEINE_FAQS,
+    ],
+    modelle: (m) => geraeteTyp(m) === 'pc',
   },
   {
     slug: 'datenrettung-frankfurt',
@@ -436,7 +762,7 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
     titel: 'Platinen-Reparatur & Mikrolöten Frankfurt | Phone Doctor',
     h1: 'Platinen-Reparatur und Mikrolöten in Frankfurt',
     beschreibung:
-      'Handy oder Laptop geht nicht an, startet neu oder lädt nicht? Platinen-Reparatur in Frankfurt: Mikrolöten und Chip-Reparatur für iPhone, Android, MacBook & Laptop.',
+      'Handy oder Laptop geht nicht an oder lädt nicht? Platinen-Reparatur in Frankfurt: Mikrolöten und Chip-Reparatur für iPhone, Android, MacBook & Laptop.',
     intro: [
       'Viele Fehler lassen sich nicht mit einem neuen Display oder Akku beheben, weil sie direkt auf der Platine liegen: Das Gerät geht nicht mehr an, startet ständig neu, lädt trotz neuer Ladebuchse nicht oder hat kein Netz mehr. Genau hier sind wir stark.',
       'Bei Phone Doctor in Frankfurt reparieren wir Platinen auf Chip-Ebene: Mit Mikrolöten tauschen wir einzelne Chips, Bauteile und Anschlüsse und reparieren beschädigte Leiterbahnen. Wo andere Werkstätten nur noch zum Neukauf raten, finden wir oft noch eine Lösung. Wir suchen zuerst die Ursache und sagen dir dann ehrlich, ob sich die Reparatur lohnt und was sie kostet.',
@@ -506,6 +832,10 @@ export function seiteFuerModell(m: DeviceModel): ReparaturSeite {
         ? 'tablet-reparatur-frankfurt'
         : typ === 'mac'
           ? 'macbook-reparatur-frankfurt'
+          : typ === 'konsole' || typ === 'controller'
+            ? 'konsolen-reparatur-frankfurt'
+            : typ === 'pc'
+              ? 'pc-reparatur-frankfurt'
           : typ === 'notebook'
             ? 'laptop-reparatur-frankfurt'
             : 'smartwatch-reparatur-frankfurt';

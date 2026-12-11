@@ -18,7 +18,7 @@ const { outputFiles } = buildSync({
   write: false,
 });
 const daten = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString('base64')}`);
-const { PRICE_DATA, CONTACT_CONFIG, SITE_URL, anzeigeName, modellSlug, telefonAnzeige } = daten;
+const { PRICE_DATA, CONTACT_CONFIG, SITE_URL, anzeigeName, modellSlug, telefonAnzeige, detailReparaturenFuer, detailPfad, geraeteTyp } = daten;
 
 const REPARATUR = {
   display: 'Display-Reparatur',
@@ -37,6 +37,13 @@ const REPARATUR = {
   tastatur: 'Tastatur-Reparatur',
   datenrettung: 'Datenrettung',
   wasserschaden: 'Wasserschaden-Reparatur',
+  hdmi: 'HDMI-Buchse-Reparatur',
+  luefter: 'Lüfter-Reinigung',
+  waermeleitpaste: 'Wärmeleitpaste erneuern',
+  laufwerk: 'Laufwerk-Reparatur',
+  netzteil: 'Netzteil-Reparatur',
+  stickdrift: 'Stick-Drift-Reparatur (Analogstick-Tausch)',
+  tasten: 'Tasten-Reparatur',
   komplett: 'Komplett-Tausch',
 };
 
@@ -58,6 +65,8 @@ const zeilen = [];
 const ids = new Set();
 for (const m of PRICE_DATA) {
   const geraet = anzeigeName(m);
+  const details = detailReparaturenFuer(m);
+  const schnell = ['handy', 'tablet'].includes(geraeteTyp(m));
   for (const [kat, eintraege] of Object.entries(m.repairs)) {
     const reparatur = REPARATUR[kat];
     if (!reparatur) throw new Error(`Unbekannte Reparaturart: ${kat}`);
@@ -73,10 +82,13 @@ for (const m of PRICE_DATA) {
         description:
           `${reparatur}${qualitaet} für ${geraet} bei Phone Doctor in Frankfurt-Bergen-Enkheim, ` +
           `Borsigallee 37, direkt gegenüber dem Hessen-Center (nicht im Einkaufszentrum). ` +
-          `Preis: ${e.p} €. Ohne Termin, viele Reparaturen am selben Tag` +
+          `Preis: ${e.p} €. Ohne Termin${schnell ? ', viele Reparaturen am selben Tag' : ', kein Einschicken nötig'}` +
           (kat === 'wasserschaden' ? '. ' : ', 6 Monate Garantie auf Ersatzteil und Arbeit. ') +
           `Deine Daten bleiben in der Regel erhalten. Telefon ${telefonAnzeige(CONTACT_CONFIG.phone)}, WhatsApp ${telefonAnzeige(CONTACT_CONFIG.mobilePhone)}.`,
-        url: `${SITE_URL}/preise/${modellSlug(m)}/`,
+        url: (() => {
+          const d = details.find((x) => x.id === kat);
+          return d ? `${SITE_URL}${detailPfad(m, d)}/` : `${SITE_URL}/preise/${modellSlug(m)}/`;
+        })(),
         brand: CONTACT_CONFIG.shopName,
         seller_name: CONTACT_CONFIG.shopName,
         seller_url: `${SITE_URL}/`,

@@ -76,6 +76,76 @@ export const KATEGORIEN: Kategorie[] = [
     keywords: ['datenrettung', 'daten retten', 'fotos retten', 'daten wichtig'],
   },
   {
+    id: 'hdmi',
+    label: 'HDMI-Buchse',
+    keywords: ['hdmi', 'kein bild', 'kein signal', 'bildschirm bleibt schwarz'],
+  },
+  {
+    id: 'luefter',
+    label: 'Lüfter-Reinigung',
+    keywords: ['lüfter', 'luefter', 'laut', 'heiß', 'heiss', 'überhitz', 'ueberhitz', 'staub', 'reinigung'],
+  },
+  {
+    id: 'waermeleitpaste',
+    label: 'Wärmeleitpaste erneuern',
+    keywords: ['wärmeleitpaste', 'waermeleitpaste', 'überhitz', 'ueberhitz', 'heiß', 'heiss', 'schaltet sich ab'],
+  },
+  {
+    id: 'laufwerk',
+    label: 'Laufwerk',
+    keywords: ['laufwerk', 'disc', 'disk', 'blu-ray', 'liest nicht', 'cd', 'dvd'],
+  },
+  {
+    id: 'netzteil',
+    label: 'Netzteil',
+    keywords: ['netzteil', 'geht nicht an', 'kein strom', 'startet nicht'],
+  },
+  {
+    id: 'stickdrift',
+    label: 'Stick-Drift / Analogstick',
+    keywords: ['drift', 'stick', 'analog', 'joystick', 'bewegt sich von selbst'],
+  },
+  {
+    id: 'tasten',
+    label: 'Tasten & Trigger',
+    keywords: ['taste', 'trigger', 'knopf', 'button', 'r2', 'l2', 'zr', 'zl'],
+  },
+  {
+    id: 'datenuebertragung',
+    label: 'Datenübertragung',
+    keywords: ['daten übertragen', 'datenübertragung', 'umziehen', 'neuer laptop', 'neuer pc', 'neues gerät', 'migration'],
+  },
+  {
+    id: 'windows',
+    label: 'Windows-Neuinstallation',
+    keywords: ['windows', 'neu installieren', 'neu aufsetzen', 'langsam', 'virus', 'bluescreen'],
+  },
+  {
+    id: 'macos',
+    label: 'macOS-Neuinstallation',
+    keywords: ['macos', 'mac os', 'neu installieren', 'neu aufsetzen'],
+  },
+  {
+    id: 'ssd',
+    label: 'SSD-Einbau',
+    keywords: ['ssd', 'festplatte', 'speicher voll', 'langsam'],
+  },
+  {
+    id: 'ram',
+    label: 'RAM-Aufrüstung',
+    keywords: ['ram', 'arbeitsspeicher', 'aufrüsten', 'aufruesten'],
+  },
+  {
+    id: 'grafikkarte',
+    label: 'Grafikkarte',
+    keywords: ['grafikkarte', 'gpu', 'grafik'],
+  },
+  {
+    id: 'scharnier',
+    label: 'Scharnier',
+    keywords: ['scharnier', 'gelenk', 'deckel', 'klappt'],
+  },
+  {
     id: 'glas',
     label: 'Frontglas / Touchscreen',
     keywords: ['nur glas', 'touchscreen', 'touch geht nicht', 'reagiert nicht'],

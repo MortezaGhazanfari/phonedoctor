@@ -1,0 +1,115 @@
+<app-nav-bar></app-nav-bar>
+
+<main class="page modell-page detail-page">
+  <section class="section" *ngIf="k && inhalt; else nichtGefunden">
+    <nav class="breadcrumb" aria-label="Brotkrümel">
+      <a routerLink="/">Startseite</a> ›
+      <a [routerLink]="['/reparatur', seite!.slug]">{{ seite!.kurzname }}</a> ›
+      <a [routerLink]="modellPfad">{{ k.name }}</a> ›
+      <span>{{ k.reparatur.label }}</span>
+    </nav>
+
+    <h1>{{ k.name }} {{ k.reparatur.label }} in Frankfurt</h1>
+
+    <p class="section-subtitle" *ngFor="let p of inhalt.intro">{{ p }}</p>
+
+    <div class="preis-box">
+      <h2>Preis für {{ k.reparatur.artikel === 'der' ? 'den' : 'die' }} {{ k.reparatur.label }}</h2>
+      <ul>
+        <li *ngFor="let e of k.eintraege">
+          <span>{{ qualitaetLabel(e.q) }}</span>
+          <strong>{{ e.q === 'ab' ? 'ab' : 'ca.' }} {{ e.p }} €</strong>
+        </li>
+        <li *ngIf="!k.eintraege.length">
+          <span>{{ k.reparatur.label }}</span>
+          <strong>Preis nach kurzer Prüfung</strong>
+        </li>
+      </ul>
+      <p class="hinweis" *ngIf="k.eintraege.length && k.eintraege[0].q !== 'ab'">Unverbindlicher Richtpreis inklusive Einbau, Stand Dezember 2026. Den genauen Preis bestätigen wir dir vor der Reparatur.</p>
+      <p class="hinweis" *ngIf="!k.eintraege.length || k.eintraege[0].q === 'ab'">Den genauen Preis nennen wir dir, nachdem wir uns dein Gerät angeschaut haben – ohne deine Zustimmung machen wir nichts.</p>
+      <div class="cta-buttons">
+        <a class="btn whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">💬 Per WhatsApp anfragen</a>
+        <a class="btn tel" [href]="'tel:' + contact.phone">☎️ {{ telefonAnzeige(contact.phone) }}</a>
+        <a class="btn tel" [href]="routeGoogle" target="_blank" rel="noopener noreferrer">📍 Route</a>
+      </div>
+    </div>
+
+    <ul class="vorteile">
+      <li *ngIf="mitGarantie">✓ 6 Monate Garantie</li>
+      <li *ngIf="datenSicher">✓ Daten bleiben erhalten</li>
+      <li>✓ Ohne Termin</li>
+      <li>✓ Preis vorab</li>
+    </ul>
+
+    <h2>{{ inhalt.anzeichenTitel }}</h2>
+    <ul class="anzeichen">
+      <li *ngFor="let a of inhalt.anzeichen">{{ a }}</li>
+    </ul>
+
+    <h2>So läuft {{ k.reparatur.artikel }} {{ k.reparatur.label }} bei uns ab</h2>
+    <ol class="ablauf">
+      <li *ngFor="let s of inhalt.ablauf">{{ s }}</li>
+    </ol>
+
+    <ng-container *ngIf="qualitaeten.length > 1">
+      <h2>Welche Qualität passt zu dir?</h2>
+      <ul class="qualitaeten">
+        <li *ngFor="let q of qualitaeten"><strong>{{ q.name }}:</strong> {{ q.text }}</li>
+      </ul>
+    </ng-container>
+
+    <h2>Häufige Fragen {{ k.reparatur.artikel === 'der' ? 'zum' : 'zur' }} {{ k.name }} {{ k.reparatur.label }}</h2>
+    <div class="faq-liste">
+      <article *ngFor="let f of inhalt.faqs">
+        <h3>{{ f.frage }}</h3>
+        <p>{{ f.antwort }}</p>
+      </article>
+    </div>
+
+    <div class="verwandt" *ngIf="andereReparaturen.length">
+      <h2>Weitere Reparaturen für {{ k.sp.das }} {{ k.name }}</h2>
+      <ul>
+        <li *ngFor="let l of andereReparaturen">
+          <a [routerLink]="l.pfad">{{ l.text }} <span class="preis">{{ l.preis !== null ? 'ab ' + l.preis + ' €' : 'Preis auf Anfrage' }}</span></a>
+        </li>
+      </ul>
+      <p><a [routerLink]="modellPfad">Alle Reparaturen für {{ k.sp.das }} {{ k.name }} →</a></p>
+    </div>
+
+    <div class="kontakt-box">
+      <h2>So findest du uns</h2>
+      <p>
+        <strong>Phone Doctor</strong><br />
+        {{ contact.address }} – Bergen-Enkheim, direkt gegenüber dem Hessen-Center<br />
+        <span *ngFor="let oh of contact.openingHours">{{ oh.label }}: {{ oh.time }}<br /></span>
+        WhatsApp: <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer">{{ telefonAnzeige(contact.mobilePhone) }}</a> ·
+        E-Mail: <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      </p>
+    </div>
+
+    <div class="verwandt" *ngIf="aehnlicheModelle.length">
+      <h2>{{ k.reparatur.label }} für andere Modelle</h2>
+      <ul>
+        <li *ngFor="let l of aehnlicheModelle">
+          <a [routerLink]="l.pfad">{{ l.text }} <span class="preis">{{ l.preis !== null ? 'ab ' + l.preis + ' €' : 'Preis auf Anfrage' }}</span></a>
+        </li>
+      </ul>
+      <p>
+        <a [routerLink]="['/reparatur', seite!.slug]">Alle {{ seite!.kurzname }}-Infos</a> ·
+        <a routerLink="/preise">Preisrechner für alle Modelle</a>
+      </p>
+    </div>
+  </section>
+
+  <ng-template #nichtGefunden>
+    <section class="section">
+      <h1>Seite nicht gefunden</h1>
+      <p>
+        Diese Reparatur kennen wir für dieses Modell nicht. Im <a routerLink="/preise">Preisrechner</a>
+        findest du alle Modelle – oder schreib uns einfach, wir nennen dir den Preis.
+      </p>
+    </section>
+  </ng-template>
+</main>
+
+<app-footer></app-footer>

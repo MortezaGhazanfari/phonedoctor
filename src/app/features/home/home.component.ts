@@ -15,7 +15,7 @@ const STARTSEITEN_FRAGEN = ['Welche Geräte repariert ihr?', 'Wie lange dauert e
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink, NavBarComponent, FooterComponent],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  styleUrls: ['./home.component.scss', './home-links.scss']
 })
 export class HomeComponent {
   readonly contact = CONTACT_CONFIG;

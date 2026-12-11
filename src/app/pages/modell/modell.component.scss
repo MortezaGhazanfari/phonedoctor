@@ -258,3 +258,12 @@
     text-decoration: underline;
   }
 }
+
+.modell-page .reparatur h3 .titel-link {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: #2563eb;
+  }
+}

@@ -8,15 +8,26 @@ AddDefaultCharset UTF-8
   </Files>
 </IfModule>
 
-# KI-Agenten, die "Accept: text/markdown" senden, bekommen statt der HTML-Seite deren Markdown-Fassung
+# Eigene 404-Seite statt der Hostinger-Standardseite (Statuscode bleibt 404)
+ErrorDocument 404 /404/index.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # www → ohne www (eine einzige Adresse für Google, passend zum Canonical)
+  RewriteCond %{HTTP_HOST} ^www\.phonedoctorffm\.de$ [NC]
+  RewriteRule ^(.*)$ https://phonedoctorffm.de/$1 [R=301,L]
+
+  # /index.html und /ordner/index.html → saubere Adresse mit Schrägstrich (nur bei direktem Aufruf)
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
 
   # Galaxy A34 stand früher mit der Modellnummer des A33 (SM-A336) in der Preisliste
   RewriteRule ^preise/samsung-galaxy-a34-5g-sm-a336/?$ /preise/samsung-galaxy-a34-5g-sm-a346/ [R=301,L]
   # Tippfehler „1nd Generation“ bei der Apple Watch SE korrigiert
   RewriteRule ^preise/apple-watch-se-1nd-generation-(40|44)mm/?$ /preise/apple-watch-se-1st-generation-$1mm/ [R=301,L]
 
+  # KI-Agenten, die "Accept: text/markdown" senden, bekommen statt der HTML-Seite deren Markdown-Fassung
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_FILENAME}/index.md -f
@@ -24,6 +35,8 @@ AddDefaultCharset UTF-8
 </IfModule>
 
 <IfModule mod_headers.c>
+  # Browser merken sich: diese Seite nur über HTTPS (180 Tage, ohne Subdomains)
+  Header always set Strict-Transport-Security "max-age=15552000" "expr=%{HTTPS} == 'on'"
   Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
   Header append Vary Accept
 </IfModule>

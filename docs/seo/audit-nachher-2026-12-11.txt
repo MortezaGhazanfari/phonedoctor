@@ -1,0 +1,6 @@
+Seiten: 2546
+Doppelte Titles: 0
+Doppelte Descriptions: 0
+Kaputte interne Links: 0
+noindex 1406 ['/preise/samsung-galaxy-a71-sm-a715f/lautsprecher-reinigung/', '/preise/samsung-galaxy-a71-sm-a715f/display-tausch/', '/preise/samsung-galaxy-a71-sm-a715f/rueckseite-tausch/']
+Schema-Typen: [('Question', 28745), ('Answer', 28745), ('City', 15265), ('Place', 12735), ('ListItem', 9659), ('Offer', 7483), ('Service', 5821), ('OpeningHoursSpecification', 5092), ('LocalBusiness', 2546), ('GeoCoordinates', 2546), ('ImageObject', 2546), ('PostalAddress', 2546), ('WebSite', 2546), ('FAQPage', 2539), ('BreadcrumbList', 2536), ('OfferCatalog', 451), ('PriceSpecification', 65), ('AboutPage', 1), ('WebPage', 1)]

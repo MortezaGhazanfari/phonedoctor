@@ -39,6 +39,12 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:url', content: href });
   }
 
+  /** Robots-Meta-Tag setzen (z. B. „noindex, follow“) oder mit null entfernen (Standard: indexieren). */
+  setRobots(content: string | null): void {
+    if (content) this.meta.updateTag({ name: 'robots', content });
+    else this.meta.removeTag('name="robots"');
+  }
+
   setJsonLd(id: string, data: object): void {
     let script = this.doc.getElementById(id) as HTMLScriptElement | null;
     if (!script) {

@@ -1,6 +1,7 @@
 <app-nav-bar></app-nav-bar>
 
 <div class="startseite">
+  <main>
   <!-- HERO -->
   <section class="hero">
     <div class="hero-content">
@@ -53,8 +54,8 @@
 
     <div class="hero-image">
       <div class="compare">
-        <img src="assets/bild4.png" class="img img-back" alt="Nachher" />
-        <img src="assets/bild3.png" class="img img-front" [style.clipPath]="clipPath" alt="Vorher" />
+        <img src="assets/bild4-440.jpg" width="440" height="770" fetchpriority="high" class="img img-back" alt="iPhone mit gesprungenem Display vor der Reparatur" />
+        <img src="assets/bild3.png" width="200" height="360" class="img img-front" [style.clipPath]="clipPath" alt="iPhone mit neuem, intaktem Display nach dem Display-Tausch" />
         <div class="divider" [style.left.%]="compareValue">
           <div class="line"></div>
           <div class="handle"></div>
@@ -63,6 +64,7 @@
           type="range"
           min="0"
           max="100"
+          aria-label="Vorher-Nachher-Vergleich: Regler verschieben"
           [value]="compareValue"
           (input)="onSlider($event)"
           class="slider"
@@ -79,68 +81,85 @@
     </p>
 
     <div class="device-grid">
-      <a class="device-card" (click)="openRequestModal('smartphone', 'Smartphone, Handy & iPhone')">
+      <button type="button" class="device-card" (click)="openRequestModal('smartphone', 'Smartphone, Handy & iPhone')">
         <div class="icon">📱</div>
         <h3>Smartphone, Handy & iPhone</h3>
         <p>Display, Akku, Ladebuchse, Wasserschaden und mehr.</p>
-      </a>
+      </button>
 
-      <a class="device-card" (click)="openRequestModal('smartwatch', 'Smartwatch')">
+      <button type="button" class="device-card" (click)="openRequestModal('smartwatch', 'Smartwatch')">
         <div class="icon">⌚</div>
         <h3>Smartwatch</h3>
         <p>Display, Akku & Softwareprobleme.</p>
-      </a>
+      </button>
 
-      <a class="device-card" (click)="openRequestModal('tablet', 'iPad & Tablet')">
+      <button type="button" class="device-card" (click)="openRequestModal('tablet', 'iPad & Tablet')">
         <div class="icon">📲</div>
         <h3>iPad & Tablet</h3>
         <p>Glasbruch, Ladeprobleme & mehr.</p>
-      </a>
+      </button>
 
 
 
 
-      <a class="device-card" (click)="openRequestModal('notebook', 'PC, Notebook, MacBook & iMac')">
+      <button type="button" class="device-card" (click)="openRequestModal('notebook', 'PC, Notebook, MacBook & iMac')">
         <div class="icon">💻</div>
         <h3>PC, Notebook, MacBook & iMac</h3>
         <p>Hardware-Fehler, Windows/macOS, Aufrüstung</p>
-      </a>
+      </button>
 
-      <a class="device-card" (click)="openRequestModal('escooter', 'E-Scooter')">
+      <button type="button" class="device-card" (click)="openRequestModal('escooter', 'E-Scooter')">
         <div class="icon">🛴</div>
         <h3>E-Scooter</h3>
         <p>Akku, Controller, Bremsen & Elektronik</p>
-      </a>
+      </button>
 
-      <a class="device-card" (click)="openRequestModal('saugroboter', 'Saugroboter & Akkusauger')">
+      <button type="button" class="device-card" (click)="openRequestModal('saugroboter', 'Saugroboter & Akkusauger')">
         <div class="icon">🤖</div>
         <h3>Saugroboter & Akkusauger</h3>
         <p>Akku, Sensoren, Räder & mehr</p>
-      </a>
+      </button>
 
-      <a class="device-card" (click)="openRequestModal('tv', 'TV')">
+      <button type="button" class="device-card" (click)="openRequestModal('tv', 'TV')">
         <div class="icon">🖥️</div>
         <h3>TV</h3>
         <p>Bild, Ton, Netzteil & Anschlussprobleme</p>
-      </a>
+      </button>
 
-      <a class="device-card" (click)="openRequestModal('konsole', 'HDMI, Überhitzung, Laufwerk & Software')">
+      <button type="button" class="device-card" (click)="openRequestModal('konsole', 'HDMI, Überhitzung, Laufwerk & Software')">
         <div class="icon">🎮</div>
         <h3>Konsolen</h3>
         <p>HDMI, Überhitzung, Laufwerk & Software</p>
-      </a>
+      </button>
 
-      <a class="device-card" (click)="openRequestModal('boxen', 'Boxen & Lautsprecher')">
+      <button type="button" class="device-card" (click)="openRequestModal('boxen', 'Boxen & Lautsprecher')">
         <div class="icon">🔊</div>
         <h3>Boxen & Lautsprecher</h3>
         <p>Akku, Kontakt & Soundprobleme</p>
-      </a>
-      <a class="device-card" (click)="openRequestModal('zubehoer', 'Zubehör & Kopfhörer')">
+      </button>
+      <button type="button" class="device-card" (click)="openRequestModal('zubehoer', 'Zubehör & Kopfhörer')">
         <div class="icon">🎧</div>
         <h3>Zubehör & Kopfhörer</h3>
         <p>AirPods, Ladecase, Soundprobleme & mehr.</p>
-      </a>
+      </button>
     </div>
+
+    <nav class="device-links" aria-label="Reparaturen und Preise nach Gerät">
+      <span>Preise &amp; Infos:</span>
+      <a routerLink="/reparatur/iphone-reparatur-frankfurt">iPhone-Reparatur</a>
+      <a routerLink="/reparatur/samsung-reparatur-frankfurt">Samsung-Reparatur</a>
+      <a routerLink="/reparatur/handy-reparatur-frankfurt">Handy-Reparatur</a>
+      <a routerLink="/reparatur/display-reparatur-frankfurt">Display-Reparatur</a>
+      <a routerLink="/reparatur/akku-tausch-frankfurt">Akku-Tausch</a>
+      <a routerLink="/reparatur/tablet-reparatur-frankfurt">iPad &amp; Tablet</a>
+      <a routerLink="/reparatur/macbook-reparatur-frankfurt">MacBook</a>
+      <a routerLink="/reparatur/laptop-reparatur-frankfurt">Laptop</a>
+      <a routerLink="/reparatur/pc-reparatur-frankfurt">PC &amp; iMac</a>
+      <a routerLink="/reparatur/konsolen-reparatur-frankfurt">Konsolen</a>
+      <a routerLink="/reparatur/smartwatch-reparatur-frankfurt">Smartwatch</a>
+      <a routerLink="/reparatur/wasserschaden-reparatur-frankfurt">Wasserschaden</a>
+      <a routerLink="/reparatur/datenrettung-frankfurt">Datenrettung</a>
+    </nav>
 
     <p class="section-subtitle contact-hint">
       Nicht sicher, welche Kategorie passt? <br />
@@ -420,7 +439,10 @@
       <div>
         <div class="contact-logo-row">
           <img
-            src="assets/logo.png"
+            src="assets/logo-256.png"
+            width="256"
+            height="256"
+            loading="lazy"
             alt="Phone Doctor Logo"
             class="contact-logo-img"
           />
@@ -450,6 +472,7 @@
       </div>
     </div>
   </section>
+  </main>
   <app-footer></app-footer>
 </div>
 
@@ -461,7 +484,9 @@
  <header class="modal-header">
       <div class="modal-header-left">
         <img
-          src="assets/logo.png"
+          src="assets/logo-256.png"
+          width="256"
+          height="256"
           alt="Phone Doctor Logo"
           class="modal-logo-img"
         />
@@ -470,7 +495,7 @@
           <p class="modal-device-label">für {{ currentDeviceLabel }}</p>
         </div>
       </div>
-      <button class="modal-close" (click)="closeModal()">✕</button>
+      <button class="modal-close" type="button" aria-label="Fenster schließen" (click)="closeModal()">✕</button>
     </header>
 
     <!-- Stepper -->

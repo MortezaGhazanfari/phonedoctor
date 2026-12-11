@@ -1,0 +1,27 @@
+<app-nav-bar></app-nav-bar>
+
+<main class="page">
+  <section class="section">
+    <h1>Seite nicht gefunden</h1>
+    <p class="section-subtitle">
+      Diese Adresse gibt es bei uns nicht (mehr). Vielleicht hilft dir eine dieser Seiten weiter:
+    </p>
+
+    <div class="cta-buttons">
+      <a class="btn primary" routerLink="/preise">💶 Preisrechner</a>
+      <a class="btn" routerLink="/">Zur Startseite</a>
+      <a class="btn" routerLink="/kontakt">Kontakt</a>
+    </div>
+
+    <div class="modell-links">
+      <h2>Reparaturen</h2>
+      <ul>
+        <li *ngFor="let s of seiten">
+          <a [routerLink]="['/reparatur', s.slug]">{{ s.kurzname }}</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

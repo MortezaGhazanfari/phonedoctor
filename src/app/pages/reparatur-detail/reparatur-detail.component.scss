@@ -1,0 +1,58 @@
+.detail-page {
+  .preis-box {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 1rem 1.25rem 0.25rem;
+    margin: 1.5rem 0 1.25rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.4rem 0;
+        border-bottom: 1px dashed #e5e7eb;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        strong {
+          white-space: nowrap;
+          color: #2563eb;
+        }
+      }
+    }
+
+    .hinweis {
+      margin-top: 0.5rem;
+    }
+  }
+
+  .anzeichen,
+  .ablauf {
+    line-height: 1.6;
+    padding-left: 1.3rem;
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+  }
+
+  .verwandt .preis {
+    color: #2563eb;
+    font-weight: 600;
+    margin-left: 0.25rem;
+  }
+}

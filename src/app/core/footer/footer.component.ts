@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CONTACT_CONFIG, telefonAnzeige } from '../contact/contact.config.config';
-import { REPARATUR_SEITEN } from '../../pages/reparatur/reparatur-seiten';
+import { REPARATUR_LINKS } from '../../pages/reparatur/reparatur-links';
 
 @Component({
   selector: 'app-footer',
@@ -13,7 +13,7 @@ import { REPARATUR_SEITEN } from '../../pages/reparatur/reparatur-seiten';
 })
 export class FooterComponent {
   contact = CONTACT_CONFIG;
-  reparaturSeiten = REPARATUR_SEITEN;
+  reparaturSeiten = REPARATUR_LINKS;
   jahr = new Date().getFullYear();
   telefonAnzeige = telefonAnzeige;
 
