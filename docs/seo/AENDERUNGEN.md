@@ -264,3 +264,9 @@ Anlass: Datenrettung ist eine Spezialität und bringt den meisten Umsatz, war au
   - Verlässt die Maus das Bild, gleitet die Linie sanft in die Mitte zurück.
   - Am Handy (Touch) funktioniert der Regler wie bisher durch Ziehen.
   - Geändert in `home.component.ts` (`onComparePointer`, `onCompareLeave`), `home.component.html` und `home.component.scss`.
+- LIVE seit 27.12.2026, 15:52 Uhr (Upload über `deploy-2026-12-27`, Ordner 177,6 MB, deckt sich mit dem Build).
+  - Geprüft: Startseite, Datenrettung, FAQ, Preise und Anfahrt antworten mit 200, eine unbekannte Seite mit 404.
+  - Weiterleitungen www, http und `/index.html` geben 301, HSTS ist aktiv.
+  - Die live ausgelieferte `main-DU54YAMK.js` ist identisch mit dem lokalen Build.
+  - Neues iPhone-SVG, Topbar und Datenrettungs-Band sind vorhanden. Der Regler folgt dem Mauszeiger.
+  - „Was kostet die Diagnose“ steht auf Startseite und FAQ. USB-Stick, SD-Karte und „am Hessen-Center“ kommen 0-mal vor.
