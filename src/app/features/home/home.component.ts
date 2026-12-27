@@ -190,6 +190,24 @@ export class HomeComponent {
     this.compareValue = Number(input.value);
   }
 
+  /** true, während der Regler nach dem Verlassen sanft in die Mitte zurückgleitet */
+  compareZurueck = false;
+
+  /** Maus über dem Bild: Trennlinie folgt dem Mauszeiger (ohne Klicken). Touch bleibt beim Ziehen. */
+  onComparePointer(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse') return;
+    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const prozent = ((event.clientX - box.left) / box.width) * 100;
+    this.compareZurueck = false;
+    this.compareValue = Math.round(Math.min(100, Math.max(0, prozent)) * 10) / 10;
+  }
+
+  onCompareLeave(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse') return;
+    this.compareZurueck = true;
+    this.compareValue = 50;
+  }
+
   // --- Scroll ---
 
   scrollTo(sectionId: string): void {

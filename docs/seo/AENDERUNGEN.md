@@ -259,3 +259,8 @@ Anlass: Datenrettung ist eine Spezialität und bringt den meisten Umsatz, war au
   - Das Gerät ist komplett zu sehen, oben und unten wird nichts abgeschnitten. Die Ecken sind transparent.
   - Dateien: `iphone18-vorher.svg` (63 kB) und `iphone18-nachher.svg` (7 kB).
   - Die Zwischenversion `iphone-vorher.webp` und `iphone-nachher.webp` wurde wieder entfernt.
+- Vorher-Nachher-Regler (27.12.):
+  - Am Computer folgt die Trennlinie jetzt dem Mauszeiger, ohne Klicken.
+  - Verlässt die Maus das Bild, gleitet die Linie sanft in die Mitte zurück.
+  - Am Handy (Touch) funktioniert der Regler wie bisher durch Ziehen.
+  - Geändert in `home.component.ts` (`onComparePointer`, `onCompareLeave`), `home.component.html` und `home.component.scss`.

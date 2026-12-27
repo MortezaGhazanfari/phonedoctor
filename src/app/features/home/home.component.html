@@ -51,7 +51,7 @@
     </div>
 
     <div class="hero-image">
-      <div class="compare">
+      <div class="compare" [class.zurueck]="compareZurueck" (pointermove)="onComparePointer($event)" (pointerleave)="onCompareLeave($event)">
         <img src="assets/iphone18-vorher.svg" width="400" height="840" fetchpriority="high" class="img img-back" alt="iPhone 18 Pro Max in Burgunder mit gesprungenem Display vor der Reparatur" />
         <img src="assets/iphone18-nachher.svg" width="400" height="840" class="img img-front" [style.clipPath]="clipPath" alt="iPhone 18 Pro Max in Burgunder mit neuem, intaktem Display nach dem Display-Tausch" />
         <div class="divider" [style.left.%]="compareValue">

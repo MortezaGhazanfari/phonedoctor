@@ -385,6 +385,12 @@ font-size: 1.15rem;
     transition: clip-path 0.05s linear;
   }
 
+  // Nach dem Verlassen mit der Maus gleitet der Regler sanft zur Mitte zurück
+  .compare.zurueck {
+    .img-front { transition: clip-path .45s ease; }
+    .divider { transition: left .45s ease; }
+  }
+
   .divider {
     position: absolute;
     top: 0;
