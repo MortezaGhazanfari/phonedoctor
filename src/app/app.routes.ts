@@ -8,7 +8,7 @@ export const routes: Routes = [
     title: 'Handy Reparatur Frankfurt – Display, Akku & mehr | Phone Doctor',
     data: {
       description:
-        'Handy-, iPhone-, Tablet- & MacBook-Reparatur in Frankfurt, gegenüber dem Hessen-Center. Display, Akku, Ladebuchse – ohne Termin, mit 6 Monaten Garantie.',
+        'Handy-, iPhone-, Tablet- & MacBook-Reparatur in Frankfurt, gegenüber dem Hessen-Center. Display, Akku & Datenrettung – auch wenn nichts mehr geht. Ohne Termin.',
     },
   },
 

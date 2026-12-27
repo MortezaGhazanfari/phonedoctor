@@ -17,8 +17,8 @@ export const SPEZIAL_REPARATUREN: SpezialReparatur[] = [
     label: 'Datenrettung',
     titel: 'Datenrettung – auch wenn dein Gerät nicht mehr angeht',
     absaetze: [
-      'Fotos, Chats, Kontakte und Dokumente sind oft wertvoller als das Gerät selbst. Datenrettung ist eine unserer Spezialitäten: Wir arbeiten direkt auf der Platine und bringen defekte Geräte mit Mikrolöten und Reparaturen auf Chip-Ebene so weit zum Laufen, dass wir deine Daten sichern können – auch nach Sturz-, Wasser- oder Platinenschäden und wenn das Gerät kein Lebenszeichen mehr zeigt.',
-      'Wie gut die Chancen stehen, sagen wir dir ehrlich, nachdem wir uns dein Gerät angeschaut haben. Auch den Preis nennen wir dir vorher – ohne deine Zustimmung machen wir nichts. Deine Daten behandeln wir selbstverständlich vertraulich.',
+      'Fotos, Chats, Kontakte und Dokumente sind oft wertvoller als das Gerät selbst. Datenrettung ist unsere Spezialität – seit über 10 Jahren und mit mehr als 1.000 erfolgreichen Datenrettungen: Wir arbeiten direkt auf der Platine und bringen defekte Geräte mit Mikrolöten und Reparaturen auf Chip-Ebene so weit zum Laufen, dass wir deine Daten sichern können – auch nach Sturz-, Wasser- oder Platinenschäden und wenn das Gerät kein Lebenszeichen mehr zeigt.',
+      'Wie gut die Chancen stehen, sagen wir dir ehrlich, nachdem wir uns dein Gerät angeschaut haben. Auch den Preis nennen wir dir vorher – ohne deine Zustimmung machen wir nichts. Können wir keine Daten retten, zahlst du nur die Diagnose – beim Handy 30 €, bei Tablets, iPads, Notebooks und MacBooks 49 €. Deine Daten behandeln wir selbstverständlich vertraulich.',
     ],
     tipp: 'Wichtig: Setze das Gerät nicht selbst zurück und öffne es nicht – das kann die Chancen auf deine Daten verringern.',
     seite: 'datenrettung-frankfurt',

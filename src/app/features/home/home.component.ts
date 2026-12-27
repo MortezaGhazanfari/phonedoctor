@@ -8,14 +8,14 @@ import { FooterComponent } from "../../core/footer/footer.component";
 import { SeoService } from '../../core/seo/seo.service';
 import { FAQS } from '../../pages/faq/faq-daten';
 
-const STARTSEITEN_FRAGEN = ['Welche Geräte repariert ihr?', 'Wie lange dauert eine Display- oder Akku-Reparatur?', 'Brauche ich einen Termin?', 'Bekomme ich Garantie auf die Reparatur?'];
+const STARTSEITEN_FRAGEN = ['Welche Geräte repariert ihr?', 'Wie lange dauert eine Display- oder Akku-Reparatur?', 'Brauche ich einen Termin?', 'Bekomme ich Garantie auf die Reparatur?', 'Mein Handy geht nicht mehr an – sind meine Daten jetzt weg?', 'Was kostet die Diagnose?'];
 
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink, NavBarComponent, FooterComponent],
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss', './home-links.scss']
+  styleUrls: ['./home.component.scss', './home-links.scss', './home-datenrettung.scss']
 })
 export class HomeComponent {
   readonly contact = CONTACT_CONFIG;
@@ -44,6 +44,7 @@ export class HomeComponent {
       'Kein Netz / Empfang',
       'Software-Problem',
       'Startet nicht',
+      'Datenrettung',
     ],
     smartwatch: [
       'Display',
@@ -66,6 +67,7 @@ export class HomeComponent {
       'Lautsprecher / Audio',
       'Kamera',
       'Startet nicht',
+      'Datenrettung',
     ],
     notebook: [
       'Startet nicht',
@@ -75,6 +77,7 @@ export class HomeComponent {
       'Windows / macOS Problem',
       'Wasserschaden',
       'Lautsprecher / Audio',
+      'Datenrettung',
     ],
     escooter: [
       'Akku',
@@ -158,6 +161,12 @@ export class HomeComponent {
   get whatsappHref(): string {
     const digits = (this.contact.whatsapp ?? '').replace(/\D/g, '');
     return `https://wa.me/${digits}`;
+  }
+
+  /** WhatsApp mit vorausgefüllter Datenrettungs-Anfrage. */
+  get datenrettungWhatsappHref(): string {
+    const text = 'Hallo Phone Doctor, ich brauche eine Datenrettung. Gerät/Modell: … Was ist passiert: …';
+    return `${this.whatsappHref}?text=${encodeURIComponent(text)}`;
   }
 
   get phoneUrl(): string {

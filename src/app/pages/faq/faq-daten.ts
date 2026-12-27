@@ -32,7 +32,7 @@ export const FAQS: FaqEntry[] = [
   {
     frage: 'Mein Handy geht nicht mehr an – könnt ihr helfen?',
     antwort:
-      'Ja, bring das Gerät einfach vorbei. Wir prüfen, woran es liegt – oft ist es nur der Akku oder die Ladebuchse. Danach bekommst du einen unverbindlichen Kostenvoranschlag, und du entscheidest, ob wir reparieren sollen.',
+      'Ja, bring das Gerät einfach vorbei. Wir prüfen, woran es liegt – oft ist es nur der Akku oder die Ladebuchse. Die Diagnose kostet beim Handy 30 €, bei Tablets und Notebooks 49 €. Danach nennen wir dir den Preis, und du entscheidest, ob wir reparieren sollen.',
   },
   {
     frage: 'Was soll ich bei einem Wasserschaden tun?',
@@ -43,6 +43,36 @@ export const FAQS: FaqEntry[] = [
     frage: 'Bleiben meine Daten bei der Reparatur erhalten?',
     antwort:
       'Ja, in der Regel schon: Wir setzen dein Gerät nicht zurück, Fotos, Apps und Nachrichten bleiben bei Display-, Akku- und den meisten anderen Reparaturen auf dem Gerät. Ein Backup vorab empfehlen wir trotzdem, falls das möglich ist. Deine Daten werden bei uns selbstverständlich vertraulich behandelt.',
+  },
+  {
+    frage: 'Was kostet die Diagnose?',
+    antwort:
+      'Muss der Fehler erst gesucht werden – etwa wenn das Gerät nicht mehr angeht, nach einem Wasserschaden oder für eine Datenrettung –, kostet die Diagnose beim Handy 30 €, bei Tablets, iPads, Notebooks und MacBooks 49 €. Bei Reparaturen mit Festpreis wie Display- oder Akku-Tausch nennen wir dir den Preis direkt.',
+  },
+  {
+    frage: 'Mein Handy geht nicht mehr an – sind meine Daten jetzt weg?',
+    antwort:
+      'In vielen Fällen nicht. Datenrettung ist unsere Spezialität: Seit über 10 Jahren und in mehr als 1.000 erfolgreichen Datenrettungen haben wir Geräte im Boot-Loop, nach Wasserschaden oder ohne jedes Lebenszeichen per Mikrolöten wieder so weit zum Laufen gebracht, dass wir die Daten sichern konnten. Können wir keine Daten retten, zahlst du nur die Diagnose.',
+  },
+  {
+    frage: 'Kann man Fotos und WhatsApp-Chats ohne Backup retten?',
+    antwort:
+      'Oft ja. Ohne Backup liegen die Daten nur auf dem Gerät selbst – deshalb bringen wir es wieder zum Laufen und sichern Fotos, WhatsApp-Chats und Kontakte direkt vom Gerät. Setze es vorher auf keinen Fall zurück, das würde diese Daten endgültig löschen.',
+  },
+  {
+    frage: 'Mein Laptop oder MacBook startet nicht mehr – kann man die Daten retten?',
+    antwort:
+      'Ja, in vielen Fällen. Wir suchen den Fehler und bringen das Gerät so weit zum Laufen, dass wir deine Daten sichern können. Bei neueren MacBooks ist der Speicher fest verlötet und verschlüsselt – dort reparieren wir das Mainboard. Die Diagnose kostet 49 €; können wir keine Daten retten, zahlst du nur diese.',
+  },
+  {
+    frage: 'Muss ich für die Reparatur oder Datenrettung meinen Code angeben?',
+    antwort:
+      'Für eine Datenrettung ja: Bei iPhones und modernen Android-Handys sind die Daten verschlüsselt und lassen sich nur mit deinem Code sichern. Für die Funktionsprüfung nach einer Reparatur hilft er uns ebenfalls. Wir nutzen ihn nur dafür und behandeln deine Daten vertraulich – Sperren umgehen wir nicht.',
+  },
+  {
+    frage: 'Hilft Reis, wenn das Handy ins Wasser gefallen ist?',
+    antwort:
+      'Nein. Reis holt die Feuchtigkeit nicht aus dem Gerät, und die Zeit arbeitet gegen dich: Wasser lässt die Platine korrodieren. Schalte das Handy aus, lade es nicht und bring es so schnell wie möglich vorbei.',
   },
   {
     frage: 'Bekomme ich Garantie auf die Reparatur?',

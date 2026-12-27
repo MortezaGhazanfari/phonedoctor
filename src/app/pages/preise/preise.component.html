@@ -155,8 +155,9 @@
         <p>
           Aus deiner Beschreibung können wir den Preis nicht sicher ableiten.
           Bring dein Gerät einfach ohne Termin vorbei – wir schauen es uns an
-          und sagen dir vor der Reparatur, was es kostet. Oder schreib uns
-          kurz, was passiert ist:
+          und sagen dir vor der Reparatur, was es kostet.
+          <ng-container *ngIf="diagnosePreis">Die Diagnose kostet {{ diagnosePreis }} €.</ng-container>
+          Oder schreib uns kurz, was passiert ist:
         </p>
       </div>
 

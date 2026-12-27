@@ -1,0 +1,173 @@
+// Datenrettung hervorheben: eigener Block direkt unter dem Hero
+// (eigene Datei wegen des 10-kB-Budgets je Stylesheet)
+.startseite {
+  .datenrettung-band {
+    background: linear-gradient(135deg, #0b3b73 0%, #1e40af 100%);
+    color: #ffffff;
+    padding: 3.5rem 1.5rem;
+  }
+
+  .dr-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .dr-label {
+    display: inline-block;
+    margin: 0 0 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .datenrettung-band h2 {
+    font-size: 2.3rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    color: #ffffff;
+  }
+
+  .dr-lead {
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: #dbeafe;
+    margin: 0 auto 1.5rem;
+    max-width: 760px;
+  }
+
+  .dr-faelle {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+
+    li {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.95rem;
+    }
+  }
+
+  .dr-geraete {
+    font-size: 1rem;
+    color: #dbeafe;
+    margin: 0 0 1.5rem;
+
+    strong {
+      color: #ffffff;
+    }
+  }
+
+  .dr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+
+    .btn.primary {
+      background: #ffffff;
+      color: #0b3b73;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  .dr-hinweis {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #bfdbfe;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    .datenrettung-band {
+      padding: 2.5rem 1.1rem;
+    }
+
+    .datenrettung-band h2 {
+      font-size: 1.7rem;
+    }
+
+    .dr-faelle li {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.startseite .dr-vorteile {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  text-align: left;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  strong {
+    font-size: 1rem;
+    color: #ffffff;
+  }
+
+  span {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #dbeafe;
+  }
+}
+
+// Kennzahlen (Angaben vom Inhaber, 27.12.)
+.startseite .dr-zahlen {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    color: #0b3b73;
+  }
+
+  strong {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  span {
+    font-size: 0.95rem;
+    color: #1e3a8a;
+  }
+}

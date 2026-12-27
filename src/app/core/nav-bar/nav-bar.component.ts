@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CONTACT_CONFIG } from '../contact/contact.config.config';
+import { CONTACT_CONFIG, telefonAnzeige } from '../contact/contact.config.config';
 import type { NavGruppe, NavKategorie, NavMarke, NavModell, NavReparatur } from './nav-daten';
 
 // Nur für die Beschriftung der Hauptpunkte – die Modelle werden erst beim Öffnen nachgeladen.
@@ -20,13 +20,19 @@ const MARKEN_LABELS = [
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './nav-bar.component.html',
-  styleUrls: ['./nav-bar.component.scss'],
+  styleUrls: ['./nav-bar.component.scss', './topbar.scss'],
 })
 export class NavBarComponent {
   private router = inject(Router);
   private host = inject(ElementRef<HTMLElement>);
 
   contact = CONTACT_CONFIG;
+  readonly festnetz = telefonAnzeige(CONTACT_CONFIG.phone);
+  readonly mobil = telefonAnzeige(CONTACT_CONFIG.whatsapp);
+  /** Nur die Tage mit Öffnungszeiten, „Uhr“ weggelassen – für die schmale Leiste. */
+  readonly oeffnungszeiten = CONTACT_CONFIG.openingHours
+    .filter((h) => h.time !== 'geschlossen')
+    .map((h) => ({ label: h.label, time: h.time.replace(' Uhr', '').replace(' – ', '–') }));
   markenLabels = MARKEN_LABELS;
   isMobileOpen = false;
 

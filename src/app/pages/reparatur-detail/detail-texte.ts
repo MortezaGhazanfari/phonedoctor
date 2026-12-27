@@ -1,7 +1,8 @@
 // Texte und FAQs für die Seiten je Modell und Reparatur (/preise/<modell>/<reparatur>/).
 // Die Fragen orientieren sich an den „Weitere Fragen“ der Google-Suche (Stand Dezember 2026).
-// Regeln: keinen Diagnose-Preis nennen, keine Garantie-Aussagen über die Wasserschaden-Ausnahme hinaus,
+// Regeln: Diagnose-Preis nur aus preise/diagnose.ts (Handy 30 €, Tablet/Notebook 49 €), keine Garantie-Aussagen über die Wasserschaden-Ausnahme hinaus,
 // keine Reparaturzeiten außer „30 bis 90 Minuten“ für Display und Akku beim Handy.
+import { diagnosePreisFuer } from '../preise/diagnose';
 import { DetailKontext, preisText, qualitaetLabel } from './detail-seiten';
 import { abPreis } from '../preise/geraete';
 import { QUALITAET_INFO } from '../preise/qualitaeten';
@@ -989,7 +990,7 @@ function datenrettung(k: DetailKontext): DetailInhalt {
       'Es gibt kein Backup, und die Daten sind wichtig',
     ],
     ablauf: [
-      'Du bringst dein Gerät ohne Termin vorbei, wir schauen es uns an und sagen dir ehrlich, wie die Chancen stehen und was es kostet.',
+      `Du bringst dein Gerät ohne Termin vorbei. Nach der Diagnose${diagnosePreisFuer(k.typ) ? ` (${diagnosePreisFuer(k.typ)} €)` : ''} sagen wir dir ehrlich, wie die Chancen stehen und was es kostet. Können wir keine Daten retten, zahlst du nur die Diagnose.`,
       'Wir reparieren das Gerät auf der Platine – mit Mikrolöten und Arbeiten auf Chip-Ebene – so weit, dass es wieder startet.',
       'Wir sichern deine Daten.',
       'Deine Daten behandeln wir dabei selbstverständlich vertraulich.',
@@ -1010,6 +1011,10 @@ function datenrettung(k: DetailKontext): DetailInhalt {
         frage: 'Helfen kostenlose Datenrettungsprogramme?',
         antwort:
           'Nur bei versehentlich gelöschten Dateien auf einem Gerät, das noch funktioniert. Ist das Gerät defekt und startet nicht mehr, helfen solche Programme nicht – dann muss zuerst die Hardware repariert werden.',
+      },
+      {
+        frage: 'Wie viel Erfahrung habt ihr mit Datenrettung?',
+        antwort: 'Wir retten seit über 10 Jahren Daten und haben schon mehr als 1.000 Datenrettungen erfolgreich abgeschlossen – zum Beispiel bei Handys im Boot-Loop oder nach Wasserschaden komplett toten Geräten.',
       },
       {
         frage: 'Wie gut sind die Chancen, meine Daten zurückzubekommen?',

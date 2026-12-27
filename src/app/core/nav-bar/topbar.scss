@@ -1,0 +1,118 @@
+// Kontaktleiste über dem Menü: Adresse, Öffnungszeiten, Telefon, E-Mail, WhatsApp
+.topbar {
+  background: #0b3b73;
+  color: #e0e7ff;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.45rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.tb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    fill: none;
+    stroke: #93c5fd;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+}
+
+a.tb-item:hover,
+a.tb-item:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tb-trenner {
+  margin: 0 0.4rem;
+  color: #6b8cc7;
+}
+
+.tb-rechts {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.tb-telefon {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.tb-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: #1ebe5b;
+  }
+}
+
+@media (max-width: 860px) {
+  .tb-adresse {
+    display: none;
+  }
+}
+
+// Handy: Öffnungszeiten oben in voller Breite, darunter Telefon + WhatsApp
+@media (max-width: 600px) {
+  .topbar-inner {
+    padding: 0.45rem 1rem;
+    justify-content: center;
+    gap: 0.4rem 1rem;
+  }
+
+  .tb-zeiten {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .tb-rechts {
+    margin-left: 0;
+    gap: 1rem;
+  }
+}

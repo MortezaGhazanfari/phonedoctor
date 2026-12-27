@@ -69,6 +69,7 @@ export class ReparaturComponent {
   telefonAnzeige = telefonAnzeige;
   routeGoogle = ROUTE_GOOGLE;
   general = GENERAL_SERVICES;
+  readonly diagnoseSatz = 'Handy 30 €, Tablet, iPad, Notebook und MacBook 49 €';
   andereSeiten: ReparaturSeite[] = [];
 
   seite: ReparaturSeite | null = null;

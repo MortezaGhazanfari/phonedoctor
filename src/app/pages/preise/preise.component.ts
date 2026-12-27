@@ -12,7 +12,8 @@ import { SPEZIAL_REPARATUREN, SpezialReparatur } from './spezial-reparaturen';
 import { SITE_URL, SeoService } from '../../core/seo/seo.service';
 import { DeviceModel, GENERAL_SERVICES, PRICE_DATA, PriceEntry } from './price-data';
 import { KATEGORIEN, Kategorie } from './reparatur-kategorien';
-import { abPreis, abPreisFuer, anzeigeName, modellSlug } from './geraete';
+import { abPreis, abPreisFuer, anzeigeName, geraeteTyp, modellSlug } from './geraete';
+import { diagnosePreisFuer } from './diagnose';
 import { REPARATUR_SEITEN } from '../reparatur/reparatur-seiten';
 
 interface Ergebnis {
@@ -106,6 +107,11 @@ export class PreiseComponent {
 
   contact = CONTACT_CONFIG;
   general = GENERAL_SERVICES;
+
+  /** Diagnosepreis für das gewählte Modell (nur Handy, Tablet, Notebook/MacBook). */
+  get diagnosePreis(): number | null {
+    return this.modell ? diagnosePreisFuer(geraeteTyp(this.modell)) : null;
+  }
   reparaturSeiten = REPARATUR_SEITEN;
   telefonAnzeige = telefonAnzeige;
   bewertung = GOOGLE_BEWERTUNG;

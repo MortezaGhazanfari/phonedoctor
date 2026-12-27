@@ -152,3 +152,100 @@ Ergebnis: 469 × Search-Console-Nachfrage, 149 × aktuelles Modell, 42 × Konsol
 4. Antwort-Header `Strict-Transport-Security` vorhanden
 5. In der Search Console die Sitemap neu einreichen und die URL-Prüfung für `/reparatur/display-reparatur-frankfurt/` und `/handy-reparatur-maintal/` anstoßen
 6. PageSpeed (pagespeed.web.dev) für Startseite und iPhone-Seite
+
+## 9. Datenrettung sichtbar machen (27.12., lokal, noch nicht live)
+
+Anlass: Datenrettung ist eine Spezialität und bringt den meisten Umsatz, war auf der Startseite aber nur als kleiner Textlink zu sehen. Vorbild waren die Verkaufsmuster von Rossmann Repair, myitplanet, DriveSavers und GByte. Übernommen wurde nur, was ohne erfundene Zahlen geht.
+
+- **Startseite** (`features/home/`):
+  - grüner Hinweis über der H1 „💾 Datenrettung – auch wenn dein Gerät nicht mehr angeht →“.
+  - eigener blauer Block direkt unter dem Hero (`#datenrettung`, Styles in `home-datenrettung.scss`):
+    - Überschrift „Gerät geht nicht mehr an? Wir retten deine Daten.“
+    - typische Fälle: Wasserschaden, Update, Sturz, schwarz, Boot-Schleife.
+    - 4 Vertrauenspunkte: Platine, Erfahrung, ehrlich vorab, vertraulich.
+    - Geräte.
+    - Buttons „Mehr zur Datenrettung“ und „Per WhatsApp anfragen“ (mit vorausgefülltem Text).
+    - Hinweis, was man vorher nicht tun sollte.
+  - Im Anfrage-Fenster ist „Datenrettung“ jetzt als Problem bei Smartphone, Tablet und Notebook wählbar.
+  - Meta-Beschreibung nennt Datenrettung. „mit 6 Monaten Garantie“ ist dafür herausgefallen, weil die Beschreibung sonst zu lang wäre.
+- **Menü** (`core/nav-bar/`): eigener Punkt „Datenrettung“, auf dem Desktop grün hervorgehoben, auch im Handy-Menü.
+- **Seite `/reparatur/datenrettung-frankfurt/`**:
+  - neuer Einstieg: „heißt oft nicht, dass deine Daten verloren sind“ und „schon viele Geräte gerettet“.
+  - fehlgeschlagenes Update als Fall ergänzt.
+  - 3 neue Abschnitte: Ablauf in 4 Schritten, was möglich ist und was nicht (Verschlüsselung, Entsperrcode, Speicherchip zerstört), warum Phone Doctor.
+- **Angaben vom Inhaber (27.12.), danach eingebaut:**
+  - seit über 10 Jahren Datenrettung
+  - mehr als 1.000 erfolgreiche Datenrettungen
+  - keine Daten → nur die Diagnose wird berechnet. Ein Betrag wird nirgends genannt.
+  - typische Fälle: Boot-Loop, Wasserschaden mit komplett totem Gerät
+  - auch Festplatten, USB-Sticks und SD-Karten sowie iMac
+- Wo die Angaben stehen:
+  - Startseite: Zahlenleiste mit „über 10 Jahre“, „über 1.000“, „Keine Daten? Dann zahlst du nur die Diagnose“.
+  - Datenrettungs-Seite: Einstieg, Meta-Beschreibung, neue Fälle „Boot-Loop“ und „Festplatte, USB-Stick oder SD-Karte“, 2 neue FAQ (Erfahrung, Speichermedien), Kosten-FAQ, Ablauf, „Warum Phone Doctor“.
+  - Spezial-Box auf der Preisseite.
+- Bewusst nicht genannt: Dauer (keine feste Angabe möglich), Erfolgsquote in Prozent, Diagnosepreis.
+- Prüfung:
+  - Build: 2.546 Seiten.
+  - seo-audit: 0 doppelte Titel, 0 doppelte Beschreibungen, 0 kaputte Links, keine zu lange Beschreibung.
+  - „am Hessen-Center“: 0 Treffer.
+  - Desktop und mobil (375 px): kein horizontales Scrollen, keine Konsolenfehler.
+
+### 9b. Diagnosepreise, Speichermedien, echte Kundenfragen (27.12., lokal)
+
+- **Diagnosepreise (Angabe vom Inhaber):** Handy 30 €, Tablet/iPad und Notebook/MacBook 49 €.
+  - Zentral in `src/app/pages/preise/diagnose.ts` (`diagnosePreisFuer(typ)`).
+  - Für Smartwatch, Konsole, PC und iMac gibt es keine Angabe, dort wird kein Betrag genannt.
+  - Die frühere Regel „keinen Diagnose-Preis nennen“ ist damit aufgehoben, die Kommentare in `detail-texte*.ts` sind angepasst.
+  - Steht jetzt hier:
+    - Startseite: Datenrettungs-Block, Ablauf-Schritt 2, Wasserschaden-Karte, neue Startseiten-FAQ.
+    - FAQ-Seite: neue Frage „Was kostet die Diagnose?“, „Handy geht nicht an“.
+    - Datenrettungs-, Wasserschaden- und Platinen-Seite: Hinweis unter den Leistungen.
+    - MacBook- und Laptop-Seite.
+    - Preisseite: Spezial-Box, Diagnose-Hinweis je Modell.
+    - Datenrettungs-Detailseiten je Modell.
+    - llms.txt.
+  - Regel „Keine Daten → nur die Diagnose“ überall dort, wo Datenrettung beschrieben wird.
+- **Festplatten, USB-Sticks, SD-Karten:** Die Datenrettung von diesen Speichermedien wird nicht angeboten. Sie wird deshalb nirgends erwähnt, weder als Leistung noch als Ausschluss.
+  - Entfernt von Startseite, Datenrettungs-Seite, Laptop- und PC-Seite, Detailseiten und llms.txt.
+  - Der SSD-Einbau als Reparatur bleibt.
+- **Echte Kundenfragen:** recherchiert in Apple- und Samsung-Community, PCWelt, teltarif und ComputerBase.
+  - Neu als FAQ mit FAQPage-Schema auf der Datenrettungs-Seite (15 Fragen):
+    - Daten weg?
+    - Fotos/WhatsApp ohne Backup
+    - Display kaputt/schwarz
+    - Boot-Loop nach Update
+    - Reis bei Wasserschaden
+    - Laptop/MacBook startet nicht
+    - Entsperrcode angeben
+    - Code vergessen/gesperrt (ehrlich: nein, Sperren werden nicht umgangen)
+    - Vertraulichkeit
+    - Diagnosepreis
+    - Kosten
+    - Dauer (keine pauschale Angabe)
+    - Erfahrung
+    - Daten aufs neue Handy
+    - Was vorher nicht tun
+  - 6 davon auch auf der FAQ-Seite, 2 auf der Startseite.
+  - Alle stehen im vorgerenderten HTML, im JSON-LD und in den `.md`-Fassungen für KI-Crawler.
+
+### 9c. Kontaktleiste, Menü, Linkleiste (27.12., lokal)
+
+- **Neue Kontaktleiste über dem Menü** auf allen Seiten (`core/nav-bar/`, Styles in `topbar.scss`):
+  - Inhalt:
+    - Adresse mit Link zur Anfahrt und dem Zusatz „gegenüber dem Hessen-Center“
+    - Öffnungszeiten aus `contact.config` (Mo–Fr, Sa)
+    - Festnetz als Telefon-Link
+    - grüner WhatsApp-Knopf mit Logo
+  - Die Leiste scrollt weg, das Menü bleibt oben stehen.
+  - Auf schmalen Bildschirmen fallen erst der Zusatz zum Hessen-Center und dann die Adresse weg.
+  - Auf dem Handy: oben die Öffnungszeiten, darunter Telefon und WhatsApp.
+  - Die E-Mail ist nicht in der Leiste, sonst passt sie nicht in eine Zeile. Sie steht weiter im Hero, im Kontaktbereich und im Footer.
+- **Menü:** „Kontakt“ und „WhatsApp“ sind aus dem Desktop- und dem Handy-Menü entfernt, weil die Leiste sie jetzt abdeckt.
+- **Linkleiste „Preise & Infos“** unter den Gerätekacheln:
+  - jetzt eine Karte mit Überschrift und runden Link-Chips mit Hover-Effekt
+  - Datenrettung als grüner Chip hervorgehoben
+- Speichermedien (Festplatte, USB-Stick, SD-Karte): Der Build ist durchsucht, es gibt 0 Treffer.
+- Nachtrag 27.12.:
+  - Kontaktleiste und Menü bleiben jetzt gemeinsam oben stehen (`.kopf` ist sticky statt `.site-nav`).
+  - Der Zusatz „gegenüber dem Hessen-Center“ ist aus der Leiste entfernt.
+  - Der grüne Datenrettungs-Hinweis über der H1 ist auf Wunsch entfernt, der blaue Datenrettungs-Block bleibt.

@@ -115,6 +115,8 @@ const zeilen = [
   '- Google Maps: https://maps.google.com/?cid=3590818545737842092',
   '- Kostenvoranschläge für Handyversicherungen',
   '- Spezialisiert auf Datenrettung, Wasserschaden-Reparatur und Platinen-Reparatur: Mikrolöten und Arbeiten auf Chip-Ebene, auch bei Geräten, die nicht mehr angehen',
+  '- Datenrettung seit über 10 Jahren, mehr als 1.000 erfolgreiche Datenrettungen: Handys (iPhone, Samsung, Android), iPads und Tablets, Notebooks, MacBooks und iMacs – z. B. im Boot-Loop, nach einem Update oder nach Wasserschaden komplett tot',
+  '- Diagnose: Handy 30 €, Tablet/iPad und Notebook/MacBook 49 €. Können keine Daten gerettet werden, wird nur die Diagnose berechnet',
   '- Für jedes Gerät auch ohne Festpreis: Datenrettung, Wasserschaden, Platine/Mikrolöten, Software-Probleme, Kamera, Lautsprecher, Mikrofon und Tasten – Preis nach dem Anschauen des Geräts, einfach ohne Termin vorbeikommen',
   '- Garantie: 6 Monate auf jede Reparatur (Ersatzteil und Arbeit), außer bei Wasserschäden; die gesetzliche Gewährleistung bleibt unberührt',
   '- Daten: Das Gerät wird nicht zurückgesetzt, die Daten bleiben in der Regel erhalten',

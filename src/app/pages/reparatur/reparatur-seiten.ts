@@ -449,7 +449,7 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
       'MacBook defekt? Display, Akku, Tastatur oder Wasserschaden – MacBook-Air- und MacBook-Pro-Reparatur in Frankfurt inkl. Datenrettung. Preise online.',
     intro: [
       'Dein MacBook startet nicht mehr, das Display ist gebrochen, der Akku ist schwach oder es ist Kaffee über die Tastatur gelaufen? Wir reparieren MacBook Air und MacBook Pro – vom Display- und Akku-Tausch über Tastatur und Ladeanschluss bis zur Wasserschaden-Behandlung und Datenrettung.',
-      'Auch für neuere MacBooks mit M-Chip und andere Mac-Modelle bekommst du bei uns eine Diagnose und einen Kostenvoranschlag. Bring dein Gerät einfach in die Borsigallee 37 in Frankfurt.',
+      'Auch für neuere MacBooks mit M-Chip und andere Mac-Modelle bekommst du bei uns eine Diagnose (49 €) und einen Kostenvoranschlag. Bring dein Gerät einfach in die Borsigallee 37 in Frankfurt.',
     ],
     marken: 'Wir reparieren MacBook Air, MacBook Pro (auch Retina und Touch Bar) und weitere Mac-Modelle – neuere Modelle auf Anfrage.',
     probleme: [
@@ -491,7 +491,7 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
       'Laptop kaputt? Display gebrochen, Akku schwach, Tastatur defekt oder zu heiß? Reparatur für Lenovo, HP, Dell, Asus, Acer, MacBook und Surface in Frankfurt.',
     intro: [
       'Ob Lenovo, HP, Dell, Asus, Acer, MSI, Medion, Fujitsu, Samsung Galaxy Book, Huawei MateBook, Microsoft Surface oder MacBook: Wir reparieren Notebooks aller gängigen Marken. Typische Reparaturen sind Display-Tausch, neuer Akku, Tastatur, defekter Ladeanschluss, Reinigung bei Überhitzung und Datenrettung.',
-      'Bring deinen Laptop in die Borsigallee 37 in Frankfurt – nach der Diagnose bekommst du einen verbindlichen Preis.',
+      'Bring deinen Laptop in die Borsigallee 37 in Frankfurt – nach der Diagnose (49 €) bekommst du einen verbindlichen Preis.',
     ],
     marken: 'Wir reparieren Lenovo, HP, Dell, Asus, Acer, MSI, Microsoft Surface, Apple MacBook und weitere Marken.',
     probleme: [
@@ -500,7 +500,7 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
       { kategorie: 'tastatur', titel: 'Tastatur defekt', text: 'Ausgefallene oder klemmende Tasten – wir tauschen die Tastatur.' },
       { kategorie: 'ladebuchse', titel: 'Laptop lädt nicht', text: 'Wackelkontakt am Ladeanschluss oder DC-Buchse defekt – wir reparieren das.' },
       { kategorie: 'luefter', titel: 'Laptop wird heiß oder laut', text: 'Lüfter-Reinigung und neue Wärmeleitpaste helfen gegen Überhitzung und Abstürze.' },
-      { kategorie: 'datenrettung', titel: 'Datenrettung', text: 'Festplatte oder SSD defekt, Laptop startet nicht? Wir versuchen, deine Daten zu retten.' },
+      { kategorie: 'datenrettung', titel: 'Datenrettung', text: 'Laptop startet nicht, aber die Daten sind wichtig? Wir bringen ihn so weit zum Laufen, dass wir deine Daten sichern können.' },
       { kategorie: 'windows', titel: 'Windows langsam oder voller Fehler', text: 'Wir installieren Windows neu – deine Daten sichern wir vorher und spielen sie danach zurück.' },
       { kategorie: 'datenuebertragung', titel: 'Neuer Laptop – alles soll mit', text: 'Wir übertragen Dateien, Fotos und Einstellungen vom alten auf den neuen Laptop.' },
       { kategorie: 'scharnier', titel: 'Scharnier gebrochen', text: 'Deckel wackelt oder knackt? Wir tauschen Scharniere und Halterungen.' },
@@ -614,7 +614,7 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
       { kategorie: 'windows', titel: 'Windows voller Fehler', text: 'Wir installieren Windows neu und sichern vorher deine Daten.' },
       { kategorie: 'display', titel: 'iMac-Display defekt', text: 'Risse, Streifen oder dunkles Bild – wir tauschen das Display deines iMac.' },
       { kategorie: 'datenuebertragung', titel: 'Neuer Rechner – alles soll mit', text: 'Wir übertragen Dateien, Fotos und Einstellungen auf deinen neuen PC oder Mac.' },
-      { kategorie: 'datenrettung', titel: 'Festplatte defekt', text: 'PC startet nicht oder die Festplatte macht Geräusche? Wir retten deine Daten.' },
+      { kategorie: 'datenrettung', titel: 'Daten retten', text: 'PC oder iMac startet nicht mehr, die Daten sind aber wichtig? Wir versuchen, sie zu retten.' },
     ],
     faqs: [
       {
@@ -644,53 +644,123 @@ export const REPARATUR_SEITEN: ReparaturSeite[] = [
     titel: 'Datenrettung Frankfurt: Handy, iPhone, Laptop, Mac | Phone Doctor',
     h1: 'Datenrettung in Frankfurt – für Handy, iPhone, Laptop und MacBook',
     beschreibung:
-      'Datenrettung in Frankfurt: Fotos, Chats und Dokumente von defekten Handys, iPhones, Laptops und MacBooks retten – per Mikrolöten, auch wenn nichts mehr angeht.',
+      'Datenrettung in Frankfurt seit über 10 Jahren, über 1.000 erfolgreiche Rettungen: Handy, iPhone, iPad, MacBook, Laptop – auch wenn nichts mehr angeht.',
     intro: [
-      'Dein Handy, iPhone, Laptop oder MacBook geht nicht mehr an – und darauf sind Fotos, Chats, Kontakte oder wichtige Dokumente, die du nirgends gesichert hast? Datenrettung ist eine unserer Spezialitäten. Bei Phone Doctor in Frankfurt arbeiten wir direkt auf der Platine: Mit Mikrolöten und Reparaturen auf Chip-Ebene bringen wir defekte Geräte so weit zum Laufen, dass wir deine Daten sichern können.',
-      'Das klappt auch in Fällen, in denen andere aufgeben: nach einem Sturz, nach einem Wasserschaden, bei einem Kurzschluss auf der Platine oder wenn das Gerät überhaupt kein Lebenszeichen mehr zeigt. Wir prüfen dein Gerät, sagen dir ehrlich, wie die Chancen stehen, und nennen dir den Preis, bevor wir anfangen. Deine Daten behandeln wir vertraulich.',
+      'Dein Handy, iPhone, Laptop oder MacBook geht nicht mehr an – und darauf sind Fotos, Chats, Kontakte oder wichtige Dokumente, die du nirgends gesichert hast? Ein Gerät, das nicht mehr angeht, heißt oft nicht, dass deine Daten verloren sind. Datenrettung ist unsere Spezialität: Seit über 10 Jahren retten wir Daten und haben schon mehr als 1.000 Datenrettungen erfolgreich abgeschlossen. Bei Phone Doctor in Frankfurt arbeiten wir direkt auf der Platine: Mit Mikrolöten und Reparaturen auf Chip-Ebene bringen wir defekte Geräte so weit zum Laufen, dass wir deine Daten sichern können.',
+      'Das klappt auch in Fällen, in denen andere aufgeben: nach einem Sturz, nach einem Wasserschaden, nach einem fehlgeschlagenen Update, bei einem Kurzschluss auf der Platine oder wenn das Gerät überhaupt kein Lebenszeichen mehr zeigt. Wir prüfen dein Gerät, sagen dir ehrlich, wie die Chancen stehen, und nennen dir den Preis, bevor wir anfangen. Können wir keine Daten retten, zahlst du nur die Diagnose – beim Handy 30 €, bei Tablets, iPads, Notebooks und MacBooks 49 €. Deine Daten behandeln wir vertraulich.',
     ],
     marken:
-      'Wir retten Daten von iPhone, Samsung Galaxy und anderen Android-Handys, iPad und Tablets, MacBook Air und MacBook Pro sowie von Windows-Laptops und Notebooks von Lenovo, HP, Dell, Asus, Acer und weiteren Herstellern.',
+      'Wir retten Daten von iPhone, Samsung Galaxy und anderen Android-Handys, iPad und Tablets, MacBook Air, MacBook Pro und iMac, von Windows-Laptops und Notebooks von Lenovo, HP, Dell, Asus, Acer und weiteren Herstellern.',
     probleme: [
       { kategorie: 'datenrettung', titel: 'Handy oder iPhone geht nicht mehr an', text: 'Bleibt das Gerät schwarz, suchen wir den Fehler auf der Platine und reparieren ihn so weit, dass wir deine Fotos, Chats und Kontakte sichern können.' },
       { kategorie: 'datenrettung', titel: 'Nach Sturz oder Wasserschaden', text: 'Korrosion, gebrochene Lötstellen oder defekte Bauteile reparieren wir per Mikrolöten – oft lässt sich das Gerät danach wieder starten und die Daten sind gerettet.' },
       { kategorie: 'datenrettung', titel: 'Display kaputt, Daten noch drauf', text: 'Bleibt der Bildschirm schwarz, funktioniert das Gerät darunter oft noch: Wir machen es wieder bedienbar und übertragen deine Daten.' },
-      { kategorie: 'datenrettung', titel: 'Laptop oder MacBook startet nicht', text: 'Wir sichern Daten von Festplatten und SSDs. Bei neueren MacBooks ist die SSD fest verlötet und verschlüsselt – dort reparieren wir das Mainboard so weit, dass die Daten wieder erreichbar sind.' },
-      { kategorie: 'datenrettung', titel: 'Gerät hängt im Startbildschirm', text: 'Startet das Gerät ständig neu oder bleibt beim Logo hängen, versuchen wir zuerst, deine Daten zu sichern – ohne es zurückzusetzen.' },
+      { kategorie: 'datenrettung', titel: 'Laptop oder MacBook startet nicht', text: 'Wir suchen den Fehler und bringen das Gerät so weit zum Laufen, dass wir deine Daten sichern können. Bei neueren MacBooks ist der Speicher fest verlötet und verschlüsselt – dort führt der Weg über die Reparatur des Mainboards.' },
+      { kategorie: 'datenrettung', titel: 'Boot-Loop: Logo an, aus, wieder an', text: 'Das Logo erscheint, das Gerät geht aus und startet wieder – immer wieder? Das passiert oft nach einem Update, einem Sturz oder einem Wasserschaden. Wir finden die Ursache auf der Platine und sichern deine Daten, ohne das Gerät zurückzusetzen.' },
       { kategorie: 'datenrettung', titel: 'Daten auf ein neues Gerät übertragen', text: 'Lohnt sich die Reparatur nicht mehr, holen wir deine Daten vom alten Gerät und übertragen sie auf dein neues Handy oder deinen neuen Laptop.' },
     ],
     faqs: [
       {
-        frage: 'Könnt ihr Daten von einem Handy retten, das nicht mehr angeht?',
+        frage: 'Mein Handy geht nicht mehr an – sind meine Daten jetzt weg?',
         antwort:
-          'Ja, in vielen Fällen. Wir suchen den Fehler direkt auf der Platine und reparieren ihn mit Mikrolöten so weit, dass das Gerät wieder startet und wir deine Fotos, Chats und Kontakte sichern können – auch nach Sturz- oder Wasserschäden.',
+          'In vielen Fällen nicht. Fotos, Chats und Kontakte liegen auf dem Speicherchip, und kaputt ist oft ein anderes Bauteil auf der Platine. Wir suchen den Fehler, reparieren ihn per Mikrolöten so weit, dass das Gerät wieder startet, und sichern deine Daten – auch nach Sturz- oder Wasserschäden.',
       },
       {
-        frage: 'Wie stehen die Chancen auf eine erfolgreiche Datenrettung?',
+        frage: 'Kann man Fotos und WhatsApp-Chats ohne Backup retten?',
         antwort:
-          'Das hängt vom Schaden ab. Wir schauen uns dein Gerät zuerst an und sagen dir danach ehrlich, wie gut die Chancen sind. Je weniger vorher am Gerät versucht wurde, desto besser.',
+          'Oft ja. Ohne Backup liegen die Daten nur auf dem Gerät selbst – deshalb bringen wir es wieder zum Laufen und sichern Fotos, WhatsApp-Chats und Kontakte direkt vom Gerät. Wichtig: Setze es nicht zurück, das würde diese Daten endgültig löschen.',
+      },
+      {
+        frage: 'Mein Display ist kaputt oder bleibt schwarz – kommt man noch an die Daten?',
+        antwort:
+          'Meistens ja. Oft läuft das Handy unter dem kaputten Display weiter. Wir machen es wieder bedienbar, zum Beispiel mit einem neuen Display, und sichern danach deine Daten.',
+      },
+      {
+        frage: 'Mein Handy hängt nach einem Update beim Logo – sind die Daten verloren?',
+        antwort:
+          'Nicht unbedingt. Bei einem Boot-Loop – das Logo erscheint, das Gerät geht aus und startet wieder – sind die Daten oft noch da. Setze das Gerät nicht über den Computer oder das Wiederherstellungsmenü zurück, das löscht alles. Bring es vorbei, wir sichern zuerst deine Daten.',
+      },
+      {
+        frage: 'Mein Handy ist ins Wasser gefallen – soll ich es in Reis legen?',
+        antwort:
+          'Nein. Reis holt die Feuchtigkeit nicht aus dem Gerät, und die Zeit arbeitet gegen dich: Wasser lässt die Platine korrodieren. Schalte das Gerät aus, lade es nicht und bring es so schnell wie möglich vorbei – je früher, desto besser die Chancen für deine Daten.',
+      },
+      {
+        frage: 'Mein Laptop oder MacBook startet nicht mehr – kann man die Daten retten?',
+        antwort:
+          'Ja, in vielen Fällen. Wir suchen den Fehler und bringen das Gerät so weit zum Laufen, dass wir deine Daten sichern können. Bei neueren MacBooks ist der Speicher fest auf dem Mainboard verlötet und verschlüsselt – dort reparieren wir das Mainboard, bis die Daten wieder erreichbar sind.',
+      },
+      {
+        frage: 'Muss ich meinen Entsperrcode angeben?',
+        antwort:
+          'Ja, für die Datensicherung brauchen wir ihn. Bei iPhones und modernen Android-Handys sind die Daten verschlüsselt und lassen sich nur mit deinem Code übertragen. Wir nutzen ihn ausschließlich für die Datenrettung und die Funktionsprüfung.',
+      },
+      {
+        frage: 'Ich habe meinen Code vergessen oder das Gerät ist gesperrt – geht die Datenrettung trotzdem?',
+        antwort:
+          'Leider nein. Ohne den richtigen Code lassen sich die verschlüsselten Daten bei iPhones und modernen Android-Handys nicht auslesen, und Sperren umgehen wir nicht. Was in iCloud oder bei Google gesichert ist, bleibt dir aber erhalten.',
+      },
+      {
+        frage: 'Werden meine Daten vertraulich behandelt?',
+        antwort:
+          'Selbstverständlich. Wir greifen nur auf die Daten zu, die für die Rettung nötig sind, schauen uns keine privaten Inhalte an und geben deine Daten ausschließlich an dich heraus.',
+      },
+      {
+        frage: 'Was kostet die Diagnose?',
+        antwort:
+          'Beim Handy 30 €, bei Tablets, iPads, Notebooks und MacBooks 49 €. Danach sagen wir dir ehrlich, wie die Chancen stehen und was die Datenrettung kostet. Können wir keine Daten retten, zahlst du nur die Diagnose.',
       },
       {
         frage: 'Was kostet eine Datenrettung?',
         antwort:
-          'Der Preis hängt davon ab, was am Gerät kaputt ist. Wir nennen ihn dir, nachdem wir dein Gerät geprüft haben – erst wenn du zustimmst, fangen wir an.',
+          'Der Preis hängt davon ab, was am Gerät kaputt ist. Wir nennen ihn dir nach der Diagnose – erst wenn du zustimmst, fangen wir an. Können wir keine Daten retten, zahlst du nur die Diagnose.',
       },
       {
-        frage: 'Rettet ihr auch Daten von Laptops und MacBooks?',
+        frage: 'Wie lange dauert eine Datenrettung?',
         antwort:
-          'Ja. Wir sichern Daten von Festplatten und SSDs aus Windows-Laptops und älteren MacBooks. Bei neueren MacBooks ist die SSD fest auf dem Mainboard verlötet und verschlüsselt – dort reparieren wir das Mainboard so weit, dass das Gerät wieder startet und die Daten gesichert werden können.',
+          'Das hängt vom Schaden ab und lässt sich vorher nicht pauschal sagen. Nach der Diagnose sagen wir dir, womit du rechnen kannst.',
+      },
+      {
+        frage: 'Wie viel Erfahrung habt ihr mit Datenrettung?',
+        antwort:
+          'Wir retten seit über 10 Jahren Daten und haben schon mehr als 1.000 Datenrettungen erfolgreich abgeschlossen – von Handys im Boot-Loop über Geräte nach Wasserschaden, die komplett tot waren, bis zu Notebooks, iMacs und MacBooks.',
+      },
+      {
+        frage: 'Bekomme ich meine Daten auf mein neues Handy?',
+        antwort:
+          'Ja. Auf Wunsch übertragen wir die geretteten Daten direkt auf dein neues Handy, Tablet oder Notebook.',
       },
       {
         frage: 'Was sollte ich vor der Datenrettung nicht tun?',
         antwort:
           'Setze das Gerät nicht zurück, öffne es nicht selbst und lade es nach einem Wasserschaden nicht. Bring es am besten so schnell wie möglich vorbei – jeder weitere Versuch kann die Chancen auf deine Daten verringern.',
       },
-      {
-        frage: 'Werden meine Daten vertraulich behandelt?',
-        antwort:
-          'Selbstverständlich. Wir greifen nur auf die Daten zu, die für die Rettung nötig sind, und geben sie ausschließlich an dich heraus.',
-      },
       ALLGEMEINE_FAQS[0],
+    ],
+    abschnitte: [
+      {
+        titel: 'So läuft deine Datenrettung ab',
+        absaetze: [
+          '1. Vorbeibringen oder vorher per WhatsApp schreiben: Erzähl uns kurz, was passiert ist – Sturz, Wasser, Update oder einfach plötzlich schwarz – und welche Daten dir wichtig sind.',
+          '2. Diagnose: Wir suchen den Fehler und sagen dir danach ehrlich, wie die Chancen stehen und was die Datenrettung kostet. Erst wenn du zustimmst, fangen wir an. Können wir keine Daten retten, zahlst du nur die Diagnose (Handy 30 €, Tablet und Notebook 49 €).',
+          '3. Reparatur für die Datenrettung: Wir tauschen oder reparieren die defekten Bauteile per Mikrolöten, bis das Gerät wieder startet und die Daten erreichbar sind.',
+          '4. Daten sichern und übergeben: Wir sichern deine Fotos, Chats, Kontakte und Dokumente und übertragen sie auf Wunsch direkt auf dein neues Gerät.',
+        ],
+      },
+      {
+        titel: 'Was möglich ist – und was nicht',
+        absaetze: [
+          'Bei iPhones und vielen neueren Android-Handys und MacBooks sind die Daten verschlüsselt und fest an die Platine gebunden. Deshalb bringen wir das Originalgerät selbst wieder zum Laufen, statt nur den Speicher auszulesen. Für die Sicherung brauchen wir deinen Entsperrcode – Sperren umgehen wir nicht.',
+          'Ist der Speicherchip selbst zerstört, lassen sich die Daten meist nicht mehr retten. Auch das sagen wir dir nach der Prüfung offen und ehrlich – können wir keine Daten retten, zahlst du nur die Diagnose.',
+        ],
+      },
+      {
+        titel: 'Warum Datenrettung bei Phone Doctor',
+        absaetze: [
+          'Datenrettung ist für uns keine Nebensache, sondern Handwerk auf der Platine: Fehlersuche, Messung und Mikrolöten auf Bauteil-Ebene. Seit über 10 Jahren und in mehr als 1.000 erfolgreichen Datenrettungen haben wir viele Geräte gerettet, die als „tot“ galten – zum Beispiel Handys im Boot-Loop oder nach einem Wasserschaden.',
+          'Du sprichst direkt mit der Werkstatt in Frankfurt-Bergen-Enkheim, gegenüber dem Hessen-Center – ohne Einschicken und ohne Callcenter. Deine Daten behandeln wir vertraulich und geben sie nur an dich heraus.',
+        ],
+      },
     ],
     modelle: () => false,
     ohnePreise: true,

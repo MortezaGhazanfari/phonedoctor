@@ -5,8 +5,6 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-content">
-
-
       <h1>
         Gerät kaputt? <br />
         <span>Phone Doctor</span> repariert’s.
@@ -70,6 +68,49 @@
           class="slider"
         />
       </div>
+    </div>
+  </section>
+
+  <!-- DATENRETTUNG (Spezialität, bewusst direkt unter dem Hero) -->
+  <section class="datenrettung-band" id="datenrettung" aria-labelledby="datenrettung-titel">
+    <div class="dr-inner">
+      <p class="dr-label">Unsere Spezialität</p>
+      <h2 id="datenrettung-titel">Gerät geht nicht mehr an? Wir retten deine Daten.</h2>
+      <p class="dr-lead">
+        Ein Handy, Laptop oder MacBook, das nicht mehr angeht, heißt oft nicht, dass Fotos, Chats und Dokumente verloren sind.
+        Wir suchen den Fehler direkt auf der Platine und bringen das Gerät per Mikrolöten so weit zum Laufen,
+        dass wir deine Daten sichern können – auch in Fällen, in denen andere aufgeben.
+      </p>
+      <ul class="dr-faelle" aria-label="Typische Fälle">
+        <li>💧 Nach Wasserschaden</li>
+        <li>🔄 Nach einem Update</li>
+        <li>📉 Nach einem Sturz</li>
+        <li>⚫ Schwarzer Bildschirm, kein Lebenszeichen</li>
+        <li>🔁 Boot-Loop: Logo an, aus, wieder an</li>
+      </ul>
+      <ul class="dr-zahlen">
+        <li><strong>über 10 Jahre</strong><span>Erfahrung in der Datenrettung</span></li>
+        <li><strong>über 1.000</strong><span>erfolgreiche Datenrettungen</span></li>
+        <li><strong>Keine Daten?</strong><span>Dann zahlst du nur die Diagnose: Handy&nbsp;30&nbsp;€, Tablet &amp; Notebook 49&nbsp;€</span></li>
+      </ul>
+      <ul class="dr-vorteile">
+        <li><strong>🔬 Platine statt Software</strong><span>Fehlersuche und Mikrolöten auf Bauteil-Ebene</span></li>
+        <li><strong>🧾 Ehrlich vorab</strong><span>Erst prüfen, dann Chancen und Preis nennen – du entscheidest</span></li>
+        <li><strong>📲 Aufs neue Gerät</strong><span>Auf Wunsch übertragen wir alles direkt auf dein neues Handy oder Notebook</span></li>
+        <li><strong>🔒 Vertraulich</strong><span>Deine Daten bekommst nur du</span></li>
+      </ul>
+      <p class="dr-geraete">
+        <strong>Für</strong> iPhone · Samsung &amp; Android · iPad &amp; Tablet · MacBook &amp; iMac · Laptop &amp; Notebook
+      </p>
+      <div class="dr-actions">
+        <a class="btn primary" routerLink="/reparatur/datenrettung-frankfurt">Mehr zur Datenrettung</a>
+        <a class="btn secondary" [href]="datenrettungWhatsappHref" target="_blank" rel="noopener noreferrer">Per WhatsApp anfragen</a>
+      </div>
+      <p class="dr-hinweis">
+        Wichtig: Gerät nicht zurücksetzen und nach einem Wasserschaden nicht laden – bring es so schnell wie möglich vorbei.
+        Wir prüfen es, sagen dir ehrlich, wie die Chancen stehen, und nennen dir den Preis, bevor wir anfangen.
+        Können wir keine Daten retten, zahlst du nur die Diagnose (Handy&nbsp;30&nbsp;€, Tablet und Notebook 49&nbsp;€).
+      </p>
     </div>
   </section>
 
@@ -145,7 +186,7 @@
     </div>
 
     <nav class="device-links" aria-label="Reparaturen und Preise nach Gerät">
-      <span>Preise &amp; Infos:</span>
+      <p class="device-links-titel">Preise &amp; Infos nach Reparatur</p>
       <a routerLink="/reparatur/iphone-reparatur-frankfurt">iPhone-Reparatur</a>
       <a routerLink="/reparatur/samsung-reparatur-frankfurt">Samsung-Reparatur</a>
       <a routerLink="/reparatur/handy-reparatur-frankfurt">Handy-Reparatur</a>
@@ -158,7 +199,7 @@
       <a routerLink="/reparatur/konsolen-reparatur-frankfurt">Konsolen</a>
       <a routerLink="/reparatur/smartwatch-reparatur-frankfurt">Smartwatch</a>
       <a routerLink="/reparatur/wasserschaden-reparatur-frankfurt">Wasserschaden</a>
-      <a routerLink="/reparatur/datenrettung-frankfurt">Datenrettung</a>
+      <a class="hervor" routerLink="/reparatur/datenrettung-frankfurt">💾 Datenrettung</a>
     </nav>
 
     <p class="section-subtitle contact-hint">
@@ -317,7 +358,7 @@
         <p>Handy ins Wasser gefallen? Schnell vorbeikommen, bevor es schlimmer wird.</p>
         <ul>
           <li>Professionelle Reinigung der Platine</li>
-          <li>Fehlerdiagnose & Kostenvoranschlag</li>
+          <li>Diagnose (Handy 30 €) &amp; Kostenvoranschlag</li>
         </ul>
       </article>
     </div>
@@ -339,7 +380,7 @@
         <span class="step-number">2</span>
         <div>
           <h3>Diagnose & Kostenvoranschlag</h3>
-          <p>Wir überprüfen das Gerät und nennen dir die Kosten vorab.</p>
+          <p>Wir überprüfen das Gerät und nennen dir die Kosten vorab. Muss der Fehler erst gesucht werden, kostet die Diagnose beim Handy 30 €, bei Tablets und Notebooks 49 €.</p>
         </div>
       </li>
       <li>

@@ -1,7 +1,8 @@
 // Texte und FAQs für Konsolen, Controller, Notebooks, MacBooks (Reparaturen ohne Festpreis), iMacs und PCs.
 // Die Fragen orientieren sich an den „Weitere Fragen“ der Google-Suche (Stand Dezember 2026).
-// Regeln wie in detail-texte.ts: keinen Diagnose-Preis nennen, keine Reparaturzeiten nennen, Garantie nur
+// Regeln wie in detail-texte.ts: Diagnose-Preis nur aus preise/diagnose.ts (Handy 30 €, Tablet/Notebook 49 €), keine Reparaturzeiten nennen, Garantie nur
 // bei Reparaturen mit Ersatzteil (nicht bei Wasserschaden, Datenrettung, Reinigung und Software).
+import { diagnosePreisFuer } from '../preise/diagnose';
 import type { DetailInhalt, Faq } from './detail-texte';
 import { DetailKontext, preisText } from './detail-seiten';
 
@@ -1165,24 +1166,25 @@ function datenrettung(k: DetailKontext): DetailInhalt {
   return {
     intro: intro(
       k,
-      `${dein(k)} startet nicht mehr, die Festplatte macht Geräusche oder Dateien sind verschwunden?`,
+      `${dein(k)} startet nicht mehr, hängt beim Logo oder ist nach einem Wasserschaden tot?`,
       `retten wir deine Daten – Datenrettung ist eine unserer Spezialitäten, auch per Mikrolöten auf Chip-Ebene.`,
     ),
     anzeichenTitel: 'Wann brauchst du eine Datenrettung?',
-    anzeichen: ['Das Gerät startet nicht mehr, aber die Daten sind wichtig', 'Die Festplatte klackert, piept oder wird nicht erkannt', 'Dateien wurden versehentlich gelöscht oder formatiert', 'Nach Sturz oder Wasserschaden geht nichts mehr'],
+    anzeichen: ['Das Gerät startet nicht mehr, aber die Daten sind wichtig', 'Boot-Loop: Das Logo erscheint, das Gerät geht aus und wieder an', 'Nach einem Update startet das Gerät nicht mehr', 'Nach Sturz oder Wasserschaden geht nichts mehr'],
     ablauf: [
-      `Du bringst ${deinAkk(k)} ohne Termin vorbei. Wir besprechen, welche Daten du brauchst, und nennen dir den Preis.`,
-      'Wir lesen den Speicher aus oder reparieren das Gerät so weit, dass wir an die Daten kommen.',
-      'Wir kopieren deine Daten auf einen neuen Datenträger und prüfen sie mit dir.',
+      `Du bringst ${deinAkk(k)} ohne Termin vorbei. Wir besprechen, welche Daten du brauchst.`,
+      `Diagnose${diagnosePreisFuer(k.typ) ? ` (${diagnosePreisFuer(k.typ)} €)` : ''}: Wir suchen den Fehler und nennen dir Chancen und Preis. Können wir keine Daten retten, zahlst du nur die Diagnose.`,
+      'Wir reparieren das Gerät so weit, dass wir an die Daten kommen, und sichern sie.',
       'Du bekommst deine Daten zurück – auf Wunsch gleich auf deinem neuen Gerät.',
     ],
     faqs: sammeln([
       preisFaq(k),
-      { frage: 'Wie kann ich Daten retten, wenn mein Laptop nicht mehr funktioniert?', antwort: mac ? 'Bei Macs mit Apple-Chip ist der Speicher fest auf der Platine verlötet – dann muss der Mac so weit repariert werden, dass er wieder startet. Genau das machen wir per Mikrolöten.' : 'Ist die SSD oder Festplatte in Ordnung, bauen wir sie aus und lesen sie direkt aus. Ist der Speicher fest verlötet, reparieren wir die Platine so weit, dass wir an die Daten kommen.' },
+      { frage: 'Wie kann ich Daten retten, wenn mein Laptop nicht mehr funktioniert?', antwort: mac ? 'Bei Macs mit Apple-Chip ist der Speicher fest auf der Platine verlötet – dann muss der Mac so weit repariert werden, dass er wieder startet. Genau das machen wir per Mikrolöten.' : 'Wir suchen den Fehler und reparieren das Gerät so weit, dass es wieder startet und wir deine Daten sichern können – bei fest verlötetem Speicher direkt auf der Platine.' },
       { frage: 'Wie kann ich meine Daten sichern, wenn der Laptop nicht mehr hochfährt?', antwort: 'Nicht immer wieder neu starten und keine Reparatur-Programme laufen lassen, die auf den Speicher schreiben. Bring das Gerät vorbei – wir sichern die Daten, bevor wir etwas reparieren.' },
-      { frage: 'Was kostet eine Datenrettung?', antwort: 'Das hängt vom Schaden ab – ein einfaches Auslesen ist günstiger als eine Reparatur auf Chip-Ebene. Wir nennen dir den Preis, nachdem wir das Gerät angeschaut haben.' },
+      { frage: 'Was kostet eine Datenrettung?', antwort: `Das hängt vom Schaden ab – wir nennen dir den Preis nach der Diagnose${diagnosePreisFuer(k.typ) ? ` (${diagnosePreisFuer(k.typ)} €)` : ''}. Können wir keine Daten retten, zahlst du nur die Diagnose.` },
       { frage: 'Warum ist Datenrettung oft so teuer?', antwort: 'Bei schweren Schäden braucht es Spezialwerkzeug, Ersatzteile und viel Zeit. Wir sagen dir vorher, was es kostet und wie die Chancen stehen.' },
-      { frage: 'Sind kostenlose Datenrettungs-Programme eine Alternative?', antwort: 'Bei versehentlich gelöschten Dateien auf einem funktionierenden Datenträger manchmal. Ist der Speicher defekt oder macht Geräusche, können solche Programme den Schaden vergrößern.' },
+      { frage: 'Sind kostenlose Datenrettungs-Programme eine Alternative?', antwort: 'Startet das Gerät nicht mehr, helfen solche Programme nicht – sie brauchen ein funktionierendes Gerät. Manche schreiben sogar auf den Speicher und können die Chancen verschlechtern.' },
+      { frage: 'Wie viel Erfahrung habt ihr mit Datenrettung?', antwort: 'Wir retten seit über 10 Jahren Daten und haben schon mehr als 1.000 Datenrettungen erfolgreich abgeschlossen.' },
       { frage: 'Bleiben meine Daten vertraulich?', antwort: 'Ja. Wir sehen uns nur an, was für die Rettung nötig ist, und geben deine Daten nicht weiter.' },
       dauerFaq(k),
       terminFaq(k),
