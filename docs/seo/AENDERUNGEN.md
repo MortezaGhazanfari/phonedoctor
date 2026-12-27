@@ -249,3 +249,7 @@ Anlass: Datenrettung ist eine Spezialität und bringt den meisten Umsatz, war au
   - Kontaktleiste und Menü bleiben jetzt gemeinsam oben stehen (`.kopf` ist sticky statt `.site-nav`).
   - Der Zusatz „gegenüber dem Hessen-Center“ ist aus der Leiste entfernt.
   - Der grüne Datenrettungs-Hinweis über der H1 ist auf Wunsch entfernt, der blaue Datenrettungs-Block bleibt.
+- Hero-Bild (27.12.):
+  - Vorher-Nachher-iPhone freigestellt, als `iphone-vorher.webp` und `iphone-nachher.webp`, je 440×872 mit transparentem Hintergrund.
+  - Keine weißen Ecken und kein Kasten mit Schatten mehr. Der Schatten folgt jetzt der Handyform (`filter: drop-shadow`).
+  - Die alten Dateien `bild4-440.jpg` und `bild3.png` werden nicht mehr verwendet.
