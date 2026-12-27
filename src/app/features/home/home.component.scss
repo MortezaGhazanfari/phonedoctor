@@ -362,7 +362,7 @@ font-size: 1.15rem;
     position: relative;
     width: 220px;          // etwas kleiner als vorher
     max-width: 100%;
-    aspect-ratio: 440 / 872;  // genau wie die freigestellten iPhone-Bilder
+    aspect-ratio: 400 / 840;  // genau wie iphone18-vorher/-nachher.svg
     overflow: hidden;
     // Schatten folgt der Handyform (transparente Ecken), kein Kasten mehr
     filter: drop-shadow(0 22px 26px rgba(15, 23, 42, .35)) drop-shadow(0 4px 6px rgba(15, 23, 42, .2));

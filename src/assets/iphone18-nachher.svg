@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 840" width="400" height="840" role="img" aria-label="iPhone 18 Pro Max in Burgunder mit neuem Display">
+  <title>iPhone 18 Pro Max in Burgunder mit neuem Display</title>
+  <defs>
+    <!-- Metallrand Burgunder: Licht von links oben -->
+    <linearGradient id="rand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b24a5a"/>
+      <stop offset="0.18" stop-color="#7d2232"/>
+      <stop offset="0.5" stop-color="#4f1220"/>
+      <stop offset="0.82" stop-color="#7a2131"/>
+      <stop offset="1" stop-color="#2e0911"/>
+    </linearGradient>
+    <linearGradient id="randKante" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e08a96" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#e08a96" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="taste" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a0c16"/>
+      <stop offset="0.5" stop-color="#93364a"/>
+      <stop offset="1" stop-color="#4a101c"/>
+    </linearGradient>
+    <!-- Eigenes Hintergrundbild: warme Farbwellen in Burgunder und Kupfer -->
+    <radialGradient id="glut1" cx="0.25" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#ff7a59" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#b3263f" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#2a0710" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glut2" cx="0.8" cy="0.72" r="0.55">
+      <stop offset="0" stop-color="#ffb36b" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#8f1d35" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#1a050a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="grund" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b0509"/>
+      <stop offset="0.55" stop-color="#3d0b17"/>
+      <stop offset="1" stop-color="#0d0205"/>
+    </linearGradient>
+    <linearGradient id="welle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd1a6" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffd1a6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd1a6" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Glasreflexion -->
+    <linearGradient id="glas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="weich" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="840"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="wellenblur" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="840"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <clipPath id="screen"><rect x="24" y="20" width="352" height="800" rx="52" ry="52" /></clipPath>
+  </defs>
+  <rect x="4.5" y="170" width="6" height="40" rx="2.5" ry="2.5" fill="url(#taste)"/>
+  <rect x="4.5" y="232" width="6" height="66" rx="2.5" ry="2.5" fill="url(#taste)"/>
+  <rect x="4.5" y="312" width="6" height="66" rx="2.5" ry="2.5" fill="url(#taste)"/>
+  <rect x="389.5" y="262" width="6" height="104" rx="2.5" ry="2.5" fill="url(#taste)"/>
+  <rect x="389.5" y="520" width="6" height="58" rx="2.5" ry="2.5" fill="url(#taste)"/>
+  <rect x="8" y="4" width="384" height="832" rx="66" ry="66" fill="url(#rand)"/>
+  <rect x="8.8" y="4.8" width="382.4" height="830.4" rx="65.2" ry="65.2" fill="none" stroke="url(#randKante)" stroke-width="1.4"/>
+  <rect x="15" y="11" width="370" height="818" rx="59" ry="59" fill="#050304"/>
+  <g clip-path="url(#screen)">
+    <rect x="24" y="20" width="352" height="800" rx="52" ry="52" fill="url(#grund)"/>
+    <ellipse cx="122.56" cy="284.0" rx="264.0" ry="256.0" fill="url(#glut1)" filter="url(#weich)"/>
+    <ellipse cx="298.56" cy="596.0" rx="246.39999999999998" ry="240.0" fill="url(#glut2)" filter="url(#weich)"/>
+    <path d="M -36 356.0 C 74 286.0 90.0 426.0 200.0 356.0 C 310.0 286.0 326 398.0 436 342.0" fill="none" stroke="#ff9a6b" stroke-opacity="0.405" stroke-width="42" filter="url(#weich)"/><path d="M -36 356.0 C 74 286.0 90.0 426.0 200.0 356.0 C 310.0 286.0 326 398.0 436 342.0" fill="none" stroke="url(#welle)" stroke-width="14" opacity="0.9" filter="url(#wellenblur)"/><path d="M -36 356.0 C 74 286.0 90.0 426.0 200.0 356.0 C 310.0 286.0 326 398.0 436 342.0" fill="none" stroke="#ffe4cc" stroke-opacity="0.63" stroke-width="1.2"/><path d="M -36 500.0 C 74 445.0 90.0 555.0 200.0 500.0 C 310.0 445.0 326 533.0 436 489.0" fill="none" stroke="#ff9a6b" stroke-opacity="0.315" stroke-width="27" filter="url(#weich)"/><path d="M -36 500.0 C 74 445.0 90.0 555.0 200.0 500.0 C 310.0 445.0 326 533.0 436 489.0" fill="none" stroke="url(#welle)" stroke-width="9" opacity="0.7" filter="url(#wellenblur)"/><path d="M -36 500.0 C 74 445.0 90.0 555.0 200.0 500.0 C 310.0 445.0 326 533.0 436 489.0" fill="none" stroke="#ffe4cc" stroke-opacity="0.48999999999999994" stroke-width="1.2"/><path d="M -36 644.0 C 74 584.0 90.0 704.0 200.0 644.0 C 310.0 584.0 326 680.0 436 632.0" fill="none" stroke="#ff9a6b" stroke-opacity="0.27" stroke-width="36" filter="url(#weich)"/><path d="M -36 644.0 C 74 584.0 90.0 704.0 200.0 644.0 C 310.0 584.0 326 680.0 436 632.0" fill="none" stroke="url(#welle)" stroke-width="12" opacity="0.6" filter="url(#wellenblur)"/><path d="M -36 644.0 C 74 584.0 90.0 704.0 200.0 644.0 C 310.0 584.0 326 680.0 436 632.0" fill="none" stroke="#ffe4cc" stroke-opacity="0.42" stroke-width="1.2"/>
+  </g>
+  <g font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" fill="#ffffff">
+    <g transform="translate(268 44)">
+      <rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/>
+      <rect x="10" y="3.5" width="3" height="8.5" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/>
+    </g>
+    <path d="M 300 51 a 10 10 0 0 1 14 0 l -2 2 a 7 7 0 0 0 -10 0 z M 304 54.6 a 4.4 4.4 0 0 1 6 0 l -3 3 z"/>
+    <rect x="330" y="45" width="24" height="12" rx="3.5" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="332" y="47" width="17" height="8" rx="2"/>
+    <rect x="355" y="48.5" width="1.8" height="5" rx="0.9" fill-opacity="0.55"/>
+  </g>
+  <rect x="154.0" y="34" width="92" height="28" rx="14" fill="#000000"/>
+  <circle cx="230.0" cy="48" r="5" fill="#0b0b12"/>
+  <circle cx="230.0" cy="48" r="2.2" fill="#1d2440"/>
+  <g font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" fill="#ffffff" text-anchor="middle">
+    <text x="200.0" y="138" font-size="19" font-weight="500" fill-opacity="0.85">Phone Doctor</text>
+    <text x="200.0" y="230" font-size="92" font-weight="600" letter-spacing="-2" fill-opacity="0.92">10:30</text>
+  </g>
+  <rect x="138.0" y="802" width="124" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.75"/>
+  <g clip-path="url(#screen)">
+    <path d="M 24 20 L 277.44 20 L 24 356.0 Z" fill="url(#glas)"/>
+  </g>
+</svg>

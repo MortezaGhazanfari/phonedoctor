@@ -253,3 +253,9 @@ Anlass: Datenrettung ist eine Spezialität und bringt den meisten Umsatz, war au
   - Vorher-Nachher-iPhone freigestellt, als `iphone-vorher.webp` und `iphone-nachher.webp`, je 440×872 mit transparentem Hintergrund.
   - Keine weißen Ecken und kein Kasten mit Schatten mehr. Der Schatten folgt jetzt der Handyform (`filter: drop-shadow`).
   - Die alten Dateien `bild4-440.jpg` und `bild3.png` werden nicht mehr verwendet.
+- Hero-Bild ersetzt (27.12.):
+  - Neues Vorher-Nachher-Motiv: iPhone 18 Pro Max in Burgunder. Das ist laut Presseberichten die neue rote Farbe der 18-Pro-Serie.
+  - Selbst gezeichnet als SVG durch `scripts/iphone-bild.py`. Kein Apple-Hintergrundbild und kein fremdes Foto, damit es keine Probleme mit Bildrechten gibt.
+  - Das Gerät ist komplett zu sehen, oben und unten wird nichts abgeschnitten. Die Ecken sind transparent.
+  - Dateien: `iphone18-vorher.svg` (63 kB) und `iphone18-nachher.svg` (7 kB).
+  - Die Zwischenversion `iphone-vorher.webp` und `iphone-nachher.webp` wurde wieder entfernt.
